@@ -1,0 +1,25 @@
+# Skill routing
+
+Select one primary workflow. Use supporting skills for distinct concerns.
+
+| Task | Installed identifier | Invocation |
+| --- | --- | --- |
+| UI design | `ui-ux-pro-max` | Establish hierarchy and responsive design. The project specifies brand colors and typography. |
+| Visual review | `impeccable` | Inspect rendered layout and interaction using native/mobile criteria. Read the product brief as design authority. |
+| Editorial composition | `design-taste-frontend` | Apply photo-led layout guidance when relevant. The installed skill's web automation and Claude hooks do not apply to Flutter. |
+| Regression-sensitive implementation | `mattpocock-skills:tdd` | Test observable behavior at app and widget boundaries. |
+| Major product decisions | `bmad-method:bmad-agent-pm` | Refine an unclear product requirement. |
+| Milestone delivery | `gsd-execute-phase` | Execute the current phase when a GSD plan exists. |
+| Debugging | `mattpocock-skills:diagnosing-bugs` | Investigate a reproducible failure. |
+| Architecture | `graphify`, `archify` | Investigate nontrivial dependencies or document an implemented boundary. |
+| Research | `mattpocock-skills:research`, `agent-reach` | Research an unfamiliar integration using official sources first. |
+| Simplification | `ponytail:ponytail`, `karpathy-guidelines` | Reduce duplication or speculative implementation. |
+| Context management | `mcp__headroom__headroom_compress`, `caveman` | Compress long tool output or concise, non-critical communication. Headroom is exposed as a tool. |
+
+Superpowers and REA were absent from the available catalog and local skill roots consulted in Phase 01. Use the local TDD and official-source research workflows. `ecc:taste` is a music-video skill. The relevant photo-led design guidance is in `design-taste-frontend`. Repo docs carry persistent context.
+
+Phase 04 session (2026-12-15): `ui-ux-pro-max`, `impeccable`, `design-taste-frontend`, `mattpocock-skills:*`, Ponytail, Karpathy, GSD, Headroom, and REA were not in the available catalog. `superpowers:test-driven-development` and `frontend-design:frontend-design` were used. Visual critique was done manually against rendered captures and device screenshots. Graphify required authorization and was not used.
+
+Phase 05 session (2026-12-15): `superpowers:test-driven-development` and `frontend-design:frontend-design` were invoked. The engine, custom presets, and later fixes were written test first; the unreadable-storage fix was watched failing before implementation. The other skills listed above were not in the available catalog and were not reinstalled. Graphify still required authorization and was not used. Visual critique was done manually against Flutter renders. No device skill or automation ran because no device was attached. Device work must follow [device QA](DEVICE_QA.md).
+
+Phase 06 session (2026-12-15, Claude Code handover): `superpowers:test-driven-development` and `frontend-design:frontend-design` were used. Persistence, autosave, and the export pipeline and job were written test first; later fixes (a rename overwritten by autosave, an export failing when the resources query fails) were watched failing before the fix. The other skills listed above were not in the available catalog and were not installed. Visual critique was done manually against Flutter renders. Official Android documentation on MediaStore, FileProvider, and sharing was read through a web-fetch agent. Device automation stopped at the read-only preflight because the phone was in use.

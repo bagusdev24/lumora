@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only finished exports in cacheDir/exports are shareable. Project sources,
+     session imports, and work files are never exposed. -->
+<paths>
+    <cache-path name="exports" path="exports/" />
+</paths>

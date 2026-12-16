@@ -1,0 +1,33 @@
+# Lumora Studio · Claude Code
+
+[AGENTS.md](AGENTS.md) is the shared instruction file for every coding agent (Codex and Claude Code). Follow it first. This file only adds what Claude Code needs to resume work.
+
+## Start here
+
+1. Read [AGENTS.md](AGENTS.md), then the latest phase and checkpoint in [docs/PROGRESS.md](docs/PROGRESS.md).
+2. Run `git status --short` and inspect the diff before editing. The working tree may hold uncommitted work from another agent.
+3. Read only the docs relevant to the task: [project context](docs/PROJECT_CONTEXT.md), [decisions](docs/DECISIONS.md), [design system](docs/DESIGN_SYSTEM.md), [security](docs/SECURITY.md), [known issues](docs/KNOWN_ISSUES.md), [roadmap](docs/ROADMAP.md), [skill routing](docs/SKILL_ROUTING.md).
+
+## Commands
+
+Use the pinned SDK: `.fvm/flutter_sdk/bin/flutter` and `.fvm/flutter_sdk/bin/dart`.
+
+```sh
+.fvm/flutter_sdk/bin/dart format --set-exit-if-changed lib test tool
+.fvm/flutter_sdk/bin/flutter analyze --no-pub
+.fvm/flutter_sdk/bin/flutter test --no-pub
+.fvm/flutter_sdk/bin/flutter build apk --debug --no-pub
+git diff --check
+```
+
+On-device suite (follow [device QA](docs/DEVICE_QA.md) first): `.fvm/flutter_sdk/bin/flutter test integration_test/photo_studio_test.dart -d <serial>`. Build release artifacts without `--no-pub`, so the dev-only `integration_test` plugin is left out of the generated registrant.
+
+Regenerate localizations with `.fvm/flutter_sdk/bin/flutter gen-l10n` after editing `lib/l10n/*.arb`. Never hand-edit `lib/l10n/generated`.
+
+## Rules that are easy to miss
+
+- Android device work follows [docs/DEVICE_QA.md](docs/DEVICE_QA.md) without exception. Prefer `integration_test` on the device over any `adb shell input`. Never type, tap, or swipe without revalidating the foreground package first.
+- Report results as measured. Label host benchmarks as host numbers, and list unverified Android checks separately.
+- Do not commit, push, or publish without explicit approval.
+- Do not modify global Claude Code configuration.
+- Widget tests that touch the processing isolate or real file IO need `tester.runAsync`. See `_settleEngine` in `test/workspace_flow_test.dart`.

@@ -1,17 +1,7 @@
-# lumora
+# Lumora Studio
 
-A new Flutter project.
+Android-first creative workspace built with Flutter. On first launch, choose English or Indonesian and take or skip the tour. The app opens the offline guest workspace on subsequent launches and restores language and appearance. Home introduces the local catalog. Explore 13 studios, 12 collections, and 24 illustrative presets, search across them, and save favorites on the device.
 
-## Getting Started
+Use Flutter 3.50.3, pinned in `.fvmrc`. Run `flutter pub get`, then `flutter run`. After editing strings in `lib/l10n`, run `flutter gen-l10n`. Verify with `dart format --output=none --set-exit-if-changed lib test`, `flutter analyze`, `flutter test`, and `flutter build apk --debug`. Android builds require an Android SDK and Java 17.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+See [project context](docs/PROJECT_CONTEXT.md), [phase progress](docs/PROGRESS.md), [design system](docs/DESIGN_SYSTEM.md), and [asset licenses](docs/ASSET_LICENSES.md).

@@ -1,0 +1,135 @@
+# Engineering decisions
+
+## 2026-12-15 · Keep the existing Material dependency
+
+The pinned SDK flags `package:flutter/material.dart` as deprecated. Keep the existing `material_ui` dependency and remove the scaffold's unused direct Cupertino icons dependency. Theme overrides define app colors and components. Offline dependency resolution and analysis validate the selected setup.
+
+## 2026-12-15 · Scope navigation to the guest shell
+
+Share destination definitions and selection between the compact bar and the rail. System Back from a secondary destination returns to Workspace. Appearance selection applies to the current session. Declarative routing and localized onboarding enter in Phase 02.
+
+## 2026-12-15 · Separate brand colors from readable actions
+
+Glacier Primary remains the color-scheme primary. Filled buttons use Ocean Blue with Frost White in light mode and Ice Blue with Deep Glacier in dark mode. Focus, selection, navigation, and secondary text roles live in a theme extension.
+
+References verified 2026-12-15. [Flutter ThemeExtension](https://api.flutter.dev/flutter/material/ThemeExtension-class.html), [adaptive layouts](https://docs.flutter.dev/ui/adaptive-responsive/general).
+
+## 2026-12-15 · Gate planned studios in one registry
+
+Use stable identifiers and an empty enablement set until real studio workflows are ready. Record planned inputs, outputs, engines, and preset categories. Record device minimums when they are verified with actual processing.
+
+
+## 2026-12-15 · Native splash with one Flutter startup flow
+
+Retain the existing activity and Flutter embedding. Use a centered rendering of the provisional mountain motif in the legacy launch drawable and API 31+ system splash theme. The normal window shares the Deep Glacier background. Flutter only shows initialization feedback while reading preferences, then resolves to language selection, the guest workspace, or recovery. Splash assets use the existing motif and no splash library.
+
+Verified against the Android API 24 minimum and SDK 36 compile target on 2026-12-15. [Android splash screens](https://developer.android.com/develop/ui/views/launch/splash-screen), [Flutter Android splash integration](https://docs.flutter.dev/platform-integration/android/splash-screen).
+
+## 2026-12-15 · One versioned local guest preference record
+
+Use Flutter's maintained `shared_preferences` package with `SharedPreferencesAsync` and the default Android DataStore backend. This keeps a single Dart implementation and avoids custom Kotlin storage code or a database. A single write saves appearance, language, and completion together. Defaults cover missing and invalid fields. Malformed data, unsupported schema versions, and read failures show Retry and a session-only choice. Recovery preserves the stored record. New schema versions must add explicit decoding or migration and retain recovery behavior for records from newer builds.
+
+Verified against the package API on 2026-12-15. [SharedPreferencesAsync](https://pub.dev/packages/shared_preferences#sharedpreferencesasync).
+
+## 2026-12-15 · Localize with Flutter ARB and Material delegates
+
+Use Flutter's generated localizations with the pinned SDK's standalone Material delegate support. Keep names and descriptions in translation files and retain studio IDs and capability metadata in Dart. An explicit language wins. The supported device locale is used before selection, with English as the fallback. Replay reuses the onboarding screen from Settings and writes no preferences.
+
+Verified against Flutter 3.50.3 generation on 2026-12-15. [Flutter internationalization](https://docs.flutter.dev/ui/internationalization), [Standalone Material localization](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui#apps-that-use-gen-l10n).
+
+
+## 2026-12-15 · Typed discovery catalog and local matching
+
+Use a constant catalog with stable enum IDs for presets and collections, one collection reference per preset, and typed studio and engine references. Each preset has a schema version, category, artwork with license metadata, and development status. Its category inherits from the collection unless the preset supplies an override. Collection membership is derived from preset entries. Catalog descriptions live in ARB. Use a single studio registry for categories, media, and studio illustrations.
+
+Search applies case folding and whitespace normalization. Every query term must match the concatenated localized fields for a result. Global search groups studios, presets, collections, and categories. A catalog entry is independent of any future executable preset definition.
+
+Use slivers to build result rows when visible. Row text flows without fixed thumbnail-card heights. Decode grid artwork at 320px and reuse local 512px WebP artwork for previews. Draw text on themed surfaces.
+
+Verified Flutter documentation on 2026-12-15. [Image.asset decode sizing](https://api.flutter.dev/flutter/widgets/Image/Image.asset.html), [sliver layout](https://api.flutter.dev/flutter/widgets/SliverGrid-class.html), [accessible semantics](https://api.flutter.dev/flutter/widgets/Semantics-class.html).
+
+## 2026-12-15 · Reuse the guest preference record for favorites
+
+Store only recognized preset IDs. Missing, retired, duplicate, and invalid IDs are handled when preferences load. Preserve theme, language, and onboarding completion in the same save. A shared inherited state makes detail, grid, and favorite routes update after the write succeeds. No new dependency or database is required. Compact and wide navigation share the same tab state.
+
+## 2026-12-15 · Native system pickers through a small platform channel
+
+Use `MainActivity` as a `FlutterFragmentActivity` and the AndroidX Activity Result contracts `PickVisualMedia` and `OpenDocument`. The contracts select the system photo picker on Android 11+ with SDK extension 2, the Google Play services backport on older devices, and a document picker fallback. The manifest declares the backport module and no storage or media permission. AndroidX Activity is already on the classpath through the Flutter embedding, so Phase 04 adds no Dart or Gradle dependency. `image_picker` and `file_picker` were evaluated and not adopted. Copy, size, and error classification must happen before Dart sees a file path. A typed channel keeps URIs out of Dart and out of user-facing text.
+
+Verified on 2026-12-15 against [Android photo picker](https://developer.android.com/training/data-storage/shared/photopicker), [MediaStore.ACTION_PICK_IMAGES](https://developer.android.com/reference/android/provider/MediaStore#ACTION_PICK_IMAGES), [Storage Access Framework](https://developer.android.com/training/data-storage/shared/documents-files), and [data storage overview](https://developer.android.com/training/data-storage). The photo picker grants temporary read access that lasts until the app stops or the device restarts. SAF needs no permission, and `OpenableColumns.SIZE` may be null.
+
+## 2026-12-15 · Copy once into private, non-backed-up storage
+
+Copy the selected URI on a background thread into `noBackupFilesDir/session_imports/<uuid>.part`, `fsync`, and rename it to `<uuid>.media`. The copy uses the temporary grant immediately, so no persistable permission is taken. One working copy exists per import, and replacing a photo deletes the previous copy. Pre-copy checks reject declared sizes above the limit, provider image types other than JPEG, PNG, and WebP, video, audio, and insufficient free space (with a 32 MB reserve). The stream is capped at the byte limit even when the provider does not report a size. Cancellation stops the copy and deletes the partial file. `noBackupFilesDir` is private, excluded from backup, and not cleared under storage pressure the way the cache directory can be.
+
+Ownership moves from the preview screen to the workspace. The final owner releases the preview image and deletes the copy. Project storage in Phase 06 will use a separate directory, so the launch sweep of `session_imports` cannot delete project media. Process termination leaves at most one abandoned copy, which the next launch removes.
+
+## 2026-12-15 · Validate content and decode a bounded preview
+
+Detect JPEG, PNG, and WebP from signatures and name HEIF, AVIF, GIF, and BMP as unsupported. Reject truncated files with structural checks: JPEG EOI, PNG IEND, and the WebP RIFF length. A tolerant decoder would otherwise render a partial image. Read EXIF orientation with bounded parsers for JPEG APP1, WebP EXIF, and PNG eXIf. Read dimensions from `ImageDescriptor` before decoding. The limits are 64 MB, 50 MP (24 MP for PNG, which cannot downscale while decoding), and 16,384 px per side. Decode one preview with a 3,072 px long edge through `ImageDescriptor.instantiateCodec`, off the UI thread in the engine. The engine applies EXIF orientation to the reported dimensions and decoded pixels. This was verified with an orientation 6 fixture in tests and on the Android 13 phone. The preview is held in memory and released with the session. The source copy is never re-encoded.
+
+## 2026-12-15 · Geometry as canonical parameters with source mapping
+
+Store geometry as quarter turns, a horizontal flip, a crop normalized to the transformed frame, and an aspect choice. The operation order is rotate, mirror, and then crop. Vertical flips and rotations after a flip are reduced to this canonical form, so equal results compare equal. Every rotation and flip transforms the crop, so it covers the same source pixels. `sourceRegion` maps the crop back to oriented source pixels for full-resolution rendering in Phase 06. Fixed, non-square ratios turn with the image. Original follows the rotated frame, and Free has no constraint. The minimum crop edge is 16 source pixels. Pixel tests check that `GeometryPainter` matches these semantics.
+
+## 2026-12-15 · Session state and history
+
+`EditorSession` owns the imported media, a bounded `EditHistory` of at most 100 geometry snapshots, the active tool, and dirty state. Snapshots are a few doubles, never bitmaps. Crop drags update a local draft and commit once at drag end. Zoom and pan live in the canvas `TransformationController` and never enter history. A new edit after undo clears the redo branch. Reset is a single undoable entry and is disabled at the identity. Dirty state compares the current geometry with the session baseline. Tool availability is derived from studio capabilities in the existing registry. `WorkspaceProfile` describes each studio's tools.
+
+## 2026-12-15 · CPU reference pipeline baked into a 3D LUT
+
+Phase 05 adds no native engine, shader, or dependency. A pure-Dart reference pipeline (`lib/processing/color_pipeline.dart`) defines every color operation. For rendering, the pipeline is baked into a 33³ LUT whose grid uses a power-1.6 shaper, so dark tones get denser sampling, and pixels use tetrahedral interpolation. Vignette and grain depend on position, so they run per pixel after the lookup. Rust, OpenCV, ONNX, and fragment shaders were considered and not adopted: the LUT meets the interactive budget on the host benchmark, runs identically in tests and on devices, and a shader path would need a second implementation with its own conformance tests.
+
+Conformance contract, enforced by tests against the reference pipeline over a dense color grid: maximum error below 8 code values for every look, 99th percentile below 3 for realistic looks (an intentionally extreme stress look is exempt from the percentile only), and mean below 0.5.
+
+Renders run in one long-lived worker isolate on bounded working images: 720 px long edge while dragging, 1,600 px when settled, and 192 px for thumbnails. Requests are coalesced per quality lane and tagged with a generation, so a stale result never replaces a newer one. Thumbnails are lazy, cancellable, and held in a 72-entry LRU cache. Pixels cross the isolate boundary as `TransferableTypedData`. `decodeImageFromPixels` treats RGBA8888 as premultiplied, verified by probe, so the worker premultiplies before upload. The processing library imports no Flutter code, so it also runs in a command-line benchmark (`tool/benchmark_pipeline.dart`). `package:meta`, already in the SDK lock, replaces the Flutter annotations.
+
+## 2026-12-15 · Color contract
+
+Input is sRGB-encoded with straight alpha. White balance and exposure (±4 EV) operate in linear light and clip per channel. The tone curve is defined on Rec. 709 luma and built from contrast, highlights, shadows, whites, and blacks as a monotone 4,096-entry table. It scales RGB by a ratio capped so no channel leaves gamut, which keeps hue. Then point curves (monotone Fritsch–Carlson cubic, master then per channel), vibrance, saturation, an eight-band color mix in the scaled Cb/Cr plane with cos² partition-of-unity weights, and fade follow. Out-of-gamut colors clip per channel. Measurements of three gamut strategies showed per-channel clipping keeps LUT error lowest (maximum about 5.7 versus 37 for luma-preserving fitting). The full contract is documented at the top of `color_pipeline.dart`.
+
+Grain is deterministic: hash noise keyed by output-frame cell and a fixed seed, with a cell size tied to the output short edge, so the preview and a future export agree in character. Pixel identity is not guaranteed across resolutions.
+
+## 2026-12-15 · Looks and manual adjustments are separate layers
+
+`RenderRecipe` combines a look (a bundled or custom preset scaled by intensity) with the manual layer. Scalars sum and clamp to each control's range. Color mix values sum. Look curves blend toward identity by intensity, and manual curves apply after them. Switching looks keeps manual edits. Saving a custom preset flattens both layers into one `Adjustments` value. `EditState` (geometry, applied look, manual layer) is the history snapshot, so undo and redo cover geometry, looks, intensity, and adjustments in one timeline. Slider drags create a transient draft and commit one entry at drag end.
+
+## 2026-12-15 · Data-only preset definitions
+
+Bundled presets live in `assets/presets/photo_presets.json` (schema version 1, image engine version 1). The parser accepts only known keys and validates the preset ID against the catalog, the engine version, studios, required capabilities, the intensity range, a license string, and non-neutral adjustments. Unknown keys, out-of-range values, non-finite numbers, and LUT references are rejected. Bad entries are skipped and logged by index and reason, and a malformed document fails as a whole. Definitions cannot carry code or scripts. All 15 parameter sets are original to this project and are not derived from third-party preset files. A catalog preset is marked available only when its required engine is implemented: 15 image presets are executable in Photo Studio, and 9 design, video, and audio presets remain unavailable.
+
+## 2026-12-15 · Custom presets in device preferences
+
+Custom presets are stored as one versioned JSON document in `SharedPreferencesAsync`: a random 128-bit ID, a cleaned name (no control or bidirectional characters, at most 40 characters), a creation time, and adjustments. Images, paths, file names, metadata, and geometry are never stored. The limit is 50 presets. Writes replace the whole document, and a failed write keeps the previous in-memory list. Before overwriting a document with invalid entries, the previous document is copied to a backup key. Newer document versions and unreadable storage both block writes, so presets that could not be read are never overwritten.
+
+## 2026-12-15 · Auto Enhance is a local heuristic
+
+Auto Enhance reads the settled preview histogram inside the crop and suggests Light and Color values: exposure only when the median luma leaves a 0.36–0.62 tolerance band, contrast and clipping recovery from percentiles, and temperature and tint from near-neutral pixels. It replaces only the Light and Color groups as one undoable step. It is labeled Auto Enhance and is not described as AI.
+
+## 2026-12-15 · Projects are directories with an atomic manifest
+
+Each project lives in `noBackupFilesDir/projects/<32 hex>/`: `source.media` (the private copy of the original, moved from the session import on the first save, never re-encoded), `project.json` (schema version 1), `thumbnail.png`, and an `editing` marker while it is open. A new project is assembled in a `.staging-<id>` directory and published by one rename, so a crash never leaves a half-made project. The manifest is written to `project.json.tmp`, flushed, and renamed. The manifest stores the complete `EditState`, including the applied look's adjustments and intensity, so a later preset update never changes a saved edit. Reading is strict: an unreadable, invalid, or newer manifest is reported and left untouched, never rewritten. Deletion unlinks symlinks without following them and only renames real directories whose parent is the projects root before deleting them. Projects use `noBackupFilesDir` so device backups never copy private photos.
+
+## 2026-12-15 · Autosave saves committed states only
+
+`ProjectAutosaver` listens to the session and ignores drafts, so a slider drag saves once at its end. Saves are debounced (800 ms) and serialized: a change made during a save is written by the next pass. Saved is shown only after the manifest for exactly the current state is in place. Failures retry after 2, 5, and 15 seconds and show Couldn't save with a retry action. An untouched import creates no project. The first edit, or Export, creates one. Leaving the editor saves first, and a failed save asks before leaving. Recovery reopens the last saved state; an in-progress drag at process death is lost.
+
+## 2026-12-15 · Export renders from the original with the preview's engine
+
+The export decodes the private original at the smallest size that still covers the output (`decodeScale = min(1, scale × 1.5)`), applies rotation, mirror, and crop as an exact pixel permutation, resizes with alpha-weighted area averaging (bilinear when enlarging for social sizes), and renders in place with the same `PixelRenderer`, LUT, vignette, and grain as the preview, using a full-frame `EffectFrame` for the crop. At full scale the result is byte-identical to the preview path (tested). Rendering runs in its own isolate so cancellation can kill it. The canvas is premultiplied and written to a raw file that Android maps into a `Bitmap` and compresses. The encoder writes no EXIF, XMP, or location, and orientation is baked into the pixels. Output files are published by rename after encoding; work files are always removed.
+
+## 2026-12-15 · Memory preflight asks before reducing size
+
+`ExportPlan.estimatedPeakBytes` sums the largest set of pixel buffers held at once. The budget is half of the memory Android reports as available, clamped to 64 MB–1.5 GB (512 MB when unknown). An export over budget shows the needed and available memory and offers the largest long edge that fits, which the person must confirm. Social sizes have no smaller option and explain that instead. The size is never reduced silently.
+
+## 2026-12-15 · Gallery and sharing use scoped platform APIs
+
+Save to gallery inserts into `MediaStore.Images` under `Pictures/Lumora` with `IS_PENDING = 1`, copies the bytes, and clears `IS_PENDING`; it reports success only when that update affects the row, and deletes the row on failure. Android 9 and lower would need `WRITE_EXTERNAL_STORAGE`, so the gallery action is unavailable there and the app requests no storage permission. Sharing grants read access to one file from `cacheDir/exports` through a non-exported FileProvider subclass and opens `ACTION_SEND` through the system chooser. Lumora never picks a recipient and reports only that the share sheet opened. Sources: Android developer documentation on shared media storage, FileProvider, and sending content, read 2026-12-15.
+
+## 2026-12-15 · No WebP export yet
+
+Android's lossless and lossy WebP compress formats need API 30, and the result was not verified on a device. Phase 06 offers JPEG and PNG only. WebP can be added when it is verified across the supported API range.
+
+## 2026-12-15 · Temporary exports live in the cache
+
+Encoded files go to `cacheDir/exports`, the only directory the FileProvider exposes. Launch removes files older than a day and any leftover work directory. The storage screen can clear them on request. Gallery copies are separate MediaStore entries and are never touched by cleanup.

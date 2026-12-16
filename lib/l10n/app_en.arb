@@ -1,0 +1,918 @@
+{
+  "@@locale": "en",
+  "appName": "Lumora Studio",
+  "languageTitle": "Choose your language",
+  "languageIntro": "Use Lumora in the language you prefer. You can change it anytime in Settings.",
+  "english": "English",
+  "indonesian": "Bahasa Indonesia",
+  "nextAction": "Continue",
+  "skipAction": "Skip",
+  "closeAction": "Close",
+  "backAction": "Back",
+  "startCreating": "Start creating",
+  "welcomeTitle": "Your creativity. Your rules.",
+  "welcomeIntro": "Discover an offline creative workspace for photography, design, video, and sound. Editing tools and presets are in development.",
+  "welcomePrivacy": "Get started as a guest, without an account.",
+  "languageSetting": "Language",
+  "onboardingPresetTitle": "Find your starting point",
+  "onboardingPresetBody": "Curated presets are planned to give you a starting point for color, tone, and style. You’ll be able to preview a look and adjust it to suit your work.",
+  "onboardingWorkflowTitle": "From import to export",
+  "onboardingWorkflowBody": "Here’s how editing will work once the creative tools are available.",
+  "workflowImport": "Import media",
+  "workflowPreset": "Choose a preset",
+  "workflowAdjust": "Preview and adjust",
+  "workflowExport": "Export and share",
+  "onboardingPrivacyTitle": "Create on your terms",
+  "onboardingPrivacyBody": "Browse as a guest, even offline. The planned editing tools are designed to process media on your device without requiring cloud processing.",
+  "permissionTitle": "Media access",
+  "permissionBody": "Lumora asks for nothing up front. When you import, Android's picker shares only the photo you choose.",
+  "onboardingStep": "Step {current} of {total}",
+  "loadingPreferences": "Opening your workspace…",
+  "startupErrorTitle": "Your preferences couldn’t be loaded",
+  "startupErrorBody": "Try again or open the guest workspace with default settings for this session. Your saved preferences will stay on this device.",
+  "retryAction": "Try again",
+  "recoveryAction": "Continue for this session",
+  "saveError": "Couldn’t save your changes. Try the action again.",
+  "recoverySession": "Changes in this session won’t be saved.",
+  "workspaceNav": "Workspace",
+  "studiosNav": "Studios",
+  "settingsNav": "Settings",
+  "workspaceTitle": "Your creative workspace",
+  "workspaceIntro": "Discover specialized studios for photography, design, video, and sound.",
+  "exploreStudios": "Explore studios",
+  "guestWorkspace": "Guest workspace",
+  "guestWorkspaceInfo": "Browse the studio directory offline, without an account.",
+  "guestProfile": "Guest profile",
+  "guestProfileInfo": "You’re using Lumora on this device as a guest.",
+  "appearance": "Appearance",
+  "matchDevice": "Match device",
+  "lightMode": "Light",
+  "darkMode": "Dark",
+  "privacySection": "Privacy and permissions",
+  "profilePrivacy": "Your guest preferences are stored on this device. This workspace can be used offline.",
+  "replayOnboarding": "Replay onboarding",
+  "applicationInfo": "About Lumora Studio",
+  "applicationDescription": "An offline creative workspace with a directory of planned studios.",
+  "creativeStudios": "Creative studios",
+  "creativeStudiosIntro": "Browse the tools planned for Lumora Studio.",
+  "searchStudios": "Search studios",
+  "clearSearch": "Clear search",
+  "resetSearch": "Reset search",
+  "noStudios": "No studios found",
+  "searchHint": "Try a studio name or a topic such as photography.",
+  "available": "Available",
+  "inDevelopment": "In development",
+  "exportAction": "Export",
+  "comparisonLabel": "Before and after preview",
+  "revealOriginal": "Reveal original",
+  "sliderValue": "{label}, {value}",
+  "photoName": "Photo Studio",
+  "photoDescription": "Color, light, and detail for everyday photography.",
+  "productName": "Product Studio",
+  "productDescription": "Clean product imagery for catalogs and storefronts.",
+  "socialName": "Social Media Studio",
+  "socialDescription": "Layouts for posts, stories, and covers.",
+  "campaignName": "Campaign Studio",
+  "campaignDescription": "Coordinated creative assets in multiple sizes.",
+  "videoName": "Video Studio",
+  "videoDescription": "Trim, grade, and assemble video clips.",
+  "audioName": "Audio Studio",
+  "audioDescription": "Clean up and shape recorded sound.",
+  "portraitName": "Portrait Studio",
+  "portraitDescription": "Refine portraits and create profile photography.",
+  "interiorName": "Interior Studio",
+  "interiorDescription": "Balance light and color in photographs of spaces.",
+  "foodName": "Food Studio",
+  "foodDescription": "Food photography and menu layouts.",
+  "automotiveName": "Automotive Studio",
+  "automotiveDescription": "Vehicle photography, listings, and showroom layouts.",
+  "fashionName": "Fashion Studio",
+  "fashionDescription": "Build lookbooks and present collections.",
+  "brandingName": "Branding Studio",
+  "brandingDescription": "Apply a visual identity to stationery and mockups.",
+  "realEstateName": "Real Estate Studio",
+  "realEstateDescription": "Prepare property photography and listing brochures.",
+  "@onboardingStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNav": "Home",
+  "projectsNav": "Projects",
+  "profileNav": "Profile",
+  "globalSearch": "Global search",
+  "searchDiscovery": "Search studios, presets, and collections",
+  "searchDiscoveryIntro": "Find a studio, a preset, or an entire collection.",
+  "noDiscovery": "No matches found",
+  "noDiscoveryBody": "Try a studio name, preset category, or collection title.",
+  "homeHeadline": "Find your next look.",
+  "homeIntro": "Explore creative studios and curated preset ideas.",
+  "exploreCollection": "Explore collection",
+  "quickCreate": "Quick Create",
+  "photoShortcut": "Photo",
+  "productShortcut": "Product",
+  "socialShortcut": "Social",
+  "videoShortcut": "Video",
+  "discoverStudios": "Discover Studios",
+  "presetExplorer": "Preset Explorer",
+  "presetsLabel": "Presets",
+  "presetCollections": "Preset Collections",
+  "curatedCollections": "Curated Collections",
+  "browseCollections": "Browse collections",
+  "browsePresets": "Browse presets",
+  "recentProjects": "Recent Projects",
+  "noProjects": "No projects yet",
+  "noProjectsBody": "Import a photo to start. Your edits are saved here automatically, on this device only.",
+  "allCategories": "All",
+  "studioCategoryPhoto": "Photography",
+  "studioCategoryBusiness": "Business",
+  "studioCategoryDesign": "Design",
+  "studioCategoryMedia": "Media",
+  "studioCategories": "Studio categories",
+  "presetCategoriesLabel": "Preset categories",
+  "studioGuide": "Planned capabilities",
+  "studioMedia": "Planned media and output",
+  "studioInput": "Input",
+  "studioOutput": "Output",
+  "studioDisabled": "Editing tools for this studio are in development. You can browse its related preset collections.",
+  "mediaImage": "Images",
+  "mediaVideo": "Video",
+  "mediaAudio": "Audio",
+  "mediaText": "Text",
+  "mediaVector": "Vectors",
+  "relatedCollections": "Related collections",
+  "relatedPresets": "Related presets",
+  "illustrativePreview": "Illustrative preview",
+  "presetDisabled": "The processing engine is in development. This photograph illustrates the intended mood.",
+  "studioIllustration": "Illustrative studio imagery",
+  "applyPreset": "Apply preset",
+  "compatibleStudio": "Compatible studio",
+  "searchPresets": "Search presets",
+  "emptyPresets": "No presets found",
+  "emptyPresetsBody": "Try a different search or category.",
+  "presetCatalogIntro": "Browse illustrative looks for tools currently in development.",
+  "favorites": "Favorites",
+  "addFavorite": "Save to favorites",
+  "removeFavorite": "Remove from favorites",
+  "emptyFavorites": "No favorites yet",
+  "emptyFavoritesBody": "Save a preset to return to it here.",
+  "favoriteSaveError": "Couldn’t update favorites. Try again.",
+  "artGlacier": "Snowy mountains above a glacial river",
+  "artFilm": "City street in warm film tones",
+  "artSunset": "Mediterranean terrace in golden light",
+  "artCafe": "Café table in cream and peach tones",
+  "artNight": "Wet city street at night",
+  "artMeadow": "Misty meadow and still pool",
+  "artPerfume": "Amber perfume bottle on limestone",
+  "artTrain": "Train rounding a curve between buildings",
+  "artFlowers": "Ivory flowers and a wedding ring",
+  "artMono": "Concrete architecture in black and white",
+  "artFood": "Colorful ingredients on a table",
+  "artCar": "Graphite car in a concrete garage",
+  "artIce": "Skier above a blue lake and snowy peaks",
+  "artStudioTable": "Camera and photographs on a studio table",
+  "categoryCinematic": "Cinematic",
+  "categoryGlacierBlue": "Glacier Blue",
+  "categoryKorean": "Korean Aesthetic",
+  "categoryAnalog": "Analog Film",
+  "categoryVintage": "Vintage",
+  "categoryLuxury": "Luxury",
+  "categoryMoody": "Dark and Moody",
+  "categoryNatural": "Natural",
+  "categoryTravel": "Travel",
+  "categoryWedding": "Wedding",
+  "categoryFood": "Food",
+  "categoryAutomotive": "Automotive",
+  "categoryMonochrome": "Monochrome",
+  "collectionGlacierName": "Glacier Collection",
+  "collectionGlacierDescription": "Cool lake blues, crisp daylight, and clear winter skies.",
+  "presetGlacialLightName": "Glacial Light",
+  "presetGlacialLightDescription": "A crisp winter direction with cool water and clean highlights.",
+  "presetAlpineAirName": "Alpine Air",
+  "presetAlpineAirDescription": "A bright, open look for landscapes and places.",
+  "collectionGoldenHourName": "Golden Hour",
+  "collectionGoldenHourDescription": "Amber light for outdoor stories and late afternoons.",
+  "presetAmberTerraceName": "Amber Terrace",
+  "presetAmberTerraceDescription": "Late sun, warm skin tones, and soft shade.",
+  "presetLastSunName": "Last Sun",
+  "presetLastSunDescription": "Soft amber light and muted, earthy color.",
+  "collectionAnalogStoriesName": "Analog Stories",
+  "collectionAnalogStoriesDescription": "Tactile grain and the warmth of everyday film.",
+  "presetContactPrintName": "Contact Print",
+  "presetContactPrintDescription": "Fine grain and warm midtones inspired by film prints.",
+  "presetPaperFadeName": "Paper Fade",
+  "presetPaperFadeDescription": "Faded blacks and a nostalgic print finish.",
+  "collectionSoftSeoulName": "Soft Seoul",
+  "collectionSoftSeoulDescription": "Creamy light and pastel restraint for quiet moments.",
+  "presetLinenLightName": "Linen Light",
+  "presetLinenLightDescription": "Soft cream tones for calm lifestyle imagery.",
+  "presetPeachMilkName": "Peach Milk",
+  "presetPeachMilkDescription": "Gentle peach highlights and low contrast.",
+  "collectionAfterDarkName": "After Dark",
+  "collectionAfterDarkDescription": "Night scenes with reflections and deep shadows.",
+  "presetNeonRainName": "Neon Rain",
+  "presetNeonRainDescription": "Wet reflections and subdued night color.",
+  "presetNightDialogueName": "Night Dialogue",
+  "presetNightDialogueDescription": "A planned tone for intimate, close-miked voice recordings.",
+  "collectionNaturalEssentialsName": "Natural Essentials",
+  "collectionNaturalEssentialsDescription": "True-to-life color and soft daylight.",
+  "presetSoftMeadowName": "Soft Meadow",
+  "presetSoftMeadowDescription": "Gentle greens and natural daylight.",
+  "presetDaylightBalanceName": "Daylight Balance",
+  "presetDaylightBalanceDescription": "Balanced highlights and neutral whites.",
+  "collectionLuxuryEditorialName": "Luxury Editorial",
+  "collectionLuxuryEditorialDescription": "Quiet tones and deliberate shadows for products and brands.",
+  "presetAmberGlassName": "Amber Glass",
+  "presetAmberGlassDescription": "Warm highlights and rich brown shadow.",
+  "presetStoneAndLightName": "Stone & Light",
+  "presetStoneAndLightDescription": "Warm neutrals and crisp directional shadows.",
+  "collectionUrbanCinemaName": "Urban Cinema",
+  "collectionUrbanCinemaDescription": "Directed light and grounded color for city stories.",
+  "presetCityFrameName": "City Frame",
+  "presetCityFrameDescription": "Amber daylight against cooler urban shadows.",
+  "presetBluePlatformName": "Blue Platform",
+  "presetBluePlatformDescription": "A subdued cool palette for city campaigns.",
+  "collectionWeddingMemoriesName": "Wedding Memories",
+  "collectionWeddingMemoriesDescription": "Ivory highlights and soft color for celebrations.",
+  "presetIvoryVowsName": "Ivory Vows",
+  "presetIvoryVowsDescription": "Airy detail and subtle warmth for celebrations.",
+  "presetSilkBouquetName": "Silk Bouquet",
+  "presetSilkBouquetDescription": "Soft whites and fine textile detail.",
+  "collectionMonoNoirName": "Mono Noir",
+  "collectionMonoNoirDescription": "Graphic black and white, from concrete to portraiture.",
+  "presetConcreteStudyName": "Concrete Study",
+  "presetConcreteStudyDescription": "Sharp geometric contrast and deep blacks.",
+  "presetSilverGrainName": "Silver Grain",
+  "presetSilverGrainDescription": "Fine monochrome texture and softer highlights.",
+  "collectionFoodEditorialName": "Food Editorial",
+  "collectionFoodEditorialDescription": "Honest textures and vivid ingredients in natural light.",
+  "presetMarketTableName": "Market Table",
+  "presetMarketTableDescription": "True ingredient color with bright, clean whites.",
+  "presetHerbAndSaltName": "Herb & Salt",
+  "presetHerbAndSaltDescription": "Fresh greens and clear texture under soft light.",
+  "collectionAutomotiveSignatureName": "Automotive Signature",
+  "collectionAutomotiveSignatureDescription": "Sculpted reflections and restrained color for vehicle imagery.",
+  "presetGraphiteDriveName": "Graphite Drive",
+  "presetGraphiteDriveDescription": "Slate reflections and low-key graphite tones.",
+  "presetShowroomSteelName": "Showroom Steel",
+  "presetShowroomSteelDescription": "Clean edges and restrained metallic highlights.",
+  "photoCapabilities": "Adjust light and color, refine detail, and preview photo presets before applying them.",
+  "productCapabilities": "Prepare clean backgrounds and consistent framing for catalogs and storefronts.",
+  "socialCapabilities": "Arrange photos and text for posts, stories, and covers in the formats each platform uses.",
+  "campaignCapabilities": "Create coordinated assets and reuse layouts across campaign sizes.",
+  "videoCapabilities": "Trim and arrange clips, tune color, and layer sound before export.",
+  "audioCapabilities": "Clean up recorded sound, shape tone, and balance levels.",
+  "portraitCapabilities": "Adjust skin tones, soften distracting shadows, and frame photos for profiles.",
+  "interiorCapabilities": "Balance mixed lighting and preserve material colors in room photography.",
+  "foodCapabilities": "Preserve ingredient color and detail, then prepare imagery for menu layouts.",
+  "automotiveCapabilities": "Control reflections and color, then prepare vehicle images for listings.",
+  "fashionCapabilities": "Assemble lookbooks and keep colors consistent across a collection.",
+  "brandingCapabilities": "Apply a consistent visual identity to stationery and brand mockups.",
+  "realEstateCapabilities": "Balance lighting in property photos and arrange them for listing brochures.",
+  "earlyAccess": "Early access",
+  "photoEarlyAccess": "Early access: import and preview",
+  "photoEarlyAccessBody": "Import a photo, then crop, rotate, and flip it without changing the original. Presets, adjustments, saving, and export are in development.",
+  "importPhotoAction": "Import a photo",
+  "importTitle": "Bring in a photo",
+  "importIntro": "JPEG, PNG, or WebP up to {size}. Lumora edits a private copy, so your original stays untouched.",
+  "@importIntro": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "importGallery": "Photo gallery",
+  "importGalleryBody": "Android's photo picker shares only the photo you choose.",
+  "importFiles": "Files",
+  "importFilesBody": "Browse device storage and other document providers.",
+  "importPrivacyTitle": "Stays on this device",
+  "importPrivacyBody": "No storage permission is needed. Photos are never uploaded, and the private copy is deleted when you close the editor.",
+  "importInProgress": "Copying your photo…",
+  "cancelAction": "Cancel",
+  "importCancelled": "Import cancelled. Nothing was changed.",
+  "chooseAnotherPhoto": "Choose another photo",
+  "errorUnsupportedTitle": "This format isn't supported yet",
+  "errorUnsupportedBody": "Choose a JPEG, PNG, or WebP photo. HEIC, GIF, and other formats aren't supported yet.",
+  "errorInvalidTitle": "This file isn't a readable image",
+  "errorInvalidBody": "Lumora couldn't read image data from it. Choose a different photo.",
+  "errorCorruptedTitle": "This photo looks damaged",
+  "errorCorruptedBody": "The file seems incomplete or corrupted. Try another copy of the photo.",
+  "errorPermissionTitle": "Access was denied",
+  "errorPermissionBody": "The app that holds this photo didn't let Lumora read it. Choose the photo again, or pick it from another location.",
+  "errorInaccessibleTitle": "This photo isn't available",
+  "errorInaccessibleBody": "It may have been moved, deleted, or stored on a drive that's offline. Choose it again.",
+  "errorStorageTitle": "Not enough storage",
+  "errorStorageBody": "Free up some space on this device, then try again.",
+  "errorFileTooLargeTitle": "This file is too large",
+  "errorFileTooLargeBody": "Choose a photo smaller than {size}.",
+  "@errorFileTooLargeBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "errorDimensionsTitle": "This photo has too many pixels",
+  "errorDimensionsBody": "Lumora supports up to {megapixels} megapixels ({pngMegapixels} for PNG) and {edge} pixels per side.",
+  "@errorDimensionsBody": {
+    "placeholders": {
+      "megapixels": {
+        "type": "int"
+      },
+      "pngMegapixels": {
+        "type": "int"
+      },
+      "edge": {
+        "type": "String"
+      }
+    }
+  },
+  "errorPreviewTitle": "The preview couldn't be created",
+  "errorPreviewBody": "The photo was read but couldn't be decoded for display. Try another photo.",
+  "errorInterruptedTitle": "Import was interrupted",
+  "errorInterruptedBody": "Reading the photo stopped before it finished. Try again.",
+  "errorPickerTitle": "No photo picker is available",
+  "errorPickerBody": "This device has no app that can open photos. Try Files instead.",
+  "errorProcessingTitle": "The photo couldn't be imported",
+  "errorProcessingBody": "Your original photo wasn't changed. Try again.",
+  "previewTitle": "Photo details",
+  "untitledPhoto": "Untitled photo",
+  "previewImageLabel": "Imported photo",
+  "metaDimensions": "Dimensions",
+  "metaFormat": "Format",
+  "metaSize": "File size",
+  "metaOrientation": "Orientation",
+  "dimensionsValue": "{width} × {height} px",
+  "@dimensionsValue": {
+    "placeholders": {
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "orientationCorrected": "Corrected from camera metadata",
+  "openWorkspace": "Open in workspace",
+  "replacePhoto": "Replace photo",
+  "privateCopyNote": "Editing uses a private copy. The original file stays unchanged.",
+  "undoAction": "Undo",
+  "undoNamed": "Undo {operation}",
+  "@undoNamed": {
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
+  "redoAction": "Redo",
+  "redoNamed": "Redo {operation}",
+  "@redoNamed": {
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToUndo": "Nothing to undo",
+  "nothingToRedo": "Nothing to redo",
+  "fullScreenPreview": "Full-screen preview",
+  "exitFullScreen": "Exit full-screen preview",
+  "exportUnavailable": "Export needs project storage, which isn't available right now",
+  "editorTools": "Editing tools",
+  "toolPresets": "Presets",
+  "toolLight": "Light",
+  "toolColor": "Color",
+  "toolEffects": "Effects",
+  "toolDetail": "Detail",
+  "toolCrop": "Crop",
+  "toolUnavailable": "Sharpening and noise reduction arrive in a later update",
+  "rotateAction": "Rotate 90°",
+  "flipHorizontalAction": "Flip horizontal",
+  "flipVerticalAction": "Flip vertical",
+  "resetGeometry": "Reset",
+  "resetGeometryHint": "Reset crop, rotation, and flip",
+  "cropAction": "Crop",
+  "aspectRatioAction": "Aspect ratio",
+  "aspectOriginal": "Original",
+  "aspectFree": "Free",
+  "cropOutput": "Result {width} × {height} px",
+  "@cropOutput": {
+    "placeholders": {
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "cropFrameLabel": "Crop frame",
+  "cropFrameHint": "Drag a corner to resize or drag inside to move. Aspect ratio options give precise crops.",
+  "zoomFit": "Fit to screen",
+  "zoomActual": "Actual size",
+  "zoomLevel": "Zoom {percent}",
+  "@zoomLevel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "canvasLabel": "Photo canvas. Pinch to zoom, drag to move, double-tap to zoom in or out.",
+  "presetBrowseIntro": "Tap a preset to apply it. Previews show each preset on your photo.",
+  "discardTitle": "Discard your edits?",
+  "discardBody": "Your crop, adjustments, and preset aren't saved. Your original photo stays unchanged.",
+  "discardAction": "Discard",
+  "keepEditing": "Keep editing",
+  "sessionDiscarded": "Edits discarded. Your original photo is unchanged.",
+  "availablePhotoStudio": "Available in Photo Studio",
+  "availablePartial": "Some presets available in Photo Studio",
+  "presetAvailableBody": "Import a photo to apply this preset in Photo Studio. This photograph illustrates the look; results depend on your photo.",
+  "usePresetInPhotoStudio": "Use in Photo Studio",
+  "adjExposure": "Exposure",
+  "adjContrast": "Contrast",
+  "adjHighlights": "Highlights",
+  "adjShadows": "Shadows",
+  "adjWhites": "Whites",
+  "adjBlacks": "Blacks",
+  "adjTemperature": "Temperature",
+  "adjTint": "Tint",
+  "adjVibrance": "Vibrance",
+  "adjSaturation": "Saturation",
+  "adjVignette": "Vignette",
+  "adjFade": "Fade",
+  "adjGrain": "Grain",
+  "groupCurve": "Curve",
+  "groupColorMix": "Color mix",
+  "basicSection": "Basic",
+  "bandRed": "Red",
+  "bandOrange": "Orange",
+  "bandYellow": "Yellow",
+  "bandGreen": "Green",
+  "bandAqua": "Aqua",
+  "bandBlue": "Blue",
+  "bandPurple": "Purple",
+  "bandMagenta": "Magenta",
+  "hslHue": "Hue",
+  "hslLuminance": "Luminance",
+  "colorRange": "Color range",
+  "curveAll": "All channels",
+  "curveChannel": "Curve channel",
+  "curveEditorLabel": "Tone curve. Drag a point, tap the graph to add one, or select a point and use the sliders.",
+  "curvePoint": "Point {index} of {count}",
+  "@curvePoint": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "curveInput": "Input",
+  "curveOutput": "Output",
+  "addPoint": "Add point",
+  "removePoint": "Remove point",
+  "previousPoint": "Previous point",
+  "nextPoint": "Next point",
+  "resetNamed": "Reset {name}",
+  "@resetNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resetAdjustments": "Reset all adjustments",
+  "setValueTitle": "Set {name}",
+  "@setValueTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "valueRange": "Enter a value from {min} to {max}",
+  "@valueRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "valueEditHint": "Type a value",
+  "applyValue": "Set",
+  "autoEnhance": "Auto enhance",
+  "autoEnhanceHint": "Sets light and color from this photo's tones. Undo to revert.",
+  "autoEnhanceApplied": "Auto enhance applied",
+  "histogramLabel": "Histogram of the edited crop",
+  "histogramSummary": "{black}% pure black, {white}% pure white",
+  "@histogramSummary": {
+    "placeholders": {
+      "black": {
+        "type": "String"
+      },
+      "white": {
+        "type": "String"
+      }
+    }
+  },
+  "histogramPending": "Measuring tones",
+  "compareHold": "Hold to see the original",
+  "showingOriginal": "Showing original",
+  "splitView": "Before and after side by side",
+  "beforeLabel": "Before",
+  "afterLabel": "After",
+  "splitPosition": "Divider position",
+  "previewUpdating": "Updating preview",
+  "previewEngineFailed": "Adjustments couldn't start on this device. Crop still works.",
+  "presetOriginal": "Original",
+  "presetIntensity": "Intensity",
+  "presetCategoryAll": "All",
+  "presetCategoryCustom": "Yours",
+  "presetCategories": "Preset groups",
+  "presetPreviewNote": "Previews show each preset on your photo.",
+  "presetsLoadFailed": "Presets couldn't load. Light, color, and effects still work.",
+  "presetLoading": "Rendering preview",
+  "savePreset": "Save as preset",
+  "savePresetHint": "Adjust the photo first",
+  "presetName": "Preset name",
+  "presetNameDefault": "My look",
+  "presetNameRequired": "Enter a name",
+  "presetIncludes": "Include",
+  "presetPrivacyNote": "Crop, rotation, and your photo are never saved in a preset. Presets stay on this device.",
+  "presetSaved": "Saved {name}",
+  "@presetSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presetSaveFailed": "Couldn't save the preset. Try again.",
+  "presetSaveAction": "Save",
+  "manageCustomPresets": "Manage your presets",
+  "renameAction": "Rename",
+  "duplicateAction": "Duplicate",
+  "deleteAction": "Delete",
+  "presetActions": "Actions for {name}",
+  "@presetActions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "renamePresetTitle": "Rename preset",
+  "deletePresetTitle": "Delete {name}?",
+  "@deletePresetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePresetBody": "This removes the preset from this device. Your current edit keeps its look.",
+  "customPresetsEmpty": "Presets you save appear here.",
+  "customPresetsSkipped": "Some saved presets couldn't be read and were skipped.",
+  "customPresetsReadOnly": "Presets were saved by a newer version of Lumora and can't be changed here.",
+  "customPresetsUnavailable": "Your saved presets can't be opened right now. Saving is paused so they stay safe.",
+  "customPresetsActionFailed": "Couldn't update your presets. Try again.",
+  "opLook": "preset",
+  "opLookIntensity": "preset intensity",
+  "opLookRemoved": "preset removal",
+  "opLight": "light",
+  "opCurve": "curve",
+  "opColor": "color",
+  "opColorMix": "color mix",
+  "opEffects": "effects",
+  "opAutoEnhance": "auto enhance",
+  "opReset": "reset",
+  "saveStatusIdle": "Not saved yet",
+  "saveStatusUnsaved": "Unsaved changes",
+  "saveStatusSaving": "Saving…",
+  "saveStatusSaved": "Saved",
+  "saveStatusFailed": "Couldn't save",
+  "retrySaveAction": "Try saving again",
+  "savedToProjects": "Saved to Projects",
+  "leaveUnsavedTitle": "Your latest edits aren't saved",
+  "leaveUnsavedBody": "Lumora couldn't save your latest edits. If you leave now, the project keeps its last saved version.",
+  "leaveUnsavedNewBody": "Lumora couldn't save this photo as a project. If you leave now, your edits are lost. Your original photo stays unchanged.",
+  "leaveWithoutSaving": "Leave without saving",
+  "exportNeedsSave": "Export needs a saved project. Lumora couldn't save, so try again.",
+  "newProject": "New project",
+  "projectsLoading": "Loading projects",
+  "projectsLoadFailedTitle": "Projects couldn't load",
+  "projectsLoadFailedBody": "Lumora couldn't read its project folder. Nothing was changed or deleted.",
+  "searchProjects": "Search projects",
+  "noProjectMatches": "No matching projects",
+  "noProjectMatchesBody": "Try another name or clear the search.",
+  "sortProjects": "Sort projects",
+  "sortModified": "Last edited",
+  "sortCreated": "Date created",
+  "sortName": "Name",
+  "sortedBy": "Sort: {order}",
+  "@sortedBy": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "gridView": "Grid view",
+  "listView": "List view",
+  "projectEdited": "Edited {when}",
+  "@projectEdited": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "projectSourceMissing": "Original copy missing",
+  "projectActionsFor": "More actions for {title}",
+  "@projectActionsFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "openAction": "Open",
+  "projectDetails": "Details",
+  "renameProject": "Rename project",
+  "projectName": "Project name",
+  "projectNameRequired": "Enter a name for the project.",
+  "projectCopyTitle": "{title} copy",
+  "@projectCopyTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projectDuplicated": "Project duplicated",
+  "projectDeleted": "Project deleted",
+  "projectActionFailed": "That didn't work. Nothing was changed.",
+  "projectOpenFailed": "This project couldn't be opened. Its private copy may be damaged.",
+  "deleteProjectTitle": "Delete “{title}”?",
+  "@deleteProjectTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteProjectBody": "This removes the project and its private copy from Lumora. Photos in your gallery and files you've already exported or shared stay where they are.",
+  "detailCreated": "Created",
+  "detailModified": "Last edited",
+  "detailOriginal": "Original",
+  "detailLastExport": "Last export",
+  "detailNever": "Not exported yet",
+  "detailExports": "Exports recorded",
+  "projectPrivateNote": "Lumora keeps a private copy of the original inside the app. Your gallery photo is never edited.",
+  "damagedProjectsTitle": "{count, plural, =1{1 project can't be opened} other{{count} projects can't be opened}}",
+  "@damagedProjectsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "damagedProjectsBody": "Lumora left these files untouched. You can delete them to free space.",
+  "damagedProjectName": "this damaged project",
+  "damageUnreadable": "Project file can't be read",
+  "damageInvalid": "Project file is damaged",
+  "damageNewerVersion": "Made with a newer version of Lumora. Update the app to open it.",
+  "seeAllProjects": "{count, plural, =1{See 1 project} other{See all {count} projects}}",
+  "@seeAllProjects": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryTitle": "Pick up where you left off",
+  "recoveryBody": "“{title}” was open when Lumora closed. Your last saved edits are kept.",
+  "@recoveryBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryOpen": "Open project",
+  "dismissAction": "Dismiss",
+  "storageTitle": "Storage",
+  "storageMeasuring": "Measuring storage",
+  "storageFailedTitle": "Storage couldn't be measured",
+  "storageFailedBody": "Lumora couldn't read its folders. Nothing was changed.",
+  "storageProjects": "{count, plural, =0{No projects} =1{1 project} other{{count} projects}}",
+  "@storageProjects": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storageOriginals": "Private copies of originals",
+  "storageOriginalsNote": "Needed to edit and export again at full resolution.",
+  "storageThumbnails": "Thumbnails",
+  "storageProjectData": "Edit data",
+  "storageTemporaryExports": "Temporary export files",
+  "storageTemporaryExportsNote": "Kept for sharing. Lumora removes them a day after export.",
+  "clearExportsAction": "Clear temporary files",
+  "clearExportsTitle": "Clear temporary export files?",
+  "clearExportsBody": "Copies you saved to the gallery and your projects stay. A share that is still in progress may stop working.",
+  "clearAction": "Clear",
+  "exportsCleared": "Temporary export files cleared",
+  "storageDeleteNote": "To free more space, delete projects you no longer need. Deleting a project never removes photos from your gallery.",
+  "exportTitle": "Export",
+  "exportChecking": "Checking memory…",
+  "exportFileName": "File name",
+  "exportFileNameHelp": "Saved as {name}",
+  "@exportFileNameHelp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFormat": "Format",
+  "formatJpegHelp": "Smaller files for sharing. No transparency.",
+  "formatPngHelp": "Lossless and keeps transparency. Larger files.",
+  "exportQuality": "JPEG quality",
+  "exportQualityValue": "Quality {quality} of 100",
+  "@exportQualityValue": {
+    "placeholders": {
+      "quality": {
+        "type": "int"
+      }
+    }
+  },
+  "exportSocialSize": "Social size",
+  "socialNone": "Keep my crop",
+  "socialSquare": "Square post",
+  "socialPortrait": "Portrait post",
+  "socialStory": "Story",
+  "socialLandscape": "Landscape",
+  "socialPortraitPhoto": "Portrait 3:4",
+  "socialMarketplace": "Marketplace listing",
+  "fitFill": "Fill frame",
+  "fitPad": "Show whole photo",
+  "fitFillHelp": "The photo covers the frame. Edges outside it are cropped; move the position to choose what stays.",
+  "fitPadHelp": "The whole photo fits inside the frame, with a border filling the rest.",
+  "positionHorizontal": "Horizontal position",
+  "positionVertical": "Vertical position",
+  "exportResolution": "Size",
+  "resolutionOriginal": "Original ({edge} px)",
+  "@resolutionOriginal": {
+    "placeholders": {
+      "edge": {
+        "type": "String"
+      }
+    }
+  },
+  "resolutionLongEdge": "{edge} px",
+  "@resolutionLongEdge": {
+    "placeholders": {
+      "edge": {
+        "type": "String"
+      }
+    }
+  },
+  "resolutionCustom": "Custom",
+  "resolutionCustomLabel": "Long edge",
+  "exportCustomSizeError": "Enter a size from {min} to {max} px.",
+  "@exportCustomSizeError": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "exportBackground": "Background",
+  "backgroundWhite": "White",
+  "backgroundBlack": "Black",
+  "backgroundTransparent": "Transparent",
+  "backgroundJpegNote": "JPEG can't store transparency. Choose PNG to keep it.",
+  "exportPrivacyTitle": "What's in the file",
+  "exportPrivacyBody": "Only the edited image. Location, camera details, and other metadata from the original aren't copied, and the rotation is applied to the pixels.",
+  "pixelSize": "{width} × {height} px",
+  "@pixelSize": {
+    "placeholders": {
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "compositionPreview": "Export preview, {size}",
+  "@compositionPreview": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "exportUpscaledNote": "This size enlarges the photo beyond its original pixels, so it may look softer.",
+  "exportMemoryTitle": "Full size needs more memory",
+  "exportMemoryBody": "Exporting at {width} × {height} px needs about {needed} of memory, and about {available} is safe to use right now. Lumora can export at {safe} px on the long edge instead.",
+  "@exportMemoryBody": {
+    "placeholders": {
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      },
+      "safe": {
+        "type": "String"
+      }
+    }
+  },
+  "exportMemoryNoOptionBody": "Exporting at {width} × {height} px needs more memory than this device has available right now. Close other apps or choose a smaller size, then try again.",
+  "@exportMemoryNoOptionBody": {
+    "placeholders": {
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "exportAtSize": "Export at {edge} px",
+  "@exportAtSize": {
+    "placeholders": {
+      "edge": {
+        "type": "String"
+      }
+    }
+  },
+  "stagePreparing": "Preparing",
+  "stageDecoding": "Reading the original",
+  "stageRendering": "Applying your edits",
+  "stageEncoding": "Encoding the file",
+  "stageFinalizing": "Finishing",
+  "stageCompleted": "Export complete",
+  "stageFailed": "Export failed",
+  "exportCancelling": "Cancelling…",
+  "exportCancelled": "Export cancelled. No file was created.",
+  "exportErrorMissingSource": "The project's private copy of the original is missing, so it can't be exported.",
+  "exportErrorStorage": "Not enough free storage for this export. Free up space or choose a smaller size.",
+  "exportErrorMemory": "This export needs more memory than is available. Choose a smaller size.",
+  "exportErrorDecode": "The original photo couldn't be read.",
+  "exportErrorEncode": "The image couldn't be encoded. Try the other format.",
+  "exportErrorUnsupported": "This format isn't available on this device.",
+  "exportErrorGeneric": "Export failed. Nothing was saved. Try again.",
+  "exportDoneTitle": "Export ready",
+  "exportReady": "Rendered at full quality and ready",
+  "exportedImageLabel": "Exported image {name}",
+  "@exportedImageLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPreviewUnavailable": "Preview unavailable",
+  "saveToGallery": "Save to gallery",
+  "gallerySaving": "Saving to gallery…",
+  "gallerySavedShort": "Saved to gallery",
+  "gallerySaved": "Saved to Pictures/Lumora in your gallery",
+  "galleryFailed": "Couldn't save to the gallery. The exported file is still here; try again.",
+  "galleryUnsupported": "Saving to the gallery needs Android 10 or later. You can still share the file.",
+  "shareAction": "Share",
+  "shareNote": "Opens Android's share sheet. You choose the app and the recipient.",
+  "shareSheetOpened": "Share sheet opened",
+  "shareFailed": "The share sheet couldn't open. Try again.",
+  "continueEditing": "Continue editing",
+  "backToProjects": "Back to projects",
+  "exportTemporaryNote": "This file is kept in Lumora for a day so you can share it. Save it to the gallery to keep it.",
+  "projectMissingTitle": "Project not found",
+  "projectMissingBody": "It may have been deleted."
+}

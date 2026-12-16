@@ -1,0 +1,346 @@
+/// Versioned, local project manifests.
+///
+/// A project stores compact edit parameters and an immutable snapshot of the
+/// applied look's executable values, never only a preset ID, so a project
+/// renders the same after presets are renamed, edited, or deleted. Parsing
+/// treats manifests as untrusted input: every value is type- and range-checked.
+library;
+
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
+
+import '../export/export_format.dart';
+import '../media/media_model.dart';
+import '../processing/adjustments.dart';
+import '../processing/preset_definitions.dart';
+import '../workspace/edit_state.dart';
+import '../workspace/image_geometry.dart';
+
+/// Manifest schema written by this version.
+const projectSchemaVersion = 1;
+
+/// Fixed name of the project-owned source copy inside a project directory.
+const projectSourceFile = 'source.media';
+
+final _idPattern = RegExp(r'^[0-9a-f]{32}$');
+
+bool isProjectId(String value) => _idPattern.hasMatch(value);
+
+/// Metadata of the project-owned source copy.
+@immutable
+class ProjectSource {
+  const ProjectSource({
+    required this.format,
+    required this.byteSize,
+    required this.width,
+    required this.height,
+    this.exifOrientation,
+  });
+
+  factory ProjectSource.of(SourceMedia media) => ProjectSource(
+    format: media.format,
+    byteSize: media.byteSize,
+    width: media.pixelWidth,
+    height: media.pixelHeight,
+    exifOrientation: media.exifOrientation,
+  );
+
+  final ImageFormat format;
+  final int byteSize;
+
+  /// Oriented (display) dimensions.
+  final int width;
+  final int height;
+  final int? exifOrientation;
+
+  Size get size => Size(width.toDouble(), height.toDouble());
+
+  Map<String, Object?> toJson() => {
+    'file': projectSourceFile,
+    'format': format.name,
+    'byteSize': byteSize,
+    'width': width,
+    'height': height,
+    'exifOrientation': ?exifOrientation,
+  };
+
+  static ProjectSource fromJson(Object? data) {
+    final map = _map(data, 'source');
+    if (map['file'] != projectSourceFile) {
+      throw const FormatException('Unexpected source file');
+    }
+    final orientation = map['exifOrientation'];
+    return ProjectSource(
+      format: _enum(ImageFormat.values, map['format']),
+      byteSize: _int(map['byteSize'], 1, 1 << 40),
+      width: _int(map['width'], 1, 1 << 20),
+      height: _int(map['height'], 1, 1 << 20),
+      exifOrientation: orientation == null ? null : _int(orientation, 1, 8),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectSource &&
+      other.format == format &&
+      other.byteSize == byteSize &&
+      other.width == width &&
+      other.height == height &&
+      other.exifOrientation == exifOrientation;
+
+  @override
+  int get hashCode =>
+      Object.hash(format, byteSize, width, height, exifOrientation);
+}
+
+/// One completed export. Records describe what was produced; the output itself
+/// may have moved or been deleted outside the app.
+@immutable
+class ExportRecord {
+  const ExportRecord({
+    required this.at,
+    required this.format,
+    required this.width,
+    required this.height,
+    required this.byteSize,
+    this.savedToGallery = false,
+  });
+
+  final DateTime at;
+  final ExportFormat format;
+  final int width;
+  final int height;
+  final int byteSize;
+  final bool savedToGallery;
+
+  ExportRecord markSaved() => ExportRecord(
+    at: at,
+    format: format,
+    width: width,
+    height: height,
+    byteSize: byteSize,
+    savedToGallery: true,
+  );
+
+  Map<String, Object?> toJson() => {
+    'at': at.toUtc().toIso8601String(),
+    'format': format.name,
+    'width': width,
+    'height': height,
+    'byteSize': byteSize,
+    'savedToGallery': savedToGallery,
+  };
+
+  static ExportRecord fromJson(Object? data) {
+    final map = _map(data, 'export');
+    return ExportRecord(
+      at: _date(map['at']),
+      format: _enum(ExportFormat.values, map['format']),
+      width: _int(map['width'], 1, 1 << 20),
+      height: _int(map['height'], 1, 1 << 20),
+      byteSize: _int(map['byteSize'], 1, 1 << 40),
+      savedToGallery: _bool(map['savedToGallery']),
+    );
+  }
+}
+
+@immutable
+class Project {
+  const Project({
+    required this.id,
+    required this.title,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.source,
+    required this.edit,
+    this.exports = const [],
+  });
+
+  static const maxTitleLength = 60;
+  static const maxExportRecords = 20;
+
+  final String id;
+  final String title;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final ProjectSource source;
+  final EditState edit;
+
+  /// Newest first, at most [maxExportRecords].
+  final List<ExportRecord> exports;
+
+  DateTime? get lastExportedAt => exports.isEmpty ? null : exports.first.at;
+
+  Project copyWith({
+    String? title,
+    DateTime? updatedAt,
+    EditState? edit,
+    List<ExportRecord>? exports,
+  }) => Project(
+    id: id,
+    title: title ?? this.title,
+    createdAt: createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    source: source,
+    edit: edit ?? this.edit,
+    exports: exports ?? this.exports,
+  );
+
+  Project withExport(ExportRecord record) => copyWith(
+    exports: List.unmodifiable([record, ...exports].take(maxExportRecords)),
+  );
+
+  Map<String, Object?> toJson() => {
+    'schemaVersion': projectSchemaVersion,
+    'id': id,
+    'studio': 'photo',
+    'title': title,
+    'createdAt': createdAt.toUtc().toIso8601String(),
+    'updatedAt': updatedAt.toUtc().toIso8601String(),
+    'source': source.toJson(),
+    'recipeVersion': imageEngineVersion,
+    'edit': editStateToJson(edit),
+    'exports': [for (final e in exports) e.toJson()],
+  };
+
+  /// Parses an untrusted manifest. Throws [FormatException].
+  static Project fromJson(Object? data) {
+    final map = _map(data, 'project');
+    if (map['schemaVersion'] != projectSchemaVersion) {
+      throw const FormatException('Unsupported schema version');
+    }
+    if (map['studio'] != 'photo') {
+      throw const FormatException('Unsupported studio');
+    }
+    if (map['recipeVersion'] != imageEngineVersion) {
+      throw const FormatException('Unsupported recipe version');
+    }
+    final id = map['id'];
+    if (id is! String || !isProjectId(id)) {
+      throw const FormatException('Invalid project ID');
+    }
+    final title = map['title'];
+    if (title is! String ||
+        title.trim().isEmpty ||
+        title.length > maxTitleLength) {
+      throw const FormatException('Invalid title');
+    }
+    final exports = map['exports'] ?? const [];
+    if (exports is! List || exports.length > maxExportRecords) {
+      throw const FormatException('Invalid exports');
+    }
+    return Project(
+      id: id,
+      title: title,
+      createdAt: _date(map['createdAt']),
+      updatedAt: _date(map['updatedAt']),
+      source: ProjectSource.fromJson(map['source']),
+      edit: editStateFromJson(map['edit']),
+      exports: List.unmodifiable(exports.map(ExportRecord.fromJson)),
+    );
+  }
+}
+
+Map<String, Object?> editStateToJson(EditState edit) {
+  final g = edit.geometry;
+  final look = edit.look;
+  return {
+    'geometry': {
+      'quarterTurns': g.quarterTurns,
+      'flipHorizontal': g.flipHorizontal,
+      'crop': [g.crop.left, g.crop.top, g.crop.right, g.crop.bottom],
+      'aspect': g.aspect.name,
+      'aspectTurned': g.aspectTurned,
+    },
+    'look': look == null
+        ? null
+        : {
+            'id': look.id,
+            'intensity': look.intensity,
+            'adjustments': look.adjustments.toJson(),
+          },
+    'manual': edit.manual.toJson(),
+  };
+}
+
+EditState editStateFromJson(Object? data) {
+  final map = _map(data, 'edit');
+  final g = _map(map['geometry'], 'geometry');
+  final crop = g['crop'];
+  if (crop is! List || crop.length != 4) {
+    throw const FormatException('Invalid crop');
+  }
+  final c = [for (final v in crop) _double(v, 0, 1)];
+  if (c[2] - c[0] <= 0 || c[3] - c[1] <= 0) {
+    throw const FormatException('Empty crop');
+  }
+  final geometry = ImageGeometry(
+    quarterTurns: _int(g['quarterTurns'], 0, 3),
+    flipHorizontal: _bool(g['flipHorizontal']),
+    crop: Rect.fromLTRB(c[0], c[1], c[2], c[3]),
+    aspect: _enum(CropAspect.values, g['aspect']),
+    aspectTurned: _bool(g['aspectTurned']),
+  );
+  AppliedLook? look;
+  final lookData = map['look'];
+  if (lookData != null) {
+    final l = _map(lookData, 'look');
+    final id = l['id'];
+    if (id is! String ||
+        id.length > 80 ||
+        !RegExp(r'^(preset|custom):[A-Za-z0-9]+$').hasMatch(id)) {
+      throw const FormatException('Invalid look ID');
+    }
+    look = AppliedLook(
+      id: id,
+      adjustments: Adjustments.fromJson(l['adjustments']),
+      intensity: _double(l['intensity'], 0, 1),
+    );
+  }
+  return EditState(
+    geometry: geometry,
+    look: look,
+    manual: Adjustments.fromJson(map['manual'] ?? const {}),
+  );
+}
+
+Map<String, Object?> _map(Object? value, String name) {
+  if (value is! Map) throw FormatException('Invalid $name');
+  return value.cast<String, Object?>();
+}
+
+int _int(Object? value, int min, int max) {
+  if (value is! int || value < min || value > max) {
+    throw const FormatException('Invalid integer');
+  }
+  return value;
+}
+
+double _double(Object? value, double min, double max) {
+  if (value is! num) throw const FormatException('Invalid number');
+  final v = value.toDouble();
+  if (!v.isFinite || v < min || v > max) {
+    throw const FormatException('Number out of range');
+  }
+  return v;
+}
+
+bool _bool(Object? value) {
+  if (value is! bool) throw const FormatException('Invalid flag');
+  return value;
+}
+
+T _enum<T extends Enum>(List<T> values, Object? name) {
+  for (final v in values) {
+    if (v.name == name) return v;
+  }
+  throw const FormatException('Unknown value');
+}
+
+DateTime _date(Object? value) {
+  if (value is! String) throw const FormatException('Invalid date');
+  final parsed = DateTime.tryParse(value);
+  if (parsed == null) throw const FormatException('Invalid date');
+  return parsed.toUtc();
+}

@@ -1,0 +1,62 @@
+# Project context
+
+Lumora Studio is an Android-first creative application for photo, design, video, and audio workflows. The product uses the Glacier Blue identity and prioritizes offline use on low- and mid-range Android devices.
+
+## Architecture
+
+- `lib/main.dart` owns startup routing and applies language and theme. `lib/preferences.dart` reads and writes one versioned local preference record.
+- `lib/onboarding` contains startup feedback, language selection, welcome, and the three-page tour. Replay opens a route above the existing shell.
+- `lib/guest_profile.dart` presents device-local guest settings, privacy, and tour replay.
+- `lib/studio_shell.dart` defines Home, Studios, Projects, and Profile. It retains visited tabs across switches and uses contextual Navigator routes for discovery.
+- `lib/discovery` owns the dashboard, unified search, and responsive discovery layouts.
+- `lib/presets` defines the typed catalog, collection and preset screens, and favorite state above the Navigator.
+- `lib/preferences.dart` stores stable favorite preset IDs in the existing versioned record with theme, language, and onboarding completion.
+- `lib/design_system` owns theme roles and reusable presentation components.
+- `lib/studios` owns the typed registry, enablement flags, and searchable directory. Availability is separate from planned capabilities. `implementedCapabilities` enables verified workflow capabilities per studio. Photo Studio has media import, media preview, geometry editing, preset processing, project persistence, export, and sharing. Detail processing is declared but not implemented.
+- `lib/media` owns typed media models and limits, bounded byte inspection, the importer, and the platform picker interface. It also contains the import and preview screens. `android/.../MediaImportChannel.kt` launches the system pickers and copies selections into private storage.
+- `lib/processing` is the pure-Dart photo engine with no Flutter imports: typed adjustments and `RenderRecipe`, tone curves, the reference color pipeline, the shaped 3D LUT renderer with vignette and grain, image analysis and Auto Enhance, preset definition parsing, and `ProcessingEngine`, which runs renders in a worker isolate.
+- `lib/presets` also holds custom presets (`custom_presets.dart`) and `PresetServices`, which provides bundled definitions and the custom library to the widget tree.
+- `lib/workspace` owns the universal creative workspace. It contains the canonical geometry model, bounded edit history of `EditState` snapshots (geometry, applied look, manual adjustments), `EditorSession` with `WorkspaceProfile`, `PreviewController`, the neutral media canvas with crop overlay and compare, the adjustment controls and panels, the curve editor, the preset panel, and the responsive workspace screen. Processing state stays independent of widgets.
+- `lib/projects` owns the project model and manifest codec, `ProjectStore` (directories, atomic writes, scans, deletion), `ProjectLibrary` (app-wide state), `ProjectAutosaver`, thumbnails, `ProjectServices`, and the library, recent projects, recovery, actions, details, and storage screens.
+- `lib/export` owns export planning and the pure-Dart full-resolution pipeline, `ExportJob` (stages, isolate render, cancellation, cleanup), the platform bridge, and the export settings and result screens. `android/.../ExportChannel.kt` encodes, saves to MediaStore, and shares through `LumoraFileProvider`.
+- `lib/l10n` contains the English and Indonesian ARB sources. Generated delegates use the existing `material_ui` package. Studio display strings are mapped from stable registry IDs at the UI boundary.
+- `android` contains the Flutter runner (`FlutterFragmentActivity`), the media import channel, the photo picker backport declaration, and the Android 24–30 and Android 31+ splash resources. The app requests no permissions.
+
+```mermaid
+flowchart LR
+    App[LumoraApp] --> Preferences[Device preferences]
+    App --> Shell[StudioShell]
+    App --> Sweep[Launch sweep of abandoned imports]
+    Shell --> Home[Home and Quick Create]
+    Shell --> Directory[Studio directory and details]
+    Directory --> Registry[Studio registry and capabilities]
+    Home --> Import[Import source screen]
+    Directory --> Import
+    Import --> Picker[Android photo picker or SAF]
+    Picker --> Copy[Private copy in no_backup/session_imports]
+    Copy --> Validate[Signature, structure, EXIF, limits]
+    Validate --> Preview[Bounded preview and metadata]
+    Preview --> Workspace[Creative workspace]
+    Workspace --> Session[EditorSession: EditState history and dirty state]
+    Workspace --> Canvas[Neutral canvas: zoom, pan, crop, compare]
+    Session --> Recipe[RenderRecipe: look x intensity + manual]
+    Recipe --> Engine[ProcessingEngine worker isolate: LUT, vignette, grain, histogram]
+    Engine --> Canvas
+    Definitions[Bundled preset JSON] --> Recipe
+    Custom[Custom presets in preferences] --> Recipe
+    Session -->|release| Copy
+    Session --> Autosave[ProjectAutosaver]
+    Autosave --> Projects[no_backup/projects: source, manifest, thumbnail]
+    Projects --> Library[Project library and Home]
+    Library --> Workspace
+    Projects --> Export[ExportJob: decode original, render isolate]
+    Export --> Encode[Android Bitmap encoder in cache/exports]
+    Encode --> Gallery[MediaStore Pictures/Lumora]
+    Encode --> Share[FileProvider and share sheet]
+```
+
+## Product constraints
+
+Keep guest access and initial workflows offline-first and free-first. Preserve originals through non-destructive editing. Keep media private and process locally. Enable account integrations only when real authentication exists. Photo import, preview, geometry editing, presets, and Light, Color, and Effects adjustments are implemented and run locally. Projects, export, gallery saving, and Android sharing are implemented; their Android runtime checks are pending. Detail and on-device AI enter in their implementation phases. Ordinary photographic adjustments are deterministic filters and are not described as AI. Enable workflows when the app can report real outcomes. The app currently ships English and Indonesian, including native Material control labels.
+
+See the [roadmap](ROADMAP.md), [design system](DESIGN_SYSTEM.md), [decisions](DECISIONS.md), and [device QA](DEVICE_QA.md).

@@ -1,0 +1,2083 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Lumora Studio';
+
+  @override
+  String get languageTitle => 'Choose your language';
+
+  @override
+  String get languageIntro =>
+      'Use Lumora in the language you prefer. You can change it anytime in Settings.';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get indonesian => 'Bahasa Indonesia';
+
+  @override
+  String get nextAction => 'Continue';
+
+  @override
+  String get skipAction => 'Skip';
+
+  @override
+  String get closeAction => 'Close';
+
+  @override
+  String get backAction => 'Back';
+
+  @override
+  String get startCreating => 'Start creating';
+
+  @override
+  String get welcomeTitle => 'Your creativity. Your rules.';
+
+  @override
+  String get welcomeIntro =>
+      'Discover an offline creative workspace for photography, design, video, and sound. Editing tools and presets are in development.';
+
+  @override
+  String get welcomePrivacy => 'Get started as a guest, without an account.';
+
+  @override
+  String get languageSetting => 'Language';
+
+  @override
+  String get onboardingPresetTitle => 'Find your starting point';
+
+  @override
+  String get onboardingPresetBody =>
+      'Curated presets are planned to give you a starting point for color, tone, and style. You’ll be able to preview a look and adjust it to suit your work.';
+
+  @override
+  String get onboardingWorkflowTitle => 'From import to export';
+
+  @override
+  String get onboardingWorkflowBody =>
+      'Here’s how editing will work once the creative tools are available.';
+
+  @override
+  String get workflowImport => 'Import media';
+
+  @override
+  String get workflowPreset => 'Choose a preset';
+
+  @override
+  String get workflowAdjust => 'Preview and adjust';
+
+  @override
+  String get workflowExport => 'Export and share';
+
+  @override
+  String get onboardingPrivacyTitle => 'Create on your terms';
+
+  @override
+  String get onboardingPrivacyBody =>
+      'Browse as a guest, even offline. The planned editing tools are designed to process media on your device without requiring cloud processing.';
+
+  @override
+  String get permissionTitle => 'Media access';
+
+  @override
+  String get permissionBody =>
+      'Lumora asks for nothing up front. When you import, Android\'s picker shares only the photo you choose.';
+
+  @override
+  String onboardingStep(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get loadingPreferences => 'Opening your workspace…';
+
+  @override
+  String get startupErrorTitle => 'Your preferences couldn’t be loaded';
+
+  @override
+  String get startupErrorBody =>
+      'Try again or open the guest workspace with default settings for this session. Your saved preferences will stay on this device.';
+
+  @override
+  String get retryAction => 'Try again';
+
+  @override
+  String get recoveryAction => 'Continue for this session';
+
+  @override
+  String get saveError => 'Couldn’t save your changes. Try the action again.';
+
+  @override
+  String get recoverySession => 'Changes in this session won’t be saved.';
+
+  @override
+  String get workspaceNav => 'Workspace';
+
+  @override
+  String get studiosNav => 'Studios';
+
+  @override
+  String get settingsNav => 'Settings';
+
+  @override
+  String get workspaceTitle => 'Your creative workspace';
+
+  @override
+  String get workspaceIntro =>
+      'Discover specialized studios for photography, design, video, and sound.';
+
+  @override
+  String get exploreStudios => 'Explore studios';
+
+  @override
+  String get guestWorkspace => 'Guest workspace';
+
+  @override
+  String get guestWorkspaceInfo =>
+      'Browse the studio directory offline, without an account.';
+
+  @override
+  String get guestProfile => 'Guest profile';
+
+  @override
+  String get guestProfileInfo =>
+      'You’re using Lumora on this device as a guest.';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get matchDevice => 'Match device';
+
+  @override
+  String get lightMode => 'Light';
+
+  @override
+  String get darkMode => 'Dark';
+
+  @override
+  String get privacySection => 'Privacy and permissions';
+
+  @override
+  String get profilePrivacy =>
+      'Your guest preferences are stored on this device. This workspace can be used offline.';
+
+  @override
+  String get replayOnboarding => 'Replay onboarding';
+
+  @override
+  String get applicationInfo => 'About Lumora Studio';
+
+  @override
+  String get applicationDescription =>
+      'An offline creative workspace with a directory of planned studios.';
+
+  @override
+  String get creativeStudios => 'Creative studios';
+
+  @override
+  String get creativeStudiosIntro =>
+      'Browse the tools planned for Lumora Studio.';
+
+  @override
+  String get searchStudios => 'Search studios';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get resetSearch => 'Reset search';
+
+  @override
+  String get noStudios => 'No studios found';
+
+  @override
+  String get searchHint => 'Try a studio name or a topic such as photography.';
+
+  @override
+  String get available => 'Available';
+
+  @override
+  String get inDevelopment => 'In development';
+
+  @override
+  String get exportAction => 'Export';
+
+  @override
+  String get comparisonLabel => 'Before and after preview';
+
+  @override
+  String get revealOriginal => 'Reveal original';
+
+  @override
+  String sliderValue(Object label, Object value) {
+    return '$label, $value';
+  }
+
+  @override
+  String get photoName => 'Photo Studio';
+
+  @override
+  String get photoDescription =>
+      'Color, light, and detail for everyday photography.';
+
+  @override
+  String get productName => 'Product Studio';
+
+  @override
+  String get productDescription =>
+      'Clean product imagery for catalogs and storefronts.';
+
+  @override
+  String get socialName => 'Social Media Studio';
+
+  @override
+  String get socialDescription => 'Layouts for posts, stories, and covers.';
+
+  @override
+  String get campaignName => 'Campaign Studio';
+
+  @override
+  String get campaignDescription =>
+      'Coordinated creative assets in multiple sizes.';
+
+  @override
+  String get videoName => 'Video Studio';
+
+  @override
+  String get videoDescription => 'Trim, grade, and assemble video clips.';
+
+  @override
+  String get audioName => 'Audio Studio';
+
+  @override
+  String get audioDescription => 'Clean up and shape recorded sound.';
+
+  @override
+  String get portraitName => 'Portrait Studio';
+
+  @override
+  String get portraitDescription =>
+      'Refine portraits and create profile photography.';
+
+  @override
+  String get interiorName => 'Interior Studio';
+
+  @override
+  String get interiorDescription =>
+      'Balance light and color in photographs of spaces.';
+
+  @override
+  String get foodName => 'Food Studio';
+
+  @override
+  String get foodDescription => 'Food photography and menu layouts.';
+
+  @override
+  String get automotiveName => 'Automotive Studio';
+
+  @override
+  String get automotiveDescription =>
+      'Vehicle photography, listings, and showroom layouts.';
+
+  @override
+  String get fashionName => 'Fashion Studio';
+
+  @override
+  String get fashionDescription => 'Build lookbooks and present collections.';
+
+  @override
+  String get brandingName => 'Branding Studio';
+
+  @override
+  String get brandingDescription =>
+      'Apply a visual identity to stationery and mockups.';
+
+  @override
+  String get realEstateName => 'Real Estate Studio';
+
+  @override
+  String get realEstateDescription =>
+      'Prepare property photography and listing brochures.';
+
+  @override
+  String get homeNav => 'Home';
+
+  @override
+  String get projectsNav => 'Projects';
+
+  @override
+  String get profileNav => 'Profile';
+
+  @override
+  String get globalSearch => 'Global search';
+
+  @override
+  String get searchDiscovery => 'Search studios, presets, and collections';
+
+  @override
+  String get searchDiscoveryIntro =>
+      'Find a studio, a preset, or an entire collection.';
+
+  @override
+  String get noDiscovery => 'No matches found';
+
+  @override
+  String get noDiscoveryBody =>
+      'Try a studio name, preset category, or collection title.';
+
+  @override
+  String get homeHeadline => 'Find your next look.';
+
+  @override
+  String get homeIntro => 'Explore creative studios and curated preset ideas.';
+
+  @override
+  String get exploreCollection => 'Explore collection';
+
+  @override
+  String get quickCreate => 'Quick Create';
+
+  @override
+  String get photoShortcut => 'Photo';
+
+  @override
+  String get productShortcut => 'Product';
+
+  @override
+  String get socialShortcut => 'Social';
+
+  @override
+  String get videoShortcut => 'Video';
+
+  @override
+  String get discoverStudios => 'Discover Studios';
+
+  @override
+  String get presetExplorer => 'Preset Explorer';
+
+  @override
+  String get presetsLabel => 'Presets';
+
+  @override
+  String get presetCollections => 'Preset Collections';
+
+  @override
+  String get curatedCollections => 'Curated Collections';
+
+  @override
+  String get browseCollections => 'Browse collections';
+
+  @override
+  String get browsePresets => 'Browse presets';
+
+  @override
+  String get recentProjects => 'Recent Projects';
+
+  @override
+  String get noProjects => 'No projects yet';
+
+  @override
+  String get noProjectsBody =>
+      'Import a photo to start. Your edits are saved here automatically, on this device only.';
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get studioCategoryPhoto => 'Photography';
+
+  @override
+  String get studioCategoryBusiness => 'Business';
+
+  @override
+  String get studioCategoryDesign => 'Design';
+
+  @override
+  String get studioCategoryMedia => 'Media';
+
+  @override
+  String get studioCategories => 'Studio categories';
+
+  @override
+  String get presetCategoriesLabel => 'Preset categories';
+
+  @override
+  String get studioGuide => 'Planned capabilities';
+
+  @override
+  String get studioMedia => 'Planned media and output';
+
+  @override
+  String get studioInput => 'Input';
+
+  @override
+  String get studioOutput => 'Output';
+
+  @override
+  String get studioDisabled =>
+      'Editing tools for this studio are in development. You can browse its related preset collections.';
+
+  @override
+  String get mediaImage => 'Images';
+
+  @override
+  String get mediaVideo => 'Video';
+
+  @override
+  String get mediaAudio => 'Audio';
+
+  @override
+  String get mediaText => 'Text';
+
+  @override
+  String get mediaVector => 'Vectors';
+
+  @override
+  String get relatedCollections => 'Related collections';
+
+  @override
+  String get relatedPresets => 'Related presets';
+
+  @override
+  String get illustrativePreview => 'Illustrative preview';
+
+  @override
+  String get presetDisabled =>
+      'The processing engine is in development. This photograph illustrates the intended mood.';
+
+  @override
+  String get studioIllustration => 'Illustrative studio imagery';
+
+  @override
+  String get applyPreset => 'Apply preset';
+
+  @override
+  String get compatibleStudio => 'Compatible studio';
+
+  @override
+  String get searchPresets => 'Search presets';
+
+  @override
+  String get emptyPresets => 'No presets found';
+
+  @override
+  String get emptyPresetsBody => 'Try a different search or category.';
+
+  @override
+  String get presetCatalogIntro =>
+      'Browse illustrative looks for tools currently in development.';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get addFavorite => 'Save to favorites';
+
+  @override
+  String get removeFavorite => 'Remove from favorites';
+
+  @override
+  String get emptyFavorites => 'No favorites yet';
+
+  @override
+  String get emptyFavoritesBody => 'Save a preset to return to it here.';
+
+  @override
+  String get favoriteSaveError => 'Couldn’t update favorites. Try again.';
+
+  @override
+  String get artGlacier => 'Snowy mountains above a glacial river';
+
+  @override
+  String get artFilm => 'City street in warm film tones';
+
+  @override
+  String get artSunset => 'Mediterranean terrace in golden light';
+
+  @override
+  String get artCafe => 'Café table in cream and peach tones';
+
+  @override
+  String get artNight => 'Wet city street at night';
+
+  @override
+  String get artMeadow => 'Misty meadow and still pool';
+
+  @override
+  String get artPerfume => 'Amber perfume bottle on limestone';
+
+  @override
+  String get artTrain => 'Train rounding a curve between buildings';
+
+  @override
+  String get artFlowers => 'Ivory flowers and a wedding ring';
+
+  @override
+  String get artMono => 'Concrete architecture in black and white';
+
+  @override
+  String get artFood => 'Colorful ingredients on a table';
+
+  @override
+  String get artCar => 'Graphite car in a concrete garage';
+
+  @override
+  String get artIce => 'Skier above a blue lake and snowy peaks';
+
+  @override
+  String get artStudioTable => 'Camera and photographs on a studio table';
+
+  @override
+  String get categoryCinematic => 'Cinematic';
+
+  @override
+  String get categoryGlacierBlue => 'Glacier Blue';
+
+  @override
+  String get categoryKorean => 'Korean Aesthetic';
+
+  @override
+  String get categoryAnalog => 'Analog Film';
+
+  @override
+  String get categoryVintage => 'Vintage';
+
+  @override
+  String get categoryLuxury => 'Luxury';
+
+  @override
+  String get categoryMoody => 'Dark and Moody';
+
+  @override
+  String get categoryNatural => 'Natural';
+
+  @override
+  String get categoryTravel => 'Travel';
+
+  @override
+  String get categoryWedding => 'Wedding';
+
+  @override
+  String get categoryFood => 'Food';
+
+  @override
+  String get categoryAutomotive => 'Automotive';
+
+  @override
+  String get categoryMonochrome => 'Monochrome';
+
+  @override
+  String get collectionGlacierName => 'Glacier Collection';
+
+  @override
+  String get collectionGlacierDescription =>
+      'Cool lake blues, crisp daylight, and clear winter skies.';
+
+  @override
+  String get presetGlacialLightName => 'Glacial Light';
+
+  @override
+  String get presetGlacialLightDescription =>
+      'A crisp winter direction with cool water and clean highlights.';
+
+  @override
+  String get presetAlpineAirName => 'Alpine Air';
+
+  @override
+  String get presetAlpineAirDescription =>
+      'A bright, open look for landscapes and places.';
+
+  @override
+  String get collectionGoldenHourName => 'Golden Hour';
+
+  @override
+  String get collectionGoldenHourDescription =>
+      'Amber light for outdoor stories and late afternoons.';
+
+  @override
+  String get presetAmberTerraceName => 'Amber Terrace';
+
+  @override
+  String get presetAmberTerraceDescription =>
+      'Late sun, warm skin tones, and soft shade.';
+
+  @override
+  String get presetLastSunName => 'Last Sun';
+
+  @override
+  String get presetLastSunDescription =>
+      'Soft amber light and muted, earthy color.';
+
+  @override
+  String get collectionAnalogStoriesName => 'Analog Stories';
+
+  @override
+  String get collectionAnalogStoriesDescription =>
+      'Tactile grain and the warmth of everyday film.';
+
+  @override
+  String get presetContactPrintName => 'Contact Print';
+
+  @override
+  String get presetContactPrintDescription =>
+      'Fine grain and warm midtones inspired by film prints.';
+
+  @override
+  String get presetPaperFadeName => 'Paper Fade';
+
+  @override
+  String get presetPaperFadeDescription =>
+      'Faded blacks and a nostalgic print finish.';
+
+  @override
+  String get collectionSoftSeoulName => 'Soft Seoul';
+
+  @override
+  String get collectionSoftSeoulDescription =>
+      'Creamy light and pastel restraint for quiet moments.';
+
+  @override
+  String get presetLinenLightName => 'Linen Light';
+
+  @override
+  String get presetLinenLightDescription =>
+      'Soft cream tones for calm lifestyle imagery.';
+
+  @override
+  String get presetPeachMilkName => 'Peach Milk';
+
+  @override
+  String get presetPeachMilkDescription =>
+      'Gentle peach highlights and low contrast.';
+
+  @override
+  String get collectionAfterDarkName => 'After Dark';
+
+  @override
+  String get collectionAfterDarkDescription =>
+      'Night scenes with reflections and deep shadows.';
+
+  @override
+  String get presetNeonRainName => 'Neon Rain';
+
+  @override
+  String get presetNeonRainDescription =>
+      'Wet reflections and subdued night color.';
+
+  @override
+  String get presetNightDialogueName => 'Night Dialogue';
+
+  @override
+  String get presetNightDialogueDescription =>
+      'A planned tone for intimate, close-miked voice recordings.';
+
+  @override
+  String get collectionNaturalEssentialsName => 'Natural Essentials';
+
+  @override
+  String get collectionNaturalEssentialsDescription =>
+      'True-to-life color and soft daylight.';
+
+  @override
+  String get presetSoftMeadowName => 'Soft Meadow';
+
+  @override
+  String get presetSoftMeadowDescription =>
+      'Gentle greens and natural daylight.';
+
+  @override
+  String get presetDaylightBalanceName => 'Daylight Balance';
+
+  @override
+  String get presetDaylightBalanceDescription =>
+      'Balanced highlights and neutral whites.';
+
+  @override
+  String get collectionLuxuryEditorialName => 'Luxury Editorial';
+
+  @override
+  String get collectionLuxuryEditorialDescription =>
+      'Quiet tones and deliberate shadows for products and brands.';
+
+  @override
+  String get presetAmberGlassName => 'Amber Glass';
+
+  @override
+  String get presetAmberGlassDescription =>
+      'Warm highlights and rich brown shadow.';
+
+  @override
+  String get presetStoneAndLightName => 'Stone & Light';
+
+  @override
+  String get presetStoneAndLightDescription =>
+      'Warm neutrals and crisp directional shadows.';
+
+  @override
+  String get collectionUrbanCinemaName => 'Urban Cinema';
+
+  @override
+  String get collectionUrbanCinemaDescription =>
+      'Directed light and grounded color for city stories.';
+
+  @override
+  String get presetCityFrameName => 'City Frame';
+
+  @override
+  String get presetCityFrameDescription =>
+      'Amber daylight against cooler urban shadows.';
+
+  @override
+  String get presetBluePlatformName => 'Blue Platform';
+
+  @override
+  String get presetBluePlatformDescription =>
+      'A subdued cool palette for city campaigns.';
+
+  @override
+  String get collectionWeddingMemoriesName => 'Wedding Memories';
+
+  @override
+  String get collectionWeddingMemoriesDescription =>
+      'Ivory highlights and soft color for celebrations.';
+
+  @override
+  String get presetIvoryVowsName => 'Ivory Vows';
+
+  @override
+  String get presetIvoryVowsDescription =>
+      'Airy detail and subtle warmth for celebrations.';
+
+  @override
+  String get presetSilkBouquetName => 'Silk Bouquet';
+
+  @override
+  String get presetSilkBouquetDescription =>
+      'Soft whites and fine textile detail.';
+
+  @override
+  String get collectionMonoNoirName => 'Mono Noir';
+
+  @override
+  String get collectionMonoNoirDescription =>
+      'Graphic black and white, from concrete to portraiture.';
+
+  @override
+  String get presetConcreteStudyName => 'Concrete Study';
+
+  @override
+  String get presetConcreteStudyDescription =>
+      'Sharp geometric contrast and deep blacks.';
+
+  @override
+  String get presetSilverGrainName => 'Silver Grain';
+
+  @override
+  String get presetSilverGrainDescription =>
+      'Fine monochrome texture and softer highlights.';
+
+  @override
+  String get collectionFoodEditorialName => 'Food Editorial';
+
+  @override
+  String get collectionFoodEditorialDescription =>
+      'Honest textures and vivid ingredients in natural light.';
+
+  @override
+  String get presetMarketTableName => 'Market Table';
+
+  @override
+  String get presetMarketTableDescription =>
+      'True ingredient color with bright, clean whites.';
+
+  @override
+  String get presetHerbAndSaltName => 'Herb & Salt';
+
+  @override
+  String get presetHerbAndSaltDescription =>
+      'Fresh greens and clear texture under soft light.';
+
+  @override
+  String get collectionAutomotiveSignatureName => 'Automotive Signature';
+
+  @override
+  String get collectionAutomotiveSignatureDescription =>
+      'Sculpted reflections and restrained color for vehicle imagery.';
+
+  @override
+  String get presetGraphiteDriveName => 'Graphite Drive';
+
+  @override
+  String get presetGraphiteDriveDescription =>
+      'Slate reflections and low-key graphite tones.';
+
+  @override
+  String get presetShowroomSteelName => 'Showroom Steel';
+
+  @override
+  String get presetShowroomSteelDescription =>
+      'Clean edges and restrained metallic highlights.';
+
+  @override
+  String get photoCapabilities =>
+      'Adjust light and color, refine detail, and preview photo presets before applying them.';
+
+  @override
+  String get productCapabilities =>
+      'Prepare clean backgrounds and consistent framing for catalogs and storefronts.';
+
+  @override
+  String get socialCapabilities =>
+      'Arrange photos and text for posts, stories, and covers in the formats each platform uses.';
+
+  @override
+  String get campaignCapabilities =>
+      'Create coordinated assets and reuse layouts across campaign sizes.';
+
+  @override
+  String get videoCapabilities =>
+      'Trim and arrange clips, tune color, and layer sound before export.';
+
+  @override
+  String get audioCapabilities =>
+      'Clean up recorded sound, shape tone, and balance levels.';
+
+  @override
+  String get portraitCapabilities =>
+      'Adjust skin tones, soften distracting shadows, and frame photos for profiles.';
+
+  @override
+  String get interiorCapabilities =>
+      'Balance mixed lighting and preserve material colors in room photography.';
+
+  @override
+  String get foodCapabilities =>
+      'Preserve ingredient color and detail, then prepare imagery for menu layouts.';
+
+  @override
+  String get automotiveCapabilities =>
+      'Control reflections and color, then prepare vehicle images for listings.';
+
+  @override
+  String get fashionCapabilities =>
+      'Assemble lookbooks and keep colors consistent across a collection.';
+
+  @override
+  String get brandingCapabilities =>
+      'Apply a consistent visual identity to stationery and brand mockups.';
+
+  @override
+  String get realEstateCapabilities =>
+      'Balance lighting in property photos and arrange them for listing brochures.';
+
+  @override
+  String get earlyAccess => 'Early access';
+
+  @override
+  String get photoEarlyAccess => 'Early access: import and preview';
+
+  @override
+  String get photoEarlyAccessBody =>
+      'Import a photo, then crop, rotate, and flip it without changing the original. Presets, adjustments, saving, and export are in development.';
+
+  @override
+  String get importPhotoAction => 'Import a photo';
+
+  @override
+  String get importTitle => 'Bring in a photo';
+
+  @override
+  String importIntro(String size) {
+    return 'JPEG, PNG, or WebP up to $size. Lumora edits a private copy, so your original stays untouched.';
+  }
+
+  @override
+  String get importGallery => 'Photo gallery';
+
+  @override
+  String get importGalleryBody =>
+      'Android\'s photo picker shares only the photo you choose.';
+
+  @override
+  String get importFiles => 'Files';
+
+  @override
+  String get importFilesBody =>
+      'Browse device storage and other document providers.';
+
+  @override
+  String get importPrivacyTitle => 'Stays on this device';
+
+  @override
+  String get importPrivacyBody =>
+      'No storage permission is needed. Photos are never uploaded, and the private copy is deleted when you close the editor.';
+
+  @override
+  String get importInProgress => 'Copying your photo…';
+
+  @override
+  String get cancelAction => 'Cancel';
+
+  @override
+  String get importCancelled => 'Import cancelled. Nothing was changed.';
+
+  @override
+  String get chooseAnotherPhoto => 'Choose another photo';
+
+  @override
+  String get errorUnsupportedTitle => 'This format isn\'t supported yet';
+
+  @override
+  String get errorUnsupportedBody =>
+      'Choose a JPEG, PNG, or WebP photo. HEIC, GIF, and other formats aren\'t supported yet.';
+
+  @override
+  String get errorInvalidTitle => 'This file isn\'t a readable image';
+
+  @override
+  String get errorInvalidBody =>
+      'Lumora couldn\'t read image data from it. Choose a different photo.';
+
+  @override
+  String get errorCorruptedTitle => 'This photo looks damaged';
+
+  @override
+  String get errorCorruptedBody =>
+      'The file seems incomplete or corrupted. Try another copy of the photo.';
+
+  @override
+  String get errorPermissionTitle => 'Access was denied';
+
+  @override
+  String get errorPermissionBody =>
+      'The app that holds this photo didn\'t let Lumora read it. Choose the photo again, or pick it from another location.';
+
+  @override
+  String get errorInaccessibleTitle => 'This photo isn\'t available';
+
+  @override
+  String get errorInaccessibleBody =>
+      'It may have been moved, deleted, or stored on a drive that\'s offline. Choose it again.';
+
+  @override
+  String get errorStorageTitle => 'Not enough storage';
+
+  @override
+  String get errorStorageBody =>
+      'Free up some space on this device, then try again.';
+
+  @override
+  String get errorFileTooLargeTitle => 'This file is too large';
+
+  @override
+  String errorFileTooLargeBody(String size) {
+    return 'Choose a photo smaller than $size.';
+  }
+
+  @override
+  String get errorDimensionsTitle => 'This photo has too many pixels';
+
+  @override
+  String errorDimensionsBody(int megapixels, int pngMegapixels, String edge) {
+    return 'Lumora supports up to $megapixels megapixels ($pngMegapixels for PNG) and $edge pixels per side.';
+  }
+
+  @override
+  String get errorPreviewTitle => 'The preview couldn\'t be created';
+
+  @override
+  String get errorPreviewBody =>
+      'The photo was read but couldn\'t be decoded for display. Try another photo.';
+
+  @override
+  String get errorInterruptedTitle => 'Import was interrupted';
+
+  @override
+  String get errorInterruptedBody =>
+      'Reading the photo stopped before it finished. Try again.';
+
+  @override
+  String get errorPickerTitle => 'No photo picker is available';
+
+  @override
+  String get errorPickerBody =>
+      'This device has no app that can open photos. Try Files instead.';
+
+  @override
+  String get errorProcessingTitle => 'The photo couldn\'t be imported';
+
+  @override
+  String get errorProcessingBody =>
+      'Your original photo wasn\'t changed. Try again.';
+
+  @override
+  String get previewTitle => 'Photo details';
+
+  @override
+  String get untitledPhoto => 'Untitled photo';
+
+  @override
+  String get previewImageLabel => 'Imported photo';
+
+  @override
+  String get metaDimensions => 'Dimensions';
+
+  @override
+  String get metaFormat => 'Format';
+
+  @override
+  String get metaSize => 'File size';
+
+  @override
+  String get metaOrientation => 'Orientation';
+
+  @override
+  String dimensionsValue(String width, String height) {
+    return '$width × $height px';
+  }
+
+  @override
+  String get orientationCorrected => 'Corrected from camera metadata';
+
+  @override
+  String get openWorkspace => 'Open in workspace';
+
+  @override
+  String get replacePhoto => 'Replace photo';
+
+  @override
+  String get privateCopyNote =>
+      'Editing uses a private copy. The original file stays unchanged.';
+
+  @override
+  String get undoAction => 'Undo';
+
+  @override
+  String undoNamed(String operation) {
+    return 'Undo $operation';
+  }
+
+  @override
+  String get redoAction => 'Redo';
+
+  @override
+  String redoNamed(String operation) {
+    return 'Redo $operation';
+  }
+
+  @override
+  String get nothingToUndo => 'Nothing to undo';
+
+  @override
+  String get nothingToRedo => 'Nothing to redo';
+
+  @override
+  String get fullScreenPreview => 'Full-screen preview';
+
+  @override
+  String get exitFullScreen => 'Exit full-screen preview';
+
+  @override
+  String get exportUnavailable =>
+      'Export needs project storage, which isn\'t available right now';
+
+  @override
+  String get editorTools => 'Editing tools';
+
+  @override
+  String get toolPresets => 'Presets';
+
+  @override
+  String get toolLight => 'Light';
+
+  @override
+  String get toolColor => 'Color';
+
+  @override
+  String get toolEffects => 'Effects';
+
+  @override
+  String get toolDetail => 'Detail';
+
+  @override
+  String get toolCrop => 'Crop';
+
+  @override
+  String get toolUnavailable =>
+      'Sharpening and noise reduction arrive in a later update';
+
+  @override
+  String get rotateAction => 'Rotate 90°';
+
+  @override
+  String get flipHorizontalAction => 'Flip horizontal';
+
+  @override
+  String get flipVerticalAction => 'Flip vertical';
+
+  @override
+  String get resetGeometry => 'Reset';
+
+  @override
+  String get resetGeometryHint => 'Reset crop, rotation, and flip';
+
+  @override
+  String get cropAction => 'Crop';
+
+  @override
+  String get aspectRatioAction => 'Aspect ratio';
+
+  @override
+  String get aspectOriginal => 'Original';
+
+  @override
+  String get aspectFree => 'Free';
+
+  @override
+  String cropOutput(String width, String height) {
+    return 'Result $width × $height px';
+  }
+
+  @override
+  String get cropFrameLabel => 'Crop frame';
+
+  @override
+  String get cropFrameHint =>
+      'Drag a corner to resize or drag inside to move. Aspect ratio options give precise crops.';
+
+  @override
+  String get zoomFit => 'Fit to screen';
+
+  @override
+  String get zoomActual => 'Actual size';
+
+  @override
+  String zoomLevel(String percent) {
+    return 'Zoom $percent';
+  }
+
+  @override
+  String get canvasLabel =>
+      'Photo canvas. Pinch to zoom, drag to move, double-tap to zoom in or out.';
+
+  @override
+  String get presetBrowseIntro =>
+      'Tap a preset to apply it. Previews show each preset on your photo.';
+
+  @override
+  String get discardTitle => 'Discard your edits?';
+
+  @override
+  String get discardBody =>
+      'Your crop, adjustments, and preset aren\'t saved. Your original photo stays unchanged.';
+
+  @override
+  String get discardAction => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get sessionDiscarded =>
+      'Edits discarded. Your original photo is unchanged.';
+
+  @override
+  String get availablePhotoStudio => 'Available in Photo Studio';
+
+  @override
+  String get availablePartial => 'Some presets available in Photo Studio';
+
+  @override
+  String get presetAvailableBody =>
+      'Import a photo to apply this preset in Photo Studio. This photograph illustrates the look; results depend on your photo.';
+
+  @override
+  String get usePresetInPhotoStudio => 'Use in Photo Studio';
+
+  @override
+  String get adjExposure => 'Exposure';
+
+  @override
+  String get adjContrast => 'Contrast';
+
+  @override
+  String get adjHighlights => 'Highlights';
+
+  @override
+  String get adjShadows => 'Shadows';
+
+  @override
+  String get adjWhites => 'Whites';
+
+  @override
+  String get adjBlacks => 'Blacks';
+
+  @override
+  String get adjTemperature => 'Temperature';
+
+  @override
+  String get adjTint => 'Tint';
+
+  @override
+  String get adjVibrance => 'Vibrance';
+
+  @override
+  String get adjSaturation => 'Saturation';
+
+  @override
+  String get adjVignette => 'Vignette';
+
+  @override
+  String get adjFade => 'Fade';
+
+  @override
+  String get adjGrain => 'Grain';
+
+  @override
+  String get groupCurve => 'Curve';
+
+  @override
+  String get groupColorMix => 'Color mix';
+
+  @override
+  String get basicSection => 'Basic';
+
+  @override
+  String get bandRed => 'Red';
+
+  @override
+  String get bandOrange => 'Orange';
+
+  @override
+  String get bandYellow => 'Yellow';
+
+  @override
+  String get bandGreen => 'Green';
+
+  @override
+  String get bandAqua => 'Aqua';
+
+  @override
+  String get bandBlue => 'Blue';
+
+  @override
+  String get bandPurple => 'Purple';
+
+  @override
+  String get bandMagenta => 'Magenta';
+
+  @override
+  String get hslHue => 'Hue';
+
+  @override
+  String get hslLuminance => 'Luminance';
+
+  @override
+  String get colorRange => 'Color range';
+
+  @override
+  String get curveAll => 'All channels';
+
+  @override
+  String get curveChannel => 'Curve channel';
+
+  @override
+  String get curveEditorLabel =>
+      'Tone curve. Drag a point, tap the graph to add one, or select a point and use the sliders.';
+
+  @override
+  String curvePoint(int index, int count) {
+    return 'Point $index of $count';
+  }
+
+  @override
+  String get curveInput => 'Input';
+
+  @override
+  String get curveOutput => 'Output';
+
+  @override
+  String get addPoint => 'Add point';
+
+  @override
+  String get removePoint => 'Remove point';
+
+  @override
+  String get previousPoint => 'Previous point';
+
+  @override
+  String get nextPoint => 'Next point';
+
+  @override
+  String resetNamed(String name) {
+    return 'Reset $name';
+  }
+
+  @override
+  String get resetAdjustments => 'Reset all adjustments';
+
+  @override
+  String setValueTitle(String name) {
+    return 'Set $name';
+  }
+
+  @override
+  String valueRange(String min, String max) {
+    return 'Enter a value from $min to $max';
+  }
+
+  @override
+  String get valueEditHint => 'Type a value';
+
+  @override
+  String get applyValue => 'Set';
+
+  @override
+  String get autoEnhance => 'Auto enhance';
+
+  @override
+  String get autoEnhanceHint =>
+      'Sets light and color from this photo\'s tones. Undo to revert.';
+
+  @override
+  String get autoEnhanceApplied => 'Auto enhance applied';
+
+  @override
+  String get histogramLabel => 'Histogram of the edited crop';
+
+  @override
+  String histogramSummary(String black, String white) {
+    return '$black% pure black, $white% pure white';
+  }
+
+  @override
+  String get histogramPending => 'Measuring tones';
+
+  @override
+  String get compareHold => 'Hold to see the original';
+
+  @override
+  String get showingOriginal => 'Showing original';
+
+  @override
+  String get splitView => 'Before and after side by side';
+
+  @override
+  String get beforeLabel => 'Before';
+
+  @override
+  String get afterLabel => 'After';
+
+  @override
+  String get splitPosition => 'Divider position';
+
+  @override
+  String get previewUpdating => 'Updating preview';
+
+  @override
+  String get previewEngineFailed =>
+      'Adjustments couldn\'t start on this device. Crop still works.';
+
+  @override
+  String get presetOriginal => 'Original';
+
+  @override
+  String get presetIntensity => 'Intensity';
+
+  @override
+  String get presetCategoryAll => 'All';
+
+  @override
+  String get presetCategoryCustom => 'Yours';
+
+  @override
+  String get presetCategories => 'Preset groups';
+
+  @override
+  String get presetPreviewNote => 'Previews show each preset on your photo.';
+
+  @override
+  String get presetsLoadFailed =>
+      'Presets couldn\'t load. Light, color, and effects still work.';
+
+  @override
+  String get presetLoading => 'Rendering preview';
+
+  @override
+  String get savePreset => 'Save as preset';
+
+  @override
+  String get savePresetHint => 'Adjust the photo first';
+
+  @override
+  String get presetName => 'Preset name';
+
+  @override
+  String get presetNameDefault => 'My look';
+
+  @override
+  String get presetNameRequired => 'Enter a name';
+
+  @override
+  String get presetIncludes => 'Include';
+
+  @override
+  String get presetPrivacyNote =>
+      'Crop, rotation, and your photo are never saved in a preset. Presets stay on this device.';
+
+  @override
+  String presetSaved(String name) {
+    return 'Saved $name';
+  }
+
+  @override
+  String get presetSaveFailed => 'Couldn\'t save the preset. Try again.';
+
+  @override
+  String get presetSaveAction => 'Save';
+
+  @override
+  String get manageCustomPresets => 'Manage your presets';
+
+  @override
+  String get renameAction => 'Rename';
+
+  @override
+  String get duplicateAction => 'Duplicate';
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String presetActions(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String get renamePresetTitle => 'Rename preset';
+
+  @override
+  String deletePresetTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deletePresetBody =>
+      'This removes the preset from this device. Your current edit keeps its look.';
+
+  @override
+  String get customPresetsEmpty => 'Presets you save appear here.';
+
+  @override
+  String get customPresetsSkipped =>
+      'Some saved presets couldn\'t be read and were skipped.';
+
+  @override
+  String get customPresetsReadOnly =>
+      'Presets were saved by a newer version of Lumora and can\'t be changed here.';
+
+  @override
+  String get customPresetsUnavailable =>
+      'Your saved presets can\'t be opened right now. Saving is paused so they stay safe.';
+
+  @override
+  String get customPresetsActionFailed =>
+      'Couldn\'t update your presets. Try again.';
+
+  @override
+  String get opLook => 'preset';
+
+  @override
+  String get opLookIntensity => 'preset intensity';
+
+  @override
+  String get opLookRemoved => 'preset removal';
+
+  @override
+  String get opLight => 'light';
+
+  @override
+  String get opCurve => 'curve';
+
+  @override
+  String get opColor => 'color';
+
+  @override
+  String get opColorMix => 'color mix';
+
+  @override
+  String get opEffects => 'effects';
+
+  @override
+  String get opAutoEnhance => 'auto enhance';
+
+  @override
+  String get opReset => 'reset';
+
+  @override
+  String get saveStatusIdle => 'Not saved yet';
+
+  @override
+  String get saveStatusUnsaved => 'Unsaved changes';
+
+  @override
+  String get saveStatusSaving => 'Saving…';
+
+  @override
+  String get saveStatusSaved => 'Saved';
+
+  @override
+  String get saveStatusFailed => 'Couldn\'t save';
+
+  @override
+  String get retrySaveAction => 'Try saving again';
+
+  @override
+  String get savedToProjects => 'Saved to Projects';
+
+  @override
+  String get leaveUnsavedTitle => 'Your latest edits aren\'t saved';
+
+  @override
+  String get leaveUnsavedBody =>
+      'Lumora couldn\'t save your latest edits. If you leave now, the project keeps its last saved version.';
+
+  @override
+  String get leaveUnsavedNewBody =>
+      'Lumora couldn\'t save this photo as a project. If you leave now, your edits are lost. Your original photo stays unchanged.';
+
+  @override
+  String get leaveWithoutSaving => 'Leave without saving';
+
+  @override
+  String get exportNeedsSave =>
+      'Export needs a saved project. Lumora couldn\'t save, so try again.';
+
+  @override
+  String get newProject => 'New project';
+
+  @override
+  String get projectsLoading => 'Loading projects';
+
+  @override
+  String get projectsLoadFailedTitle => 'Projects couldn\'t load';
+
+  @override
+  String get projectsLoadFailedBody =>
+      'Lumora couldn\'t read its project folder. Nothing was changed or deleted.';
+
+  @override
+  String get searchProjects => 'Search projects';
+
+  @override
+  String get noProjectMatches => 'No matching projects';
+
+  @override
+  String get noProjectMatchesBody => 'Try another name or clear the search.';
+
+  @override
+  String get sortProjects => 'Sort projects';
+
+  @override
+  String get sortModified => 'Last edited';
+
+  @override
+  String get sortCreated => 'Date created';
+
+  @override
+  String get sortName => 'Name';
+
+  @override
+  String sortedBy(String order) {
+    return 'Sort: $order';
+  }
+
+  @override
+  String get gridView => 'Grid view';
+
+  @override
+  String get listView => 'List view';
+
+  @override
+  String projectEdited(String when) {
+    return 'Edited $when';
+  }
+
+  @override
+  String get projectSourceMissing => 'Original copy missing';
+
+  @override
+  String projectActionsFor(String title) {
+    return 'More actions for $title';
+  }
+
+  @override
+  String get openAction => 'Open';
+
+  @override
+  String get projectDetails => 'Details';
+
+  @override
+  String get renameProject => 'Rename project';
+
+  @override
+  String get projectName => 'Project name';
+
+  @override
+  String get projectNameRequired => 'Enter a name for the project.';
+
+  @override
+  String projectCopyTitle(String title) {
+    return '$title copy';
+  }
+
+  @override
+  String get projectDuplicated => 'Project duplicated';
+
+  @override
+  String get projectDeleted => 'Project deleted';
+
+  @override
+  String get projectActionFailed => 'That didn\'t work. Nothing was changed.';
+
+  @override
+  String get projectOpenFailed =>
+      'This project couldn\'t be opened. Its private copy may be damaged.';
+
+  @override
+  String deleteProjectTitle(String title) {
+    return 'Delete “$title”?';
+  }
+
+  @override
+  String get deleteProjectBody =>
+      'This removes the project and its private copy from Lumora. Photos in your gallery and files you\'ve already exported or shared stay where they are.';
+
+  @override
+  String get detailCreated => 'Created';
+
+  @override
+  String get detailModified => 'Last edited';
+
+  @override
+  String get detailOriginal => 'Original';
+
+  @override
+  String get detailLastExport => 'Last export';
+
+  @override
+  String get detailNever => 'Not exported yet';
+
+  @override
+  String get detailExports => 'Exports recorded';
+
+  @override
+  String get projectPrivateNote =>
+      'Lumora keeps a private copy of the original inside the app. Your gallery photo is never edited.';
+
+  @override
+  String damagedProjectsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projects can\'t be opened',
+      one: '1 project can\'t be opened',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get damagedProjectsBody =>
+      'Lumora left these files untouched. You can delete them to free space.';
+
+  @override
+  String get damagedProjectName => 'this damaged project';
+
+  @override
+  String get damageUnreadable => 'Project file can\'t be read';
+
+  @override
+  String get damageInvalid => 'Project file is damaged';
+
+  @override
+  String get damageNewerVersion =>
+      'Made with a newer version of Lumora. Update the app to open it.';
+
+  @override
+  String seeAllProjects(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'See all $count projects',
+      one: 'See 1 project',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recoveryTitle => 'Pick up where you left off';
+
+  @override
+  String recoveryBody(String title) {
+    return '“$title” was open when Lumora closed. Your last saved edits are kept.';
+  }
+
+  @override
+  String get recoveryOpen => 'Open project';
+
+  @override
+  String get dismissAction => 'Dismiss';
+
+  @override
+  String get storageTitle => 'Storage';
+
+  @override
+  String get storageMeasuring => 'Measuring storage';
+
+  @override
+  String get storageFailedTitle => 'Storage couldn\'t be measured';
+
+  @override
+  String get storageFailedBody =>
+      'Lumora couldn\'t read its folders. Nothing was changed.';
+
+  @override
+  String storageProjects(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projects',
+      one: '1 project',
+      zero: 'No projects',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageOriginals => 'Private copies of originals';
+
+  @override
+  String get storageOriginalsNote =>
+      'Needed to edit and export again at full resolution.';
+
+  @override
+  String get storageThumbnails => 'Thumbnails';
+
+  @override
+  String get storageProjectData => 'Edit data';
+
+  @override
+  String get storageTemporaryExports => 'Temporary export files';
+
+  @override
+  String get storageTemporaryExportsNote =>
+      'Kept for sharing. Lumora removes them a day after export.';
+
+  @override
+  String get clearExportsAction => 'Clear temporary files';
+
+  @override
+  String get clearExportsTitle => 'Clear temporary export files?';
+
+  @override
+  String get clearExportsBody =>
+      'Copies you saved to the gallery and your projects stay. A share that is still in progress may stop working.';
+
+  @override
+  String get clearAction => 'Clear';
+
+  @override
+  String get exportsCleared => 'Temporary export files cleared';
+
+  @override
+  String get storageDeleteNote =>
+      'To free more space, delete projects you no longer need. Deleting a project never removes photos from your gallery.';
+
+  @override
+  String get exportTitle => 'Export';
+
+  @override
+  String get exportChecking => 'Checking memory…';
+
+  @override
+  String get exportFileName => 'File name';
+
+  @override
+  String exportFileNameHelp(String name) {
+    return 'Saved as $name';
+  }
+
+  @override
+  String get exportFormat => 'Format';
+
+  @override
+  String get formatJpegHelp => 'Smaller files for sharing. No transparency.';
+
+  @override
+  String get formatPngHelp => 'Lossless and keeps transparency. Larger files.';
+
+  @override
+  String get exportQuality => 'JPEG quality';
+
+  @override
+  String exportQualityValue(int quality) {
+    return 'Quality $quality of 100';
+  }
+
+  @override
+  String get exportSocialSize => 'Social size';
+
+  @override
+  String get socialNone => 'Keep my crop';
+
+  @override
+  String get socialSquare => 'Square post';
+
+  @override
+  String get socialPortrait => 'Portrait post';
+
+  @override
+  String get socialStory => 'Story';
+
+  @override
+  String get socialLandscape => 'Landscape';
+
+  @override
+  String get socialPortraitPhoto => 'Portrait 3:4';
+
+  @override
+  String get socialMarketplace => 'Marketplace listing';
+
+  @override
+  String get fitFill => 'Fill frame';
+
+  @override
+  String get fitPad => 'Show whole photo';
+
+  @override
+  String get fitFillHelp =>
+      'The photo covers the frame. Edges outside it are cropped; move the position to choose what stays.';
+
+  @override
+  String get fitPadHelp =>
+      'The whole photo fits inside the frame, with a border filling the rest.';
+
+  @override
+  String get positionHorizontal => 'Horizontal position';
+
+  @override
+  String get positionVertical => 'Vertical position';
+
+  @override
+  String get exportResolution => 'Size';
+
+  @override
+  String resolutionOriginal(String edge) {
+    return 'Original ($edge px)';
+  }
+
+  @override
+  String resolutionLongEdge(String edge) {
+    return '$edge px';
+  }
+
+  @override
+  String get resolutionCustom => 'Custom';
+
+  @override
+  String get resolutionCustomLabel => 'Long edge';
+
+  @override
+  String exportCustomSizeError(String min, String max) {
+    return 'Enter a size from $min to $max px.';
+  }
+
+  @override
+  String get exportBackground => 'Background';
+
+  @override
+  String get backgroundWhite => 'White';
+
+  @override
+  String get backgroundBlack => 'Black';
+
+  @override
+  String get backgroundTransparent => 'Transparent';
+
+  @override
+  String get backgroundJpegNote =>
+      'JPEG can\'t store transparency. Choose PNG to keep it.';
+
+  @override
+  String get exportPrivacyTitle => 'What\'s in the file';
+
+  @override
+  String get exportPrivacyBody =>
+      'Only the edited image. Location, camera details, and other metadata from the original aren\'t copied, and the rotation is applied to the pixels.';
+
+  @override
+  String pixelSize(String width, String height) {
+    return '$width × $height px';
+  }
+
+  @override
+  String compositionPreview(String size) {
+    return 'Export preview, $size';
+  }
+
+  @override
+  String get exportUpscaledNote =>
+      'This size enlarges the photo beyond its original pixels, so it may look softer.';
+
+  @override
+  String get exportMemoryTitle => 'Full size needs more memory';
+
+  @override
+  String exportMemoryBody(
+    String width,
+    String height,
+    String needed,
+    String available,
+    String safe,
+  ) {
+    return 'Exporting at $width × $height px needs about $needed of memory, and about $available is safe to use right now. Lumora can export at $safe px on the long edge instead.';
+  }
+
+  @override
+  String exportMemoryNoOptionBody(String width, String height) {
+    return 'Exporting at $width × $height px needs more memory than this device has available right now. Close other apps or choose a smaller size, then try again.';
+  }
+
+  @override
+  String exportAtSize(String edge) {
+    return 'Export at $edge px';
+  }
+
+  @override
+  String get stagePreparing => 'Preparing';
+
+  @override
+  String get stageDecoding => 'Reading the original';
+
+  @override
+  String get stageRendering => 'Applying your edits';
+
+  @override
+  String get stageEncoding => 'Encoding the file';
+
+  @override
+  String get stageFinalizing => 'Finishing';
+
+  @override
+  String get stageCompleted => 'Export complete';
+
+  @override
+  String get stageFailed => 'Export failed';
+
+  @override
+  String get exportCancelling => 'Cancelling…';
+
+  @override
+  String get exportCancelled => 'Export cancelled. No file was created.';
+
+  @override
+  String get exportErrorMissingSource =>
+      'The project\'s private copy of the original is missing, so it can\'t be exported.';
+
+  @override
+  String get exportErrorStorage =>
+      'Not enough free storage for this export. Free up space or choose a smaller size.';
+
+  @override
+  String get exportErrorMemory =>
+      'This export needs more memory than is available. Choose a smaller size.';
+
+  @override
+  String get exportErrorDecode => 'The original photo couldn\'t be read.';
+
+  @override
+  String get exportErrorEncode =>
+      'The image couldn\'t be encoded. Try the other format.';
+
+  @override
+  String get exportErrorUnsupported =>
+      'This format isn\'t available on this device.';
+
+  @override
+  String get exportErrorGeneric =>
+      'Export failed. Nothing was saved. Try again.';
+
+  @override
+  String get exportDoneTitle => 'Export ready';
+
+  @override
+  String get exportReady => 'Rendered at full quality and ready';
+
+  @override
+  String exportedImageLabel(String name) {
+    return 'Exported image $name';
+  }
+
+  @override
+  String get exportPreviewUnavailable => 'Preview unavailable';
+
+  @override
+  String get saveToGallery => 'Save to gallery';
+
+  @override
+  String get gallerySaving => 'Saving to gallery…';
+
+  @override
+  String get gallerySavedShort => 'Saved to gallery';
+
+  @override
+  String get gallerySaved => 'Saved to Pictures/Lumora in your gallery';
+
+  @override
+  String get galleryFailed =>
+      'Couldn\'t save to the gallery. The exported file is still here; try again.';
+
+  @override
+  String get galleryUnsupported =>
+      'Saving to the gallery needs Android 10 or later. You can still share the file.';
+
+  @override
+  String get shareAction => 'Share';
+
+  @override
+  String get shareNote =>
+      'Opens Android\'s share sheet. You choose the app and the recipient.';
+
+  @override
+  String get shareSheetOpened => 'Share sheet opened';
+
+  @override
+  String get shareFailed => 'The share sheet couldn\'t open. Try again.';
+
+  @override
+  String get continueEditing => 'Continue editing';
+
+  @override
+  String get backToProjects => 'Back to projects';
+
+  @override
+  String get exportTemporaryNote =>
+      'This file is kept in Lumora for a day so you can share it. Save it to the gallery to keep it.';
+
+  @override
+  String get projectMissingTitle => 'Project not found';
+
+  @override
+  String get projectMissingBody => 'It may have been deleted.';
+}

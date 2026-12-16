@@ -1,0 +1,28 @@
+# Known issues and open verification
+
+- Android runtime verification used a physical Android 13 phone. System edge gestures and a TalkBack session remain open. See [progress](PROGRESS.md) for detailed verification.
+- Studio metadata describes planned capabilities. Device minimums require measurements after local processing is implemented.
+- English and Indonesian are supported in the app. New screens must provide both translations in `lib/l10n` and regenerate delegates with `flutter gen-l10n`.
+- Photo import supports JPEG, PNG, and WebP. HEIC, AVIF, GIF, and BMP are rejected with a localized message until decoding is verified on target devices. Camera capture is not implemented.
+- Photo picker results report the provider's display name. On the tested Android 13 phone this is a numeric media ID, not the original file name. The document picker reports the original name.
+- Edits are saved to projects after each committed change. A slider drag in progress when the process dies is lost; recovery reopens the last saved state.
+- If Android terminates the process while a system picker is open, the selection is discarded. Activity recreation and process death during picking were not reproduced on the test device.
+- Validation reads the whole working copy into memory, so peak memory during import is roughly twice the file size (at most about 128 MB for the 64 MB limit). Available memory is not checked.
+- Actual size is relative to the source pixels, but the canvas draws a preview capped at 3072 px on the long edge. Large photos are upsampled beyond that resolution.
+- Detail (sharpening and noise reduction) is visible but disabled.
+- Phase 05 had no Android device attached. Preset application, sliders, compare, custom preset persistence after restart, TalkBack, and frame pacing are verified only in widget tests and Flutter renders. Device profiling and `integration_test` runs remain open.
+- Performance numbers come from an AOT benchmark on the development Mac. Android timings, isolate transfer, and image upload costs are not measured yet.
+- Previews render 8-bit RGBA at 720 px while dragging and 1,600 px when settled, so fine detail, grain, and banding can differ from a full-resolution render. Grain keeps its size relative to the output frame, but pixel identity across resolutions is not guaranteed.
+- The pipeline assumes sRGB input. Embedded ICC profiles, wide-gamut, HDR, and RAW sources are not color managed. Images are decoded to 8 bits per channel.
+- The LUT approximates the reference pipeline within the tested contract (maximum error below 8 code values). Extreme combinations near the gamut boundary show the largest differences.
+- Custom presets live in one preferences document with a 50-preset limit. A write that fails keeps the previous list; it is reported but not retried.
+- The histogram and Auto Enhance read the settled 1,600 px preview, not the full-resolution source.
+- Phase 06 Android runtime checks are pending: on-device export through the Bitmap encoder, Save to gallery, the share sheet, process-death recovery, offline export, TalkBack, and device timings. The device suite is `integration_test/photo_studio_test.dart`. Gallery and share need manual verification.
+- Save to gallery needs Android 10 or later. On Android 7–9 the action is unavailable and sharing is the way out.
+- Export offers JPEG and PNG. WebP export is not offered.
+- Exports are 8-bit sRGB without an embedded ICC profile. JPEG quality uses Android's encoder semantics.
+- The export memory estimate counts Lumora's pixel buffers, not decoder or encoder internals. Very large originals near the budget may still fail on low-memory devices; the job reports the failure and removes partial files.
+- Thumbnails come from the processed preview and can lag one render behind the saved edit; they refresh when the matching preview arrives.
+- The library reads every manifest at launch (about 34 ms for 50 projects on the host). Very large libraries are not paged.
+- Temporary exports are removed a day after export or when cleared from Storage, which can break a share that is still open.
+- Export records keep the latest 20 per project and do not follow the file after it leaves the app.
