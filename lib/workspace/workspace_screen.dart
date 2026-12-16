@@ -664,15 +664,20 @@ class _WorkspaceToolbar extends StatelessWidget {
 
 /// Autosave state in words, with a retry after a failed save.
 class SaveStatusLabel extends StatelessWidget {
-  const SaveStatusLabel({super.key, required this.autosaver});
-  final ProjectAutosaver autosaver;
+  SaveStatusLabel({super.key, required ProjectAutosaver autosaver})
+    : status = autosaver.status;
+
+  /// For editors with their own autosaver, such as Product Studio.
+  const SaveStatusLabel.status({super.key, required this.status});
+
+  final SaveStatus status;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final tokens = LumoraThemeTokens.of(context);
-    final (text, icon, color) = switch (autosaver.status) {
+    final (text, icon, color) = switch (status) {
       SaveStatus.idle => (copy.saveStatusIdle, null, tokens.secondaryText),
       SaveStatus.unsaved => (
         copy.saveStatusUnsaved,

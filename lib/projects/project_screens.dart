@@ -16,6 +16,11 @@ import '../export/export_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../media/import_screens.dart';
 import '../media/media_services.dart';
+import '../product/product_export_screen.dart';
+import '../product/product_mask.dart';
+import '../product/product_mask_store.dart';
+import '../product/product_segmentation.dart';
+import '../product/product_workspace_screen.dart';
 import '../workspace/workspace_screen.dart';
 import 'project_library.dart';
 import 'project_model.dart';
@@ -43,6 +48,47 @@ Future<bool> openProject(BuildContext context, Project project) async {
       await media.release();
       throw const FormatException('source dimensions changed');
     }
+    MaskDocument? mask;
+    if (project.product case final product?) {
+      try {
+        mask = await ProductMaskStore(library.store!.root)
+            .readDocument(project.id, product.maskFile);
+      } on Object catch (error) {
+        debugPrint('Lumora: product mask unreadable: ${error.runtimeType}');
+        // Never replaced silently: the person chooses to start again, and the
+        // damaged file is only superseded by the next saved edit.
+        final restart = navigator.mounted
+            ? await LumoraDialog.show<bool>(
+                navigator.context,
+                title: copy.productMaskDamagedTitle,
+                content: Text(copy.productMaskDamagedBody),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(navigator.context).pop(false),
+                    child: Text(copy.cancelAction),
+                  ),
+                  FilledButton(
+                    onPressed: () => Navigator.of(navigator.context).pop(true),
+                    child: Text(copy.productMaskDamagedAction),
+                  ),
+                ],
+              )
+            : false;
+        if (restart != true) {
+          await media.release();
+          return false;
+        }
+        final (w, h) = maskWorkingSize(
+          media.source.pixelWidth,
+          media.source.pixelHeight,
+        );
+        mask = MaskDocument(
+          initialCoverage(),
+          workingWidth: w,
+          workingHeight: h,
+        );
+      }
+    }
     library.dismissRecovery(project.id);
     if (!navigator.mounted) {
       await media.release();
@@ -51,7 +97,9 @@ Future<bool> openProject(BuildContext context, Project project) async {
     navigator.push(
       exportRoute<void>(
         navigator.context,
-        (_) => CreativeWorkspaceScreen(media: media, project: project),
+        (_) => project.studio == ProjectStudio.product
+            ? ProductWorkspaceScreen(media: media, project: project, mask: mask)
+            : CreativeWorkspaceScreen(media: media, project: project),
       ),
     );
     return true;
@@ -62,10 +110,15 @@ Future<bool> openProject(BuildContext context, Project project) async {
   }
 }
 
-void openProjectExport(BuildContext context, Project project) => Navigator.of(
-  context,
-  rootNavigator: true,
-).push(exportRoute<void>(context, (_) => ExportScreen(projectId: project.id)));
+void openProjectExport(BuildContext context, Project project) =>
+    Navigator.of(context, rootNavigator: true).push(
+      exportRoute<void>(
+        context,
+        (_) => project.studio == ProjectStudio.product
+            ? ProductExportScreen(projectId: project.id)
+            : ExportScreen(projectId: project.id),
+      ),
+    );
 
 void openProjectStorage(BuildContext context) =>
     openDiscovery(context, (_) => const ProjectStorageScreen());
@@ -150,9 +203,12 @@ class _ProjectCard extends StatelessWidget {
     final tokens = LumoraThemeTokens.of(context);
     final library = ProjectServices.of(context);
     final missing = library.hasMissingSource(project.id);
-    final subtitle = missing
+    final status = missing
         ? copy.projectSourceMissing
         : _editedLabel(project, context);
+    final subtitle = project.studio == ProjectStudio.product
+        ? '${copy.studioProductBadge} · $status'
+        : status;
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,

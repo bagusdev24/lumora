@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Phase 07 · In progress
+
+- Audited and pushed the Phase 01–06 baseline before new work. Researched local segmentation licenses and Android runtimes.
+- Ran a local U²-NetP to ONNX technical proof on project-owned illustrations. The checkpoint and converted graph remain outside Git and the app; commercial distribution and the user feature remain blocked.
+- Added host-side mask refinement, versioned mask files, real-alpha product composition with backgrounds, transforms, and shadows, and 12 typed executable template definitions.
+- Opened Product Studio from Home, the studio directory, and Quick Create as a manual editor: Erase and Restore brushes with size and softness, pinch zoom and pan, and a cutout view on a transparency pattern. Transparent PNGs start from their own transparency. Automatic background removal is shown as unavailable.
+- Added backgrounds (transparent, 14 colors or any hex, two-color gradients, an imported photo with position and scale), position, size, and rotation with center snapping, a flat drop shadow, product-only Light and Color adjustments, and 12 templates with previews rendered from the person's product.
+- Product projects save automatically with a revisioned mask file, reopen with their composition, duplicate with their files, and show a Product label in the library.
+- Added product export to PNG or JPEG at canvas, double, or a custom size, rendered from the original and the mask at full resolution, with a rendered preview, a memory check, Save to gallery, and sharing.
+
 ### Phase 06
 
 - Added local projects with the full edit snapshot, atomic saves, and damaged-file protection.

@@ -914,5 +914,160 @@
   "backToProjects": "Back to projects",
   "exportTemporaryNote": "This file is kept in Lumora for a day so you can share it. Save it to the gallery to keep it.",
   "projectMissingTitle": "Project not found",
-  "projectMissingBody": "It may have been deleted."
+  "projectMissingBody": "It may have been deleted.",
+  "productStudioTitle": "Product Studio",
+  "productUntitled": "Untitled product",
+  "productPreparing": "Preparing your product",
+  "productOpenFailedTitle": "This product couldn't be opened",
+  "productOpenFailedBody": "Lumora couldn't read the image. Your original photo stays unchanged. Go back and choose it again.",
+  "productEarlyAccessBody": "Remove a background by hand, place your product on a color, gradient, or your own image, and export a transparent PNG or a JPEG. Everything runs on this device.",
+  "productToolRemove": "Remove",
+  "productToolBackground": "Background",
+  "productToolTransform": "Position",
+  "productToolShadow": "Shadow",
+  "productToolAdjust": "Adjust",
+  "productToolTemplates": "Templates",
+  "productOpMask": "brush stroke",
+  "productOpMaskReset": "mask reset",
+  "productOpTemplate": "template",
+  "productOpReset": "reset",
+  "productReset": "Reset",
+  "productMaskCanvasLabel": "Product cutout",
+  "productMaskCanvasHint": "Drag with one finger to paint. Use two fingers to zoom and move.",
+  "productCanvasLabel": "Product composition",
+  "productTransformHint": "Drag to move the product. Use two fingers to resize and rotate.",
+  "productCompare": "Show original",
+  "productZoomIn": "Zoom in",
+  "productZoomOut": "Zoom out",
+  "productBrushErase": "Erase",
+  "productBrushRestore": "Restore",
+  "productBrushSize": "Brush size",
+  "productBrushSoftness": "Edge softness",
+  "productBrushHint": "Erase removes the background. Restore brings back parts of the original photo.",
+  "productMaskHistoryFull": "This stroke wasn't added. Undo a step or reset the mask, then try again.",
+  "productResetMask": "Reset mask",
+  "productStartedFromAlpha": "This image already has transparency, so its cutout is the starting point.",
+  "productAutoRemovalTitle": "Automatic background removal",
+  "productAutoRemovalUnavailable": "Not available in this version. Lumora doesn't include a licensed on-device model yet, and it never uploads your photos. Use Erase and Restore instead.",
+  "productBackgroundColor": "Color",
+  "productBackgroundGradient": "Gradient",
+  "productBackgroundImage": "Image",
+  "productTransparentNote": "Transparent areas stay transparent in PNG exports.",
+  "productColorSwatch": "Color {hex}",
+  "@productColorSwatch": {
+    "placeholders": {
+      "hex": {
+        "type": "String"
+      }
+    }
+  },
+  "productCustomColor": "Hex color",
+  "productHexError": "Enter a color like #1579E6.",
+  "productGradientStart": "Start color",
+  "productGradientEnd": "End color",
+  "productGradientDirection": "Direction",
+  "productGradientVertical": "Top to bottom",
+  "productGradientHorizontal": "Left to right",
+  "productReplaceImage": "Choose image",
+  "productResetPosition": "Reset position",
+  "productImageBackgroundNote": "Lumora keeps a private copy of this image in the project. Your original stays unchanged.",
+  "productBackgroundMissing": "The background image is missing. Choose another one in Background.",
+  "productBackgroundImportFailed": "That image couldn't be used as a background. Try another one.",
+  "productPreviewFailed": "The preview couldn't update. Your edits are kept.",
+  "productCanvasSize": "Canvas size",
+  "productTemplateSize": "Template {width} × {height}",
+  "@productTemplateSize": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "productHorizontalPosition": "Horizontal position",
+  "productVerticalPosition": "Vertical position",
+  "productScale": "Size",
+  "productRotation": "Rotation",
+  "productCenter": "Center",
+  "productFit": "Fit to canvas",
+  "productTransformNote": "The product keeps its proportions. It snaps to the center lines while you drag.",
+  "productShadowOpacity": "Opacity",
+  "productShadowSoftness": "Softness",
+  "productShadowOffsetX": "Horizontal offset",
+  "productShadowOffsetY": "Vertical offset",
+  "productShadowNote": "A flat drop shadow from the product's outline. It doesn't simulate real lighting.",
+  "productAdjustNote": "Changes apply to the product only, not the background.",
+  "productTemplatesNote": "Previews show your own product. Tap a template to apply its canvas, background, position, and shadow.",
+  "productTemplateApplied": "Based on {name}",
+  "@productTemplateApplied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productTemplateAppliedModified": "Based on {name}, with your changes",
+  "@productTemplateAppliedModified": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productResetToTemplate": "Reset to template",
+  "templateCleanCommerce": "Clean Commerce",
+  "templateLuxuryNoir": "Luxury Noir",
+  "templateGlacierProduct": "Glacier",
+  "templateSoftPastel": "Soft Pastel",
+  "templateNaturalEssence": "Natural Essence",
+  "templateMinimalStudio": "Minimal Studio",
+  "templatePremiumBeauty": "Premium Beauty",
+  "templateFoodCatalog": "Food Catalog",
+  "templateModernTechnology": "Modern Tech",
+  "templateFashionCatalog": "Fashion Catalog",
+  "templateWarmLifestyle": "Warm Lifestyle",
+  "templateBoldCampaign": "Bold Campaign",
+  "productDiscardBody": "Your product edits aren't saved. Your original photo stays unchanged.",
+  "productLeaveUnsavedNewBody": "Lumora couldn't save this product as a project. If you leave now, your edits are lost. Your original photo stays unchanged.",
+  "productMaskUnreadable": "This project's mask file can't be read, so it can't be exported. Open the project to start a new mask.",
+  "productMaskDamagedTitle": "The mask can't be read",
+  "productMaskDamagedBody": "The saved cutout for this project is missing or damaged. You can start a new mask; the damaged file is replaced only after your next edit. Your original photo and composition settings stay unchanged.",
+  "productMaskDamagedAction": "Start a new mask",
+  "productPngNote": "PNG is lossless.",
+  "productPngTransparentNote": "PNG keeps transparent areas transparent.",
+  "productJpegNote": "JPEG can't store transparency. Transparent areas are filled with the color you choose.",
+  "productFlattenColor": "Fill transparent areas with",
+  "productExportCanvasSize": "Canvas · {size}",
+  "@productExportCanvasSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "productExportDoubleSize": "Double · {size}",
+  "@productExportDoubleSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "productExportOutput": "Output {size}. Needs about {memory} of memory.",
+  "@productExportOutput": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "memory": {
+        "type": "String"
+      }
+    }
+  },
+  "productExportUpscaled": "At this size the product is enlarged beyond its original pixels, so it may look softer.",
+  "productExportPrivacy": "Rendered from your original photo, not the preview. Location, camera details, and other metadata aren't copied.",
+  "productExportPreviewLabel": "Saved composition preview",
+  "studioProductBadge": "Product"
 }

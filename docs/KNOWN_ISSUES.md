@@ -1,5 +1,15 @@
 # Known issues and open verification
 
+- Phase 07 model research is preliminary. U²-NetP checkpoint code and weights have an Apache-2.0 maintainer statement, but commercial redistribution questions around DUTS training data remain unresolved. No model is bundled, and automatic background removal is unavailable. Product Studio is manual: Erase and Restore brushes over the source's own transparency.
+- Product Studio is verified on the host only (widget tests, Flutter renders, AOT benchmarks). Brush feel, pinch zoom, autosave across process death, export through the Bitmap encoder, gallery, share, TalkBack, and device timings are pending on Android.
+- Mask cost grows with the strokes in history. On the development Mac, 100 full-width strokes take about 0.6 s to rasterize at 768 × 1024 and a history flatten takes about 1.2 s; both run off the UI isolate, and the brush trace draws immediately. An incremental coverage cache is the next optimization. Android timings are unknown.
+- Undo history is kept in memory for the session. Reopening a product project restores the saved mask strokes and composition, but not the undo stack.
+- Imported backgrounds use nearest-neighbor sampling. The drop shadow is a flat, blurred copy of the product outline with no scale or perspective.
+- Compare in the product workspace is a toggle, not press-and-hold.
+- The export preview renders from the 1,024 px working source, so a product scaled far beyond its working size looks softer than the exported file.
+- At short canvas heights the floating zoom and compare controls overlap the lower-left of the canvas; zoom and pan move the product clear of them.
+- In Indonesian, "Bayangan" names both the drop-shadow tool and the tonal Shadows slider in Adjust.
+
 - Android runtime verification used a physical Android 13 phone. System edge gestures and a TalkBack session remain open. See [progress](PROGRESS.md) for detailed verification.
 - Studio metadata describes planned capabilities. Device minimums require measurements after local processing is implemented.
 - English and Indonesian are supported in the app. New screens must provide both translations in `lib/l10n` and regenerate delegates with `flutter gen-l10n`.

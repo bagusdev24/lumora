@@ -53,3 +53,7 @@ Use project-owned fixtures from `test/fixtures` and `tool/generate_media_fixture
 3. Verify these manually, by a person, on the device: Save to gallery (Android 10+, the photo appears in Pictures/Lumora), the share sheet (opens, the person chooses, nothing is sent automatically), process-death recovery (force stop while editing, then reopen), export in airplane mode, and TalkBack on the library and export screens.
 
 The suite never opens the system picker, the gallery, or the share sheet. Those surfaces show personal photos and contacts.
+
+## Phase 07 Product Studio checks (pending)
+
+No device run has covered Product Studio. When a dedicated or idle device is available and the person confirms, verify by hand inside Lumora only: brush feel and pinch zoom on the mask, a background photo picked through the system picker from a test album, autosave after force stop and reopen, PNG and JPEG export through Android's encoder, Save to gallery, the share sheet (the person chooses; nothing is sent automatically), and TalkBack on the workspace and export screens. Use the synthetic `product_alpha.png` fixture or project-owned images only.

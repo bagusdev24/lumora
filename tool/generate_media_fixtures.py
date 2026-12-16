@@ -39,6 +39,31 @@ def png_chunk(kind: bytes, data: bytes) -> bytes:
     )
 
 
+def write_product_alpha(path: pathlib.Path) -> None:
+    """A 64x48 RGBA product cutout: an opaque core, a 50% alpha ring, and a
+    fully transparent surround with deliberately non-black RGB, so a renderer
+    that ignores or double-applies source alpha is detectable."""
+    width, height = 64, 48
+    rows = []
+    for y in range(height):
+        row = bytearray([0])
+        for x in range(width):
+            dx, dy = x - 31.5, y - 23.5
+            r2 = dx * dx + dy * dy
+            if r2 < 14 * 14:
+                row += bytes([210, 90 + x, 40 + y, 255])
+            elif r2 < 18 * 18:
+                row += bytes([210, 90 + x, 40 + y, 128])
+            else:
+                row += bytes([30, 200, 30, 0])
+        rows.append(bytes(row))
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    data = b"\x89PNG\r\n\x1a\n" + png_chunk(b"IHDR", ihdr)
+    data += png_chunk(b"IDAT", zlib.compress(b"".join(rows), 9))
+    data += png_chunk(b"IEND", b"")
+    path.write_bytes(data)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -68,6 +93,7 @@ def main() -> None:
     bomb = b"\x89PNG\r\n\x1a\n" + png_chunk(b"IHDR", ihdr)
     bomb += png_chunk(b"IDAT", zlib.compress(b"\x00")) + png_chunk(b"IEND", b"")
     (OUT / "dimension_bomb.png").write_bytes(bomb)
+    write_product_alpha(OUT / "product_alpha.png")
 
 
 if __name__ == "__main__":

@@ -258,3 +258,135 @@ Captured 35 Flutter renders with Plus Jakarta Sans and Material Icons: Home with
 - Pending tests: run `integration_test/photo_studio_test.dart` on the device when it is idle. Manually verify Save to gallery (Android 10+), the share sheet with explicit user choice, process-death recovery, offline export, TalkBack, and frame pacing.
 - Blockers: no idle Android device during this session.
 - Next action: run the device suite and the manual checks, record the results here, then plan Phase 07.
+
+## Phase 07 · Product Studio and local background removal
+
+### 07A · Repository handover and baseline · 2026-12-15
+
+- The complete Phase 01–06 working tree was committed as `b001f46` and pushed to `origin/main` before Phase 07 edits. The working tree was clean at that checkpoint.
+- The pinned Flutter suite passed all 318 tests; `flutter analyze --no-pub` reported no issues. The staged baseline diff check found one existing trailing space in `assets/fonts/OFL.txt`; the license text was preserved in the checkpoint.
+- The existing project manifest is schema 1 and accepts only `studio: photo`. Project copies, atomic manifest replacement, recovery markers, and thumbnail storage are implemented in `lib/projects`. Product projects will need an explicit versioned extension that continues to load Photo projects.
+- The existing full-resolution export plans output geometry and runs pixel rendering in a worker isolate. Product composition must use original pixels and a real mask through this path; preview-only rendering would not meet the export contract.
+- `integration_test/photo_studio_test.dart` uses embedded fixtures and private QA directories. Android runtime verification remains pending; no device interaction was performed during this handover.
+- Model and runtime research is in progress. No model, weight, inference runtime, or Product Studio action has been enabled yet.
+
+### 07B · Model and runtime research
+
+- [Primary-source research](PRODUCT_STUDIO_MODEL_RESEARCH.md) shortlisted U²-NetP with ONNX Runtime Android for a technical proof. The maintainer explicitly applies Apache-2.0 to released models, but the DUTS training-data provenance leaves commercial product distribution unresolved. No model has been selected for bundling.
+- No checkpoint has been downloaded or inferred, so model quality, CPU latency, memory, input/output tensors, and Android compatibility remain unverified. The Product Studio action stays unavailable.
+
+### 07D · Independent mask core
+
+- Added a pure-Dart alpha-mask document that retains the original AI mask and normalized erase/restore strokes separately. It resamples the original mask for output dimensions and supports path interpolation, brush hardness, undo, redo, and reset. Input dimensions and stroke coordinates are validated. A full 100-stroke history refuses a new operation instead of silently dropping an edit.
+- Added a versioned binary mask store for original and refined masks in project-owned directories. Reads reject corrupt dimensions and checksums; writes reject linked mask destinations and invalid project IDs. Five mask behavior tests and four file storage tests passed. This is a host-tested core only; brush history, model version, the project manifest, inference, UI, and export are not yet connected. It does not establish real background removal.
+
+### 07C · Local model proof of concept
+
+- With user approval for internal testing only, downloaded the [author-linked U²-NetP checkpoint](https://drive.google.com/file/d/1rbSTGKAE-MTxBYHd-51l2hMOQPT_7EPy/view?usp=sharing) into Git-ignored `.experiments/models`. The official source checkout is pinned at `ac7e1c817ecab7c7dff5ce6b1abba61cd213ff29`. The checkpoint is 4,683,258 bytes with SHA-256 `e7567cde013fb64813973ce6e1ecc25a80c05c3ca7adbc5a54f3c3d90991b854`.
+- `tool/product_model_poc.py` loads only a tensor state dictionary (`weights_only=True`), exports the first mask output as ONNX opset 17, checks the ONNX graph, and compares PyTorch with ONNX Runtime CPU. The converted graph is 4,619,392 bytes, SHA-256 `a068639f9ea58c8dc4822a1a4130c4f1d95728e785a5c23b942bef4720580c02`. Input is float32 `[1,3,320,320]`; output is float32 `[1,1,320,320]`. No model artifact entered Git, app assets, APK, or AAB.
+- Host PoC: macOS, CPU, four runtime threads, PyTorch 2.5.1, ONNX 1.17.0, ONNX Runtime 1.19.2. ONNX Runtime session initialization took 34.00 ms after the PyTorch load/export process; model load took 120.64 ms. On four project-owned 512px illustrations, warm inference medians were perfume 533.22 ms, food 408.42 ms, car 460.41 ms, flowers 396.21 ms. Maximum absolute ONNX/PyTorch raw-output difference was under 0.0001. The process peak RSS was 1,256,210,432 bytes, **including PyTorch model loading and ONNX conversion**; it is not ONNX-only or Android memory. The fixture preprocessing uses Pillow bilinear resize rather than the upstream scikit-image resize, so it is a technical comparison, not a production-quality benchmark.
+- Four generated masks and the source illustrations were visually inspected. Perfume detects the bottle but merges its cast shadow; transparent glass is treated largely as opaque. Food selects the central plate and food while missing other food objects. Car selects the main silhouette with a faint shadow/structure ghost. Flowers selects the two largest blooms but loses fine foliage and ribbon. No annotated ground-truth masks were available, so no accuracy metric is claimed. Packaging, electronics, shoes, clothing, low-contrast objects, and Android CPU behavior are still untested.
+- Status required by the user: `MODEL_TECHNICAL_STATUS=EXPERIMENTAL`, `COMMERCIAL_LICENSE_STATUS=PENDING`, `MODEL_DISTRIBUTION=BLOCKED`, `PRODUCTION_FEATURE=DISABLED`.
+- A separate ONNX-only host process (no PyTorch import or conversion) measured 62.61 ms session creation, 325.62 ms first inference, 384.10 ms warm median, and 484,753,408 bytes process peak RSS for the perfume fixture. This is a macOS process-level peak, not model-only allocation or Android memory.
+- The debug APK built and `apksigner verify` passed. Its size was 231,164,018 bytes, effectively the Phase 06 baseline; archive inspection found no U²-Net, ONNX, or experiment files. No model runtime was added to the app.
+
+### 07E · Independent composition core
+
+- Added a pure-Dart compositor that consumes the original RGBA pixels and a real alpha mask, retains transparency, blends against solid colors, linear gradients, and an imported pixel buffer, and uses a normalized product position/scale/rotation transform. A mask-derived shadow supports opacity, color, offset, and bounded separable softness. Foreground sampling uses bilinear, alpha-aware interpolation. Seven focused pixel tests passed.
+- This core is not yet wired to the editor, project storage, or export. The imported background still uses nearest-neighbor sampling, and large compositions need profiling and memory preflight before any Product Studio action is enabled.
+- `tool/benchmark_product_composition.dart` measured a synthetic 512px foreground and mask rendered onto a 1080×1080 gradient with a soft shadow on the development Mac. Four runs, warm median of the final three: 183 ms with Dart AOT, 229 ms with `dart run` JIT. AOT reported 22,790,144 bytes **current** RSS after the loop, not peak memory. These numbers exclude image decoding, mask refinement, and encoding; Android performance remains unknown.
+
+### 07G · Template definitions
+
+- Added 12 original, versioned, typed product template directions with stable `product.*` IDs separate from the Photo preset catalog. Each defines dimensions, background, transform, and shadow using only operations implemented by the composition core. Three host tests cover unique IDs, Clean Commerce pixel output, and execution of every definition against user-provided pixels. Template UI, immutable project snapshots, and export use are pending.
+
+### Phase 07 checkpoint verification
+
+| Check | Actual result |
+| --- | --- |
+| `dart format --set-exit-if-changed lib test tool` | Passed; 104 files checked, zero changed. |
+| `flutter analyze --no-pub` | Zero issues. |
+| `flutter test --no-pub` | All 337 tests passed. |
+| `flutter build apk --debug --no-pub` | Passed; 231,164,018 bytes. |
+| `flutter build apk --release --split-per-abi` | Passed; ARM64 20,677,177 bytes, ARMv7 18,542,981 bytes, x86_64 21,978,465 bytes. Release remains debug-signed and is not distributable. |
+| `apksigner verify` | Passed for debug and ARM64 release APKs. |
+| Model exclusion | `.experiments/` is Git-ignored. Archive listing found no U²-Net, ONNX, or experiment paths in ARM64 release. |
+| Release permissions | `aapt2 dump permissions` shows only the AndroidX dynamic receiver permission; no network permission. |
+| `git diff --check` | Passed for tracked changes. |
+
+Android runtime, Product Studio screens, model integration, Product project manifests, and Product export remain unverified or unimplemented. This checkpoint is **not** Phase 07 acceptance or production readiness.
+
+### 07F–07H · Manual Product Studio (Claude Code continuation) · 2026-12-16
+
+Handover: baseline re-verified before edits (`flutter analyze` 0 issues, 337 tests passed). Codex's uncommitted Phase 07 work was preserved and extended, not replaced.
+
+Checkpoint A, domain and persistence (host-tested, TDD):
+
+- `product_mask.dart`: the rasterizer now visits only each stroke's padded bounds (verified pixel-identical to the per-pixel reference). A full history flattens the older half into a `base` raster at the session's working size; restore still targets the original coverage.
+- `product_segmentation.dart`: replaceable provider boundary. Effective alpha is `sourceAlpha × coverage / 255`; coverage never contains source alpha, so it is applied once and restore cannot reveal transparent source pixels. The app's provider is `UnavailableSegmentation`.
+- `product_edit.dart`, `product_render.dart`: immutable, validated edit with an immutable template snapshot; one `renderProduct` contract for preview, thumbnails, and export; export planning decodes only the drawn size.
+- `product_mask_store.dart`: LMSK v2 document (original, optional base, strokes, trailing checksum) in revisioned `mask-<id>.lmsk` files.
+- Project schema 2 for `studio: product`; Photo manifests are still written as schema 1. Duplicate copies mask and background files. `ExportJob.product` reuses the worker isolate and platform encoder.
+- `product_session.dart`, `product_autosave.dart`: bounded shared undo history; mask revision written before the manifest, old revisions removed after it.
+- At this checkpoint the workspace UI, export screen, navigation, localization, visual QA, and Android were pending; see the checkpoints below.
+
+Checkpoint B, workspace and export (07F.2–07H.2, host-tested):
+
+- Product Studio opens from Home, the studio directory, and Quick Create into the shared import and preview screens, then `ProductWorkspaceScreen`. Reopening a product project restores its composition; an unreadable mask asks before starting a fresh one, which is not saved until the next edit.
+- Mask tool: Erase and Restore, brush size and softness, one finger paints and two fingers zoom and pan, Reset mask, and an honest unavailable notice for automatic removal. Transparent PNGs start from their own alpha.
+- Background, Position (canvas presets, position, size 5–300%, rotation, center snapping, Center, Fit, Reset), Shadow, Adjust (product-only Light and Color), and Templates (12 previews rendered from the person's product, Based on, Reset to template). One undo history covers all of them.
+- Export: PNG or JPEG (flattened onto white or black), canvas, double, or custom size, memory preflight, then the Phase 06 result screen with Save to gallery and Share. The library labels product projects.
+- English and Indonesian strings for every screen, regenerated with `gen-l10n`.
+
+### 07I.1 · Visual QA · 2026-12-16
+
+Captured 40 Flutter renders with Plus Jakarta Sans and Material Icons through a temporary scratch harness (not in the repository), using synthetic 900 × 1200 product images drawn in code: a transparent PNG bottle and an opaque one on a backdrop with a real erase stroke. Configurations: English light and Indonesian dark at 393dp, English light at 840 × 1180dp, Indonesian light landscape at 852 × 393dp, and English dark at 1180 × 820dp; each covers preview, mask, all five other tools, and export. Seventeen renders were inspected across three capture runs, covering every configuration and screen. Separately, `test/product_responsive_test.dart` checks nine sizes from 320dp to 1180dp at 200% text for overflow and tap-target guidelines.
+
+Fixes from the review, each with a failing test first:
+
+- The export preview showed the 512 px library thumbnail, soft at tablet width and empty until that thumbnail existed. It now renders from the saved state at 1,280 px through `renderProduct`, with a progress bar until it is ready.
+- A thumbnail requested while another was rendering was dropped, so the saved thumbnail could stay one edit behind. Autosave now renders the latest pending state after the current one.
+- Product and Photo projects looked identical in the library. Product cards now start their subtitle with the Product label.
+
+Left as known issues: the floating canvas controls overlap the lower-left of the canvas at short heights, and Indonesian uses Bayangan for both the drop shadow and the tonal Shadows slider.
+
+### 07I.2 · Performance and security · 2026-12-16
+
+`tool/benchmark_product_studio.dart`, AOT on the development Mac (Apple Silicon, Dart 3.14.3), synthetic product and 160-point full-width strokes. Host numbers only; Android is unmeasured. Medians of warm runs:
+
+| Measurement | Before | After |
+| --- | --- | --- |
+| Mask, 1 stroke, 768 × 1024 | 38.3 ms | 12.6 ms |
+| Mask, 20 strokes, 768 × 1024 | 229.0 ms | 126.9 ms |
+| Mask, 100 strokes, 768 × 1024 | 1,031.7 ms | about 615 ms |
+| Mask, 100 strokes, 1536 × 2048 | 4,023.0 ms | 2,190 ms |
+| History flatten at 101 strokes | 2,058.9 ms | about 1,150 ms |
+| Encode flattened document (3.1 MB) | 150.5 ms | 14.6 ms |
+| Recovery: decode and preview mask | 613.9 ms | about 350 ms |
+| Composition preview 576 × 720 | 349.2 ms | 212.4 ms |
+| 12 template previews at 240 px | 766.5 ms | 790.8 ms |
+| Export render 1080 × 1350 / 2160 × 2700 / 3277 × 4096 from 12 MP | 461 / 2,024 / 4,404 ms | 458 / 1,359 / 3,183 ms |
+
+The rasterizer now compares squared distances against the radius, uses precomputed pixel coordinates, and fills a constant initial coverage directly; pixel output still matches the reference rasterizer. The document encoder writes the checksum in place instead of copying the buffer through a list. The LMSK codec moved to pure-Dart `product_mask_codec.dart` and `product_edit.dart` now depends on `package:meta`, so the product domain compiles with `dart compile exe`. Export plan peaks are 26, 104, and 239 MB; benchmark max RSS was 230 MB.
+
+Security self-review is recorded in [security](SECURITY.md#phase-07-manual-product-studio-review--2026-12-16). No new finding required a code change.
+
+### 07J.1 · Final verification · 2026-12-16
+
+| Check | Actual result |
+| --- | --- |
+| `dart format --set-exit-if-changed lib test tool` | Passed; 125 files, zero changed. |
+| `flutter analyze --no-pub` | Zero issues. |
+| `flutter test --no-pub` | All 395 tests passed. |
+| `flutter build apk --debug --no-pub` | Passed; 231,392,550 bytes. |
+| `flutter build apk --release --target-platform android-arm64` (with pub) | Passed; 21,201,349 bytes (+524,172 over the 07 checkpoint). Debug-signed, not distributable. |
+| `apksigner verify` | Passed for the ARM64 release APK. |
+| Model exclusion | No ONNX, model, U²-Net, or `.experiments` paths in the release archive; no `integration_test` plugin. |
+| Release permissions | Only the AndroidX dynamic receiver permission; no network permission. |
+| `git diff --check` | Passed for tracked changes. |
+
+Android: not run. The handover requires explicit confirmation before using the personal test phone, and none was given, so every Product Studio device check in [device QA](DEVICE_QA.md#phase-07-product-studio-checks-pending) is pending.
+
+### 07J.2 · Documentation and blockers
+
+Updated project context, decisions, design system, security, device QA, known issues, asset licenses, roadmap, skill routing, and the changelog. Blockers: automatic background removal stays disabled (`MODEL_TECHNICAL_STATUS=EXPERIMENTAL`, `COMMERCIAL_LICENSE_STATUS=PENDING`, `MODEL_DISTRIBUTION=BLOCKED`, `PRODUCTION_FEATURE=DISABLED`), and Android runtime verification needs a confirmed, safe device session. Nothing was committed or pushed.

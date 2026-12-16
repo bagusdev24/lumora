@@ -266,7 +266,7 @@ class _ExportScreenState extends State<ExportScreen> {
             onCustomEdge: (text) => _onCustomEdge(text, project),
           ),
         );
-        final action = _ActionPanel(
+        final action = ExportActionPanel(
           job: job,
           checking: _checking,
           missingSource: missing,
@@ -444,7 +444,7 @@ class _SettingsForm extends StatelessWidget {
             ),
           ),
         ),
-        _Section(copy.exportFormat),
+        ExportSection(copy.exportFormat),
         SegmentedButton<ExportFormat>(
           showSelectedIcon: false,
           segments: [
@@ -475,8 +475,8 @@ class _SettingsForm extends StatelessWidget {
           ),
           Text(copy.exportQualityValue(settings.quality), style: secondary),
         ],
-        _Section(copy.exportSocialSize),
-        _ChipGroup<SocialPreset?>(
+        ExportSection(copy.exportSocialSize),
+        ExportChipGroup<SocialPreset?>(
           values: [null, ...SocialPreset.values],
           selected: social,
           label: (preset) => preset == null
@@ -533,8 +533,8 @@ class _SettingsForm extends StatelessWidget {
             ),
           ],
         ] else ...[
-          _Section(copy.exportResolution),
-          _ChipGroup<ResolutionChoice>(
+          ExportSection(copy.exportResolution),
+          ExportChipGroup<ResolutionChoice>(
             values: ResolutionChoice.values,
             selected: settings.resolution,
             enabled: (choice) {
@@ -581,8 +581,8 @@ class _SettingsForm extends StatelessWidget {
           ],
         ],
         if (showBackground) ...[
-          _Section(copy.exportBackground),
-          _ChipGroup<ExportBackground>(
+          ExportSection(copy.exportBackground),
+          ExportChipGroup<ExportBackground>(
             values: ExportBackground.values,
             selected: settings.effectiveBackground,
             enabled: (b) =>
@@ -599,7 +599,7 @@ class _SettingsForm extends StatelessWidget {
             Text(copy.backgroundJpegNote, style: secondary),
           ],
         ],
-        _Section(copy.exportPrivacyTitle),
+        ExportSection(copy.exportPrivacyTitle),
         Text(copy.exportPrivacyBody, style: secondary),
         const SizedBox(height: LumoraSpacing.md),
       ],
@@ -617,8 +617,8 @@ String _socialName(SocialPreset preset, AppLocalizations copy) =>
       SocialPreset.marketplace => copy.socialMarketplace,
     };
 
-class _Section extends StatelessWidget {
-  const _Section(this.title);
+class ExportSection extends StatelessWidget {
+  const ExportSection(this.title, {super.key});
   final String title;
 
   @override
@@ -634,8 +634,9 @@ class _Section extends StatelessWidget {
   );
 }
 
-class _ChipGroup<T> extends StatelessWidget {
-  const _ChipGroup({
+class ExportChipGroup<T> extends StatelessWidget {
+  const ExportChipGroup({
+    super.key,
     required this.values,
     required this.selected,
     required this.label,
@@ -846,8 +847,9 @@ String exportFailureMessage(ExportFailure? failure, AppLocalizations copy) =>
       ExportFailure.failed || null => copy.exportErrorGeneric,
     };
 
-class _ActionPanel extends StatelessWidget {
-  const _ActionPanel({
+class ExportActionPanel extends StatelessWidget {
+  const ExportActionPanel({
+    super.key,
     required this.job,
     required this.checking,
     required this.missingSource,

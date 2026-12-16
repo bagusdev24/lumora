@@ -2080,4 +2080,343 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectMissingBody => 'It may have been deleted.';
+
+  @override
+  String get productStudioTitle => 'Product Studio';
+
+  @override
+  String get productUntitled => 'Untitled product';
+
+  @override
+  String get productPreparing => 'Preparing your product';
+
+  @override
+  String get productOpenFailedTitle => 'This product couldn\'t be opened';
+
+  @override
+  String get productOpenFailedBody =>
+      'Lumora couldn\'t read the image. Your original photo stays unchanged. Go back and choose it again.';
+
+  @override
+  String get productEarlyAccessBody =>
+      'Remove a background by hand, place your product on a color, gradient, or your own image, and export a transparent PNG or a JPEG. Everything runs on this device.';
+
+  @override
+  String get productToolRemove => 'Remove';
+
+  @override
+  String get productToolBackground => 'Background';
+
+  @override
+  String get productToolTransform => 'Position';
+
+  @override
+  String get productToolShadow => 'Shadow';
+
+  @override
+  String get productToolAdjust => 'Adjust';
+
+  @override
+  String get productToolTemplates => 'Templates';
+
+  @override
+  String get productOpMask => 'brush stroke';
+
+  @override
+  String get productOpMaskReset => 'mask reset';
+
+  @override
+  String get productOpTemplate => 'template';
+
+  @override
+  String get productOpReset => 'reset';
+
+  @override
+  String get productReset => 'Reset';
+
+  @override
+  String get productMaskCanvasLabel => 'Product cutout';
+
+  @override
+  String get productMaskCanvasHint =>
+      'Drag with one finger to paint. Use two fingers to zoom and move.';
+
+  @override
+  String get productCanvasLabel => 'Product composition';
+
+  @override
+  String get productTransformHint =>
+      'Drag to move the product. Use two fingers to resize and rotate.';
+
+  @override
+  String get productCompare => 'Show original';
+
+  @override
+  String get productZoomIn => 'Zoom in';
+
+  @override
+  String get productZoomOut => 'Zoom out';
+
+  @override
+  String get productBrushErase => 'Erase';
+
+  @override
+  String get productBrushRestore => 'Restore';
+
+  @override
+  String get productBrushSize => 'Brush size';
+
+  @override
+  String get productBrushSoftness => 'Edge softness';
+
+  @override
+  String get productBrushHint =>
+      'Erase removes the background. Restore brings back parts of the original photo.';
+
+  @override
+  String get productMaskHistoryFull =>
+      'This stroke wasn\'t added. Undo a step or reset the mask, then try again.';
+
+  @override
+  String get productResetMask => 'Reset mask';
+
+  @override
+  String get productStartedFromAlpha =>
+      'This image already has transparency, so its cutout is the starting point.';
+
+  @override
+  String get productAutoRemovalTitle => 'Automatic background removal';
+
+  @override
+  String get productAutoRemovalUnavailable =>
+      'Not available in this version. Lumora doesn\'t include a licensed on-device model yet, and it never uploads your photos. Use Erase and Restore instead.';
+
+  @override
+  String get productBackgroundColor => 'Color';
+
+  @override
+  String get productBackgroundGradient => 'Gradient';
+
+  @override
+  String get productBackgroundImage => 'Image';
+
+  @override
+  String get productTransparentNote =>
+      'Transparent areas stay transparent in PNG exports.';
+
+  @override
+  String productColorSwatch(String hex) {
+    return 'Color $hex';
+  }
+
+  @override
+  String get productCustomColor => 'Hex color';
+
+  @override
+  String get productHexError => 'Enter a color like #1579E6.';
+
+  @override
+  String get productGradientStart => 'Start color';
+
+  @override
+  String get productGradientEnd => 'End color';
+
+  @override
+  String get productGradientDirection => 'Direction';
+
+  @override
+  String get productGradientVertical => 'Top to bottom';
+
+  @override
+  String get productGradientHorizontal => 'Left to right';
+
+  @override
+  String get productReplaceImage => 'Choose image';
+
+  @override
+  String get productResetPosition => 'Reset position';
+
+  @override
+  String get productImageBackgroundNote =>
+      'Lumora keeps a private copy of this image in the project. Your original stays unchanged.';
+
+  @override
+  String get productBackgroundMissing =>
+      'The background image is missing. Choose another one in Background.';
+
+  @override
+  String get productBackgroundImportFailed =>
+      'That image couldn\'t be used as a background. Try another one.';
+
+  @override
+  String get productPreviewFailed =>
+      'The preview couldn\'t update. Your edits are kept.';
+
+  @override
+  String get productCanvasSize => 'Canvas size';
+
+  @override
+  String productTemplateSize(int width, int height) {
+    return 'Template $width × $height';
+  }
+
+  @override
+  String get productHorizontalPosition => 'Horizontal position';
+
+  @override
+  String get productVerticalPosition => 'Vertical position';
+
+  @override
+  String get productScale => 'Size';
+
+  @override
+  String get productRotation => 'Rotation';
+
+  @override
+  String get productCenter => 'Center';
+
+  @override
+  String get productFit => 'Fit to canvas';
+
+  @override
+  String get productTransformNote =>
+      'The product keeps its proportions. It snaps to the center lines while you drag.';
+
+  @override
+  String get productShadowOpacity => 'Opacity';
+
+  @override
+  String get productShadowSoftness => 'Softness';
+
+  @override
+  String get productShadowOffsetX => 'Horizontal offset';
+
+  @override
+  String get productShadowOffsetY => 'Vertical offset';
+
+  @override
+  String get productShadowNote =>
+      'A flat drop shadow from the product\'s outline. It doesn\'t simulate real lighting.';
+
+  @override
+  String get productAdjustNote =>
+      'Changes apply to the product only, not the background.';
+
+  @override
+  String get productTemplatesNote =>
+      'Previews show your own product. Tap a template to apply its canvas, background, position, and shadow.';
+
+  @override
+  String productTemplateApplied(String name) {
+    return 'Based on $name';
+  }
+
+  @override
+  String productTemplateAppliedModified(String name) {
+    return 'Based on $name, with your changes';
+  }
+
+  @override
+  String get productResetToTemplate => 'Reset to template';
+
+  @override
+  String get templateCleanCommerce => 'Clean Commerce';
+
+  @override
+  String get templateLuxuryNoir => 'Luxury Noir';
+
+  @override
+  String get templateGlacierProduct => 'Glacier';
+
+  @override
+  String get templateSoftPastel => 'Soft Pastel';
+
+  @override
+  String get templateNaturalEssence => 'Natural Essence';
+
+  @override
+  String get templateMinimalStudio => 'Minimal Studio';
+
+  @override
+  String get templatePremiumBeauty => 'Premium Beauty';
+
+  @override
+  String get templateFoodCatalog => 'Food Catalog';
+
+  @override
+  String get templateModernTechnology => 'Modern Tech';
+
+  @override
+  String get templateFashionCatalog => 'Fashion Catalog';
+
+  @override
+  String get templateWarmLifestyle => 'Warm Lifestyle';
+
+  @override
+  String get templateBoldCampaign => 'Bold Campaign';
+
+  @override
+  String get productDiscardBody =>
+      'Your product edits aren\'t saved. Your original photo stays unchanged.';
+
+  @override
+  String get productLeaveUnsavedNewBody =>
+      'Lumora couldn\'t save this product as a project. If you leave now, your edits are lost. Your original photo stays unchanged.';
+
+  @override
+  String get productMaskUnreadable =>
+      'This project\'s mask file can\'t be read, so it can\'t be exported. Open the project to start a new mask.';
+
+  @override
+  String get productMaskDamagedTitle => 'The mask can\'t be read';
+
+  @override
+  String get productMaskDamagedBody =>
+      'The saved cutout for this project is missing or damaged. You can start a new mask; the damaged file is replaced only after your next edit. Your original photo and composition settings stay unchanged.';
+
+  @override
+  String get productMaskDamagedAction => 'Start a new mask';
+
+  @override
+  String get productPngNote => 'PNG is lossless.';
+
+  @override
+  String get productPngTransparentNote =>
+      'PNG keeps transparent areas transparent.';
+
+  @override
+  String get productJpegNote =>
+      'JPEG can\'t store transparency. Transparent areas are filled with the color you choose.';
+
+  @override
+  String get productFlattenColor => 'Fill transparent areas with';
+
+  @override
+  String productExportCanvasSize(String size) {
+    return 'Canvas · $size';
+  }
+
+  @override
+  String productExportDoubleSize(String size) {
+    return 'Double · $size';
+  }
+
+  @override
+  String productExportOutput(String size, String memory) {
+    return 'Output $size. Needs about $memory of memory.';
+  }
+
+  @override
+  String get productExportUpscaled =>
+      'At this size the product is enlarged beyond its original pixels, so it may look softer.';
+
+  @override
+  String get productExportPrivacy =>
+      'Rendered from your original photo, not the preview. Location, camera details, and other metadata aren\'t copied.';
+
+  @override
+  String get productExportPreviewLabel => 'Saved composition preview';
+
+  @override
+  String get studioProductBadge => 'Product';
 }

@@ -22,6 +22,10 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import '../product/product_edit.dart';
+import '../product/product_mask.dart';
+import '../product/product_mask_store.dart';
+import '../product/product_segmentation.dart';
 import '../workspace/edit_state.dart';
 import 'project_model.dart';
 
@@ -122,7 +126,79 @@ class ProjectStore {
     return project;
   }
 
-  /// Copies a project's source and manifest into a new project.
+  /// Creates a Product Studio project. The mask document is written inside
+  /// the staging directory, so the published manifest never references a
+  /// missing or partial mask.
+  Future<Project> createProduct({
+    required File sourceFile,
+    required ProjectSource source,
+    required String title,
+    required ProductEdit edit,
+    required MaskDocument mask,
+    required MaskInitialization initialization,
+    DateTime? now,
+  }) async {
+    final time = (now ?? DateTime.now()).toUtc();
+    final maskFile = 'mask-${newId()}.lmsk';
+    final project = Project(
+      id: newId(),
+      title: title,
+      createdAt: time,
+      updatedAt: time,
+      source: source,
+      edit: const EditState(),
+      product: ProductProjectData(
+        edit: edit,
+        maskFile: maskFile,
+        initialization: initialization,
+      ),
+    );
+    await _publish(project, (staging) async {
+      await _writeAtomic(
+        File('${staging.path}/$maskFile'),
+        ProductMaskStore.encodeDocument(mask),
+      );
+      await sourceFile.rename('${staging.path}/$projectSourceFile');
+    });
+    return project;
+  }
+
+  /// Moves an app-owned working copy into a project as a new background file
+  /// and returns its name. The project directory must be a real directory.
+  Future<String> adoptBackground(String id, File workingCopy) async {
+    final dir = projectDir(id);
+    if (await FileSystemEntity.type(dir.path, followLinks: false) !=
+        FileSystemEntityType.directory) {
+      throw const FileSystemException('Project directory is missing');
+    }
+    final name = 'background-${newId()}.media';
+    await workingCopy.rename('${dir.path}/$name');
+    return name;
+  }
+
+  /// Deletes background files of [id] that [keep] does not name.
+  Future<void> removeUnreferencedBackgrounds(
+    String id, {
+    required Set<String> keep,
+  }) async {
+    final dir = projectDir(id);
+    if (await FileSystemEntity.type(dir.path, followLinks: false) !=
+        FileSystemEntityType.directory) {
+      return;
+    }
+    await for (final entity in dir.list(followLinks: false)) {
+      final name = entity.uri.pathSegments.last;
+      if (isBackgroundFileName(name) &&
+          !keep.contains(name) &&
+          entity is File) {
+        await entity.delete();
+      }
+    }
+  }
+
+  /// Copies a project's source, manifest, and product files into a new
+  /// project. Each copy owns separate files, so editing one never changes the
+  /// other.
   Future<Project> duplicate(Project original, String title) async {
     final time = DateTime.now().toUtc();
     final project = Project(
@@ -132,9 +208,17 @@ class ProjectStore {
       updatedAt: time,
       source: original.source,
       edit: original.edit,
+      product: original.product,
     );
     await _publish(project, (staging) async {
       await sourceFile(original.id).copy('${staging.path}/$projectSourceFile');
+      for (final name in original.product?.files ?? const <String>{}) {
+        final file = File('${projectDir(original.id).path}/$name');
+        if (await FileSystemEntity.type(file.path, followLinks: false) ==
+            FileSystemEntityType.file) {
+          await file.copy('${staging.path}/$name');
+        }
+      }
       final thumb = thumbnailFile(original.id);
       if (await thumb.exists()) {
         await thumb.copy('${staging.path}/$thumbnailName');
@@ -182,6 +266,10 @@ class ProjectStore {
   }
 
   static Future<void> _writeAtomic(File target, List<int> bytes) async {
+    if (await FileSystemEntity.type(target.path, followLinks: false) ==
+        FileSystemEntityType.link) {
+      throw const FileSystemException('Refusing a linked project file');
+    }
     final temp = File('${target.path}.tmp');
     await temp.writeAsBytes(bytes, flush: true);
     await temp.rename(target.path);

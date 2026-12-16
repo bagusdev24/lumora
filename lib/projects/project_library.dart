@@ -7,6 +7,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../product/product_edit.dart';
+import '../product/product_mask.dart';
+import '../product/product_segmentation.dart';
 import '../text_cleaning.dart';
 import '../workspace/edit_state.dart';
 import 'project_model.dart';
@@ -162,6 +165,34 @@ class ProjectLibrary extends ChangeNotifier {
     _put(project);
     return project;
   }
+
+  Future<Project> createProduct({
+    required File sourceFile,
+    required ProjectSource source,
+    required String title,
+    required ProductEdit edit,
+    required MaskDocument mask,
+    required MaskInitialization initialization,
+  }) async {
+    final project = await _required.createProduct(
+      sourceFile: sourceFile,
+      source: source,
+      title: cleanProjectTitle(title),
+      edit: edit,
+      mask: mask,
+      initialization: initialization,
+    );
+    _put(project);
+    return project;
+  }
+
+  Future<String> adoptBackground(String id, File workingCopy) =>
+      _required.adoptBackground(id, workingCopy);
+
+  Future<void> removeUnreferencedBackgrounds(
+    String id, {
+    required Set<String> keep,
+  }) => _required.removeUnreferencedBackgrounds(id, keep: keep);
 
   Future<Project> save(Project project) async {
     await _required.save(project);

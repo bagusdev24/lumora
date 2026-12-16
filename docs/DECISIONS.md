@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## 2026-12-15 · Keep Phase 07 model proof separate from the app
+
+The official U²-NetP model has an author statement that released weights share the repository Apache-2.0 license, but the maintainer directs users to review the DUTS training-data license separately. The official dataset source does not grant clear commercial redistribution rights for this use. With explicit user approval, a technical proof uses the author-linked checkpoint, official source at a pinned commit, PyTorch for safe state-dictionary loading and ONNX export, and ONNX Runtime CPU for host inference. Model weights, converted graphs, dependencies, and generated masks stay in Git-ignored `.experiments/`, outside assets and all APKs. Product Studio remains disabled. See [research](PRODUCT_STUDIO_MODEL_RESEARCH.md) and [progress](PROGRESS.md) for measured results.
+
+The app-side mask, composition, and template types are independent of that model. A later approved runtime can implement the inference boundary without changing their pixel contract. Model distribution and Android integration remain separate decisions after rights and device evidence.
+
 ## 2026-12-15 · Keep the existing Material dependency
 
 The pinned SDK flags `package:flutter/material.dart` as deprecated. Keep the existing `material_ui` dependency and remove the scaffold's unused direct Cupertino icons dependency. Theme overrides define app colors and components. Offline dependency resolution and analysis validate the selected setup.
@@ -133,3 +139,23 @@ Android's lossless and lossy WebP compress formats need API 30, and the result w
 ## 2026-12-15 · Temporary exports live in the cache
 
 Encoded files go to `cacheDir/exports`, the only directory the FileProvider exposes. Launch removes files older than a day and any leftover work directory. The storage screen can clear them on request. Gallery copies are separate MediaStore entries and are never touched by cleanup.
+
+## 2026-12-16 · Product Studio ships manual, behind a replaceable segmentation boundary
+
+Product Studio works without any model: the foreground starts as full coverage, or as the source's own alpha for a transparent PNG, and the person refines it with Erase and Restore. `SegmentationProvider` is the only seam for automatic removal, and the app binds `UnavailableSegmentation`. A future provider must pass licensing review before it replaces that binding; the UI already states that automatic removal is unavailable. Model status: technical experimental, commercial license pending, distribution blocked, production feature disabled.
+
+## 2026-12-16 · Coverage is separate from source alpha
+
+Effective alpha is `sourceAlpha × coverage / 255`. Coverage never contains source alpha, so transparency is applied once, and Restore returns to the original coverage without revealing pixels that the source itself made transparent.
+
+## 2026-12-16 · Masks are vector documents, flattened when history is full
+
+The mask stores the original coverage, normalized strokes, and an optional flattened base. It rasterizes at any size, so export renders from the strokes at output resolution instead of upscaling a preview bitmap. Each stroke visits only its padded bounds. When 100 strokes are reached, the older half is flattened into the base at the session's working size (under 4 MP), so editing never stops at a history limit.
+
+## 2026-12-16 · Product projects use manifest schema 2
+
+Product manifests are schema 2 with `studio: product` and a `product` object: the immutable `ProductEdit` (canvas, background, transform, shadow, adjustments, and a template snapshot), the mask file and format, and the initialization. Photo manifests are still written as schema 1 so older builds keep reading them. Masks are written as revisioned files, `mask-<id>.lmsk`; autosave writes the new revision, then the manifest, then deletes old revisions, so a crash leaves a consistent pair. Backgrounds are adopted into the project under generated names and removed when no saved state or session history references them.
+
+## 2026-12-16 · One render contract for preview, thumbnails, and export
+
+`renderProduct` produces every product image: the workspace preview (720 px), template previews (240 px), the export preview (1,280 px), project thumbnails, and the export. The export decodes the original only at the drawn size, renders the mask at output resolution in the existing worker isolate, and encodes through the Phase 06 platform encoder, gallery, and share path. JPEG flattens transparency onto a chosen white or black.

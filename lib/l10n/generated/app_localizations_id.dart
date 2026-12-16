@@ -2083,4 +2083,342 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get projectMissingBody => 'Proyek mungkin sudah dihapus.';
+
+  @override
+  String get productStudioTitle => 'Studio Produk';
+
+  @override
+  String get productUntitled => 'Produk tanpa judul';
+
+  @override
+  String get productPreparing => 'Menyiapkan produkmu';
+
+  @override
+  String get productOpenFailedTitle => 'Produk ini tidak dapat dibuka';
+
+  @override
+  String get productOpenFailedBody =>
+      'Lumora tidak dapat membaca gambar. Foto aslimu tetap tidak berubah. Kembali dan pilih lagi.';
+
+  @override
+  String get productEarlyAccessBody =>
+      'Hapus latar secara manual, letakkan produk di atas warna, gradasi, atau gambarmu sendiri, lalu ekspor PNG transparan atau JPEG. Semuanya berjalan di perangkat ini.';
+
+  @override
+  String get productToolRemove => 'Hapus';
+
+  @override
+  String get productToolBackground => 'Latar';
+
+  @override
+  String get productToolTransform => 'Posisi';
+
+  @override
+  String get productToolShadow => 'Bayangan';
+
+  @override
+  String get productToolAdjust => 'Sesuaikan';
+
+  @override
+  String get productToolTemplates => 'Templat';
+
+  @override
+  String get productOpMask => 'sapuan kuas';
+
+  @override
+  String get productOpMaskReset => 'reset masker';
+
+  @override
+  String get productOpTemplate => 'templat';
+
+  @override
+  String get productOpReset => 'reset';
+
+  @override
+  String get productReset => 'Reset';
+
+  @override
+  String get productMaskCanvasLabel => 'Potongan produk';
+
+  @override
+  String get productMaskCanvasHint =>
+      'Seret dengan satu jari untuk menyapukan kuas. Gunakan dua jari untuk zoom dan menggeser.';
+
+  @override
+  String get productCanvasLabel => 'Komposisi produk';
+
+  @override
+  String get productTransformHint =>
+      'Seret untuk memindahkan produk. Gunakan dua jari untuk mengubah ukuran dan memutar.';
+
+  @override
+  String get productCompare => 'Tampilkan asli';
+
+  @override
+  String get productZoomIn => 'Perbesar';
+
+  @override
+  String get productZoomOut => 'Perkecil';
+
+  @override
+  String get productBrushErase => 'Hapus';
+
+  @override
+  String get productBrushRestore => 'Pulihkan';
+
+  @override
+  String get productBrushSize => 'Ukuran kuas';
+
+  @override
+  String get productBrushSoftness => 'Kelembutan tepi';
+
+  @override
+  String get productBrushHint =>
+      'Hapus menghilangkan latar. Pulihkan mengembalikan bagian dari foto asli.';
+
+  @override
+  String get productMaskHistoryFull =>
+      'Sapuan ini tidak ditambahkan. Urungkan satu langkah atau reset masker, lalu coba lagi.';
+
+  @override
+  String get productResetMask => 'Reset masker';
+
+  @override
+  String get productStartedFromAlpha =>
+      'Gambar ini sudah transparan, jadi potongannya menjadi titik awal.';
+
+  @override
+  String get productAutoRemovalTitle => 'Penghapusan latar otomatis';
+
+  @override
+  String get productAutoRemovalUnavailable =>
+      'Belum tersedia di versi ini. Lumora belum menyertakan model di perangkat yang berlisensi, dan tidak pernah mengunggah fotomu. Gunakan Hapus dan Pulihkan.';
+
+  @override
+  String get productBackgroundColor => 'Warna';
+
+  @override
+  String get productBackgroundGradient => 'Gradasi';
+
+  @override
+  String get productBackgroundImage => 'Gambar';
+
+  @override
+  String get productTransparentNote =>
+      'Area transparan tetap transparan pada ekspor PNG.';
+
+  @override
+  String productColorSwatch(String hex) {
+    return 'Warna $hex';
+  }
+
+  @override
+  String get productCustomColor => 'Warna hex';
+
+  @override
+  String get productHexError => 'Masukkan warna seperti #1579E6.';
+
+  @override
+  String get productGradientStart => 'Warna awal';
+
+  @override
+  String get productGradientEnd => 'Warna akhir';
+
+  @override
+  String get productGradientDirection => 'Arah';
+
+  @override
+  String get productGradientVertical => 'Atas ke bawah';
+
+  @override
+  String get productGradientHorizontal => 'Kiri ke kanan';
+
+  @override
+  String get productReplaceImage => 'Pilih gambar';
+
+  @override
+  String get productResetPosition => 'Reset posisi';
+
+  @override
+  String get productImageBackgroundNote =>
+      'Lumora menyimpan salinan pribadi gambar ini di proyek. Gambar aslimu tetap tidak berubah.';
+
+  @override
+  String get productBackgroundMissing =>
+      'Gambar latar tidak ditemukan. Pilih gambar lain di Latar.';
+
+  @override
+  String get productBackgroundImportFailed =>
+      'Gambar itu tidak dapat dipakai sebagai latar. Coba gambar lain.';
+
+  @override
+  String get productPreviewFailed =>
+      'Pratinjau tidak dapat diperbarui. Suntinganmu tetap tersimpan.';
+
+  @override
+  String get productCanvasSize => 'Ukuran kanvas';
+
+  @override
+  String productTemplateSize(int width, int height) {
+    return 'Templat $width × $height';
+  }
+
+  @override
+  String get productHorizontalPosition => 'Posisi horizontal';
+
+  @override
+  String get productVerticalPosition => 'Posisi vertikal';
+
+  @override
+  String get productScale => 'Ukuran';
+
+  @override
+  String get productRotation => 'Rotasi';
+
+  @override
+  String get productCenter => 'Tengahkan';
+
+  @override
+  String get productFit => 'Sesuaikan kanvas';
+
+  @override
+  String get productTransformNote =>
+      'Produk mempertahankan proporsinya dan menempel ke garis tengah saat diseret.';
+
+  @override
+  String get productShadowOpacity => 'Opasitas';
+
+  @override
+  String get productShadowSoftness => 'Kelembutan';
+
+  @override
+  String get productShadowOffsetX => 'Geser horizontal';
+
+  @override
+  String get productShadowOffsetY => 'Geser vertikal';
+
+  @override
+  String get productShadowNote =>
+      'Bayangan datar dari garis luar produk. Ini tidak meniru pencahayaan nyata.';
+
+  @override
+  String get productAdjustNote =>
+      'Perubahan hanya berlaku untuk produk, bukan latar.';
+
+  @override
+  String get productTemplatesNote =>
+      'Pratinjau menampilkan produkmu sendiri. Ketuk templat untuk menerapkan kanvas, latar, posisi, dan bayangannya.';
+
+  @override
+  String productTemplateApplied(String name) {
+    return 'Berdasarkan $name';
+  }
+
+  @override
+  String productTemplateAppliedModified(String name) {
+    return 'Berdasarkan $name, dengan perubahanmu';
+  }
+
+  @override
+  String get productResetToTemplate => 'Kembalikan ke templat';
+
+  @override
+  String get templateCleanCommerce => 'Komersial Bersih';
+
+  @override
+  String get templateLuxuryNoir => 'Mewah Gelap';
+
+  @override
+  String get templateGlacierProduct => 'Gletser';
+
+  @override
+  String get templateSoftPastel => 'Pastel Lembut';
+
+  @override
+  String get templateNaturalEssence => 'Esensi Alami';
+
+  @override
+  String get templateMinimalStudio => 'Studio Minimal';
+
+  @override
+  String get templatePremiumBeauty => 'Kecantikan Premium';
+
+  @override
+  String get templateFoodCatalog => 'Katalog Makanan';
+
+  @override
+  String get templateModernTechnology => 'Teknologi Modern';
+
+  @override
+  String get templateFashionCatalog => 'Katalog Fesyen';
+
+  @override
+  String get templateWarmLifestyle => 'Gaya Hidup Hangat';
+
+  @override
+  String get templateBoldCampaign => 'Kampanye Berani';
+
+  @override
+  String get productDiscardBody =>
+      'Suntingan produkmu belum disimpan. Foto aslimu tetap tidak berubah.';
+
+  @override
+  String get productLeaveUnsavedNewBody =>
+      'Lumora tidak dapat menyimpan produk ini sebagai proyek. Jika keluar sekarang, suntinganmu hilang. Foto aslimu tetap tidak berubah.';
+
+  @override
+  String get productMaskUnreadable =>
+      'Berkas masker proyek ini tidak dapat dibaca, jadi tidak dapat diekspor. Buka proyek untuk memulai masker baru.';
+
+  @override
+  String get productMaskDamagedTitle => 'Masker tidak dapat dibaca';
+
+  @override
+  String get productMaskDamagedBody =>
+      'Potongan tersimpan untuk proyek ini hilang atau rusak. Kamu dapat memulai masker baru; berkas yang rusak baru diganti setelah suntingan berikutnya. Foto asli dan pengaturan komposisimu tetap tidak berubah.';
+
+  @override
+  String get productMaskDamagedAction => 'Mulai masker baru';
+
+  @override
+  String get productPngNote => 'PNG tanpa kehilangan kualitas.';
+
+  @override
+  String get productPngTransparentNote => 'PNG mempertahankan area transparan.';
+
+  @override
+  String get productJpegNote =>
+      'JPEG tidak dapat menyimpan transparansi. Area transparan diisi dengan warna yang kamu pilih.';
+
+  @override
+  String get productFlattenColor => 'Isi area transparan dengan';
+
+  @override
+  String productExportCanvasSize(String size) {
+    return 'Kanvas · $size';
+  }
+
+  @override
+  String productExportDoubleSize(String size) {
+    return 'Ganda · $size';
+  }
+
+  @override
+  String productExportOutput(String size, String memory) {
+    return 'Hasil $size. Membutuhkan sekitar $memory memori.';
+  }
+
+  @override
+  String get productExportUpscaled =>
+      'Pada ukuran ini produk diperbesar melebihi piksel aslinya, jadi mungkin tampak kurang tajam.';
+
+  @override
+  String get productExportPrivacy =>
+      'Dirender dari foto aslimu, bukan pratinjau. Lokasi, detail kamera, dan metadata lain tidak disalin.';
+
+  @override
+  String get productExportPreviewLabel => 'Pratinjau komposisi tersimpan';
+
+  @override
+  String get studioProductBadge => 'Produk';
 }

@@ -4,6 +4,7 @@ import '../design_system/lumora_components.dart';
 import '../design_system/lumora_feedback.dart';
 import '../design_system/lumora_theme.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../product/product_workspace_screen.dart';
 import '../studios/studio_copy.dart';
 import '../studios/studio_registry.dart';
 import '../workspace/workspace_screen.dart';
@@ -166,7 +167,14 @@ class _MediaImportScreenState extends State<MediaImportScreen>
     final media = await runImport(source);
     if (media == null || !mounted) return;
     Navigator.of(context).pushReplacement(
-      _route(context, (_) => MediaPreviewScreen(media: media, source: source)),
+      _route(
+        context,
+        (_) => MediaPreviewScreen(
+          media: media,
+          source: source,
+          studio: widget.studio,
+        ),
+      ),
     );
   }
 
@@ -354,10 +362,14 @@ class MediaPreviewScreen extends StatefulWidget {
     super.key,
     required this.media,
     required this.source,
+    this.studio = StudioId.photo,
   });
 
   final ImportedMedia media;
   final MediaSource source;
+
+  /// The studio whose editor opens after the preview.
+  final StudioId studio;
 
   @override
   State<MediaPreviewScreen> createState() => _MediaPreviewScreenState();
@@ -392,7 +404,12 @@ class _MediaPreviewScreenState extends State<MediaPreviewScreen>
     _transferred = true;
     final media = _media;
     Navigator.of(context).pushReplacement(
-      _route(context, (_) => CreativeWorkspaceScreen(media: media)),
+      _route(
+        context,
+        (_) => widget.studio == StudioId.product
+            ? ProductWorkspaceScreen(media: media)
+            : CreativeWorkspaceScreen(media: media),
+      ),
     );
   }
 

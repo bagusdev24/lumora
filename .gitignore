@@ -65,6 +65,9 @@ build/
 *.apk
 *.aab
 
+# Local model research artifacts must never enter Git or application assets.
+.experiments/
+
 # macOS
 .DS_Store
 **/.DS_Store

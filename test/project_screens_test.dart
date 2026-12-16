@@ -8,6 +8,9 @@ import 'package:lumora/main.dart';
 import 'package:lumora/media/media_model.dart';
 import 'package:lumora/preferences.dart';
 import 'package:lumora/processing/adjustments.dart';
+import 'package:lumora/product/product_edit.dart';
+import 'package:lumora/product/product_mask.dart';
+import 'package:lumora/product/product_segmentation.dart';
 import 'package:lumora/projects/project_model.dart';
 import 'package:lumora/projects/project_store.dart';
 import 'package:lumora/workspace/edit_state.dart';
@@ -177,6 +180,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Alpine dawn'), findsOneWidget);
     expect(find.text('Zebra crossing'), findsOneWidget);
+  });
+
+  testWidgets('library cards name the studio of product projects', (
+    tester,
+  ) async {
+    final projects = TempProjects();
+    await _seed(tester, projects, title: 'Glacier lake');
+    await tester.runAsync(() async {
+      final store = ProjectStore(projects.projectsRoot);
+      final copy = await _fixture.copy('${projects.root.path}/product-seed');
+      await store.createProduct(
+        sourceFile: copy,
+        source: ProjectSource(
+          format: ImageFormat.png,
+          byteSize: await copy.length(),
+          width: 120,
+          height: 80,
+        ),
+        title: 'Perfume bottle',
+        edit: ProductEdit.initial,
+        mask: MaskDocument(initialCoverage()),
+        initialization: MaskInitialization.fullCoverage,
+      );
+    });
+    await _launch(tester, projects);
+    await _openProjectsTab(tester, find.text('Perfume bottle'));
+
+    expect(
+      find.bySemanticsLabel(RegExp(r'^Perfume bottle, Product')),
+      findsOneWidget,
+    );
+    expect(
+      find.bySemanticsLabel(RegExp(r'^Glacier lake, Product')),
+      findsNothing,
+    );
   });
 
   testWidgets('rename, duplicate, and delete persist to disk', (tester) async {

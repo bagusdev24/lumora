@@ -38,6 +38,10 @@ enum StudioCapability {
   projectPersistence,
   export,
   socialSharing,
+
+  /// Manual cutout, backgrounds, product position, shadow, and templates.
+  /// Never automatic segmentation.
+  productComposition,
 }
 
 class StudioDefinition {
@@ -93,6 +97,14 @@ const implementedCapabilities = <StudioId, Set<StudioCapability>>{
     StudioCapability.mediaPreview,
     StudioCapability.geometryEditing,
     StudioCapability.presetProcessing,
+    StudioCapability.projectPersistence,
+    StudioCapability.export,
+    StudioCapability.socialSharing,
+  },
+  StudioId.product: {
+    StudioCapability.mediaImport,
+    StudioCapability.mediaPreview,
+    StudioCapability.productComposition,
     StudioCapability.projectPersistence,
     StudioCapability.export,
     StudioCapability.socialSharing,

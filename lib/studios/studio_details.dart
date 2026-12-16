@@ -53,10 +53,13 @@ class StudioDetails extends StatelessWidget {
                       DiscoveryHeading(studioStatusTitle(studio, copy)),
                       const SizedBox(height: LumoraSpacing.xs),
                       DiscoveryText(
-                        studio.id == StudioId.photo &&
-                                studio.supports(StudioCapability.mediaImport)
-                            ? copy.photoEarlyAccessBody
-                            : copy.studioDisabled,
+                        !studio.supports(StudioCapability.mediaImport)
+                            ? copy.studioDisabled
+                            : switch (studio.id) {
+                                StudioId.photo => copy.photoEarlyAccessBody,
+                                StudioId.product => copy.productEarlyAccessBody,
+                                _ => copy.studioDisabled,
+                              },
                       ),
                       if (studio.supports(StudioCapability.mediaImport)) ...[
                         const SizedBox(height: LumoraSpacing.sm),

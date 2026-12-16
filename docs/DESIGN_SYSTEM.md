@@ -62,7 +62,15 @@ Import is a quiet list of two system sources with a privacy note. Recoverable er
 - Export puts the composition preview first on the neutral canvas, drawn to scale from the saved thumbnail with the real canvas, padding color, or checkerboard for transparency, followed by the pixel size and an enlargement note when relevant. Settings follow in sections. The Export action stays pinned at the bottom and becomes the stage label, progress bar (determinate only while rendering), and Cancel while exporting. Tablets and landscape use a preview pane and a 320–400dp settings column.
 - The result shows the decoded file on the neutral canvas, its details, status lines with a check that appear only after the platform confirms, Save to gallery as the filled action, Share as outlined, and Continue editing and Back to projects as text actions.
 
-## Accessibility
+## Product Studio
+
+- The workspace is canvas first. The mask tool shows the cutout on the transparency checkerboard; every other tool shows the composition at the canvas's real aspect ratio. The brush trace is drawn in sky blue with a deep glacier ring at the brush size, so it reads on light and dark photos.
+- Zoom in, zoom out, fit, and compare sit in one floating pill on the canvas scrim at the lower left. Compare is a sticky toggle with a selected state, not a hold gesture.
+- Tools are Remove, Background, Position, Shadow, Adjust, and Templates. At 840dp, or 600dp in landscape, they sit in a two-row grid above a side panel; otherwise in a bottom strip under a panel capped at 42% of the height.
+- Panels use the shared adjustment slider (drag drafts, release commits, typed values). Erase and Restore are one segmented control. Notes about honest limits, such as the flat shadow and unavailable automatic removal, use the secondary text role with a leading icon.
+- Templates are tiles with a preview rendered from the person's product, the template name, and its pixel size; the applied tile has a primary outline, and a modified template shows Based on and Reset to template.
+- Product export follows Projects and export: the composition preview is rendered from the saved state, with a progress bar until it is ready.
+
 
 Use tested role pairs for normal text (4.5:1), focus, and meaningful graphics (3:1). Let text scale and scroll. Label actions, show focus, and include the actual availability of disabled features.
 

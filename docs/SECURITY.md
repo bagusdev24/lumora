@@ -1,6 +1,6 @@
 # Security and privacy review
 
-Last reviewed 2026-12-15 for Phase 06 projects, export, gallery saving, and sharing. This is a self-review by the implementing agent, not an independent audit. No critical or high-severity findings remain open.
+Last reviewed 2026-12-15 for Phase 06 projects, export, gallery saving, and sharing; Product Studio was reviewed on 2026-12-16 (below). This is a self-review by the implementing agent, not an independent audit. No critical or high-severity findings remain open.
 
 | Area | Mitigation |
 | --- | --- |
@@ -23,3 +23,24 @@ Last reviewed 2026-12-15 for Phase 06 projects, export, gallery saving, and shar
 | Gallery | MediaStore entries are written with `IS_PENDING` and published only after the copy completes. Failed inserts are deleted. Success is reported only after the platform confirms. Cleanup never touches gallery entries. |
 
 Residual risk: validation holds the file in memory, so the peak is about twice the file size. The export memory estimate excludes decoder and encoder internals. Clearing temporary exports during an open share can break that share. Phase 06 Android runtime behavior is not yet verified on a device. Device automation is a QA safety risk, not an app vulnerability; [device QA](DEVICE_QA.md) defines the controls. See [known issues](KNOWN_ISSUES.md).
+
+## Phase 07 experimental review
+
+The U²-NetP checkpoint, official source checkout, converted ONNX graph, Python environment, and generated masks live only in Git-ignored `.experiments/`. The PoC loads the checkpoint with `torch.load(weights_only=True)` and validates exact ONNX input/output shapes and finite output before writing a mask. This is an implementation self-review; no independent model or dependency audit has occurred. The checkpoint is excluded from app assets and the verified debug APK. Commercial distribution remains blocked by the unresolved DUTS data-rights question.
+
+The host-side mask store validates project IDs, refuses linked project directories and linked target files, verifies binary dimensions and checksum before returning a mask, and never rewrites a corrupt mask during reads. The checksum catches accidental corruption; it is not an authentication mechanism. The compositor validates input lengths and output dimensions.
+
+## Phase 07 manual Product Studio review · 2026-12-16
+
+Self-review by the implementing agent of the product project, mask, background, and export paths. No critical or high-severity findings are open.
+
+| Area | Mitigation |
+| --- | --- |
+| Model boundary | The app's segmentation provider is `UnavailableSegmentation`. No model, weight, ONNX Runtime, or inference code is in `lib`, assets, or the release APK (archive listing checked). Automatic removal is presented as unavailable, never as AI. |
+| Manifest references | Schema 2 product manifests name the mask and the background only by file name. Mask names must match `mask-<32 hex>.lmsk` and backgrounds `background-<32 hex>.media` before any path is built, so a manifest cannot point outside its project directory. Edit values are range checked; unknown studios, versions, and mismatched studio data are rejected without rewriting the file. |
+| Mask documents | Reads refuse links and files outside 36 bytes to the size cap, then validate the header, FNV-1a checksum, dimensions (8,192 px edge, 25 MP), at most 100 strokes, and 1–10,000 points per stroke, with no trailing bytes. Writes go to a temporary file and are published by rename; the manifest names the new revision only after it exists. |
+| Backgrounds | An imported background goes through the same media validation as a source, then is moved into the project under a generated name. Unreferenced backgrounds are deleted only when they match the generated pattern and are regular files. |
+| Resource limits | Canvas edges are 64–4,096 px. Mask working sizes stay under 4 MP; the session history holds 60 states and the mask 100 strokes before flattening. Backgrounds decode at most at cover size. Export uses the Phase 06 memory preflight with the product plan's buffers and asks before reducing size. |
+| Privacy | Product editing, previews, thumbnails, and export run on the device. No network call, upload, analytics, or watermark is added. Logs record error types only. |
+
+Residual risk: Product Studio has not run on Android, so file-system behavior under process death and low memory is verified on the host only.

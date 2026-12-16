@@ -3766,6 +3766,606 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It may have been deleted.'**
   String get projectMissingBody;
+
+  /// No description provided for @productStudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Studio'**
+  String get productStudioTitle;
+
+  /// No description provided for @productUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled product'**
+  String get productUntitled;
+
+  /// No description provided for @productPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your product'**
+  String get productPreparing;
+
+  /// No description provided for @productOpenFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This product couldn\'t be opened'**
+  String get productOpenFailedTitle;
+
+  /// No description provided for @productOpenFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumora couldn\'t read the image. Your original photo stays unchanged. Go back and choose it again.'**
+  String get productOpenFailedBody;
+
+  /// No description provided for @productEarlyAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove a background by hand, place your product on a color, gradient, or your own image, and export a transparent PNG or a JPEG. Everything runs on this device.'**
+  String get productEarlyAccessBody;
+
+  /// No description provided for @productToolRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get productToolRemove;
+
+  /// No description provided for @productToolBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get productToolBackground;
+
+  /// No description provided for @productToolTransform.
+  ///
+  /// In en, this message translates to:
+  /// **'Position'**
+  String get productToolTransform;
+
+  /// No description provided for @productToolShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadow'**
+  String get productToolShadow;
+
+  /// No description provided for @productToolAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust'**
+  String get productToolAdjust;
+
+  /// No description provided for @productToolTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get productToolTemplates;
+
+  /// No description provided for @productOpMask.
+  ///
+  /// In en, this message translates to:
+  /// **'brush stroke'**
+  String get productOpMask;
+
+  /// No description provided for @productOpMaskReset.
+  ///
+  /// In en, this message translates to:
+  /// **'mask reset'**
+  String get productOpMaskReset;
+
+  /// No description provided for @productOpTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'template'**
+  String get productOpTemplate;
+
+  /// No description provided for @productOpReset.
+  ///
+  /// In en, this message translates to:
+  /// **'reset'**
+  String get productOpReset;
+
+  /// No description provided for @productReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get productReset;
+
+  /// No description provided for @productMaskCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Product cutout'**
+  String get productMaskCanvasLabel;
+
+  /// No description provided for @productMaskCanvasHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag with one finger to paint. Use two fingers to zoom and move.'**
+  String get productMaskCanvasHint;
+
+  /// No description provided for @productCanvasLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Product composition'**
+  String get productCanvasLabel;
+
+  /// No description provided for @productTransformHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to move the product. Use two fingers to resize and rotate.'**
+  String get productTransformHint;
+
+  /// No description provided for @productCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Show original'**
+  String get productCompare;
+
+  /// No description provided for @productZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get productZoomIn;
+
+  /// No description provided for @productZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get productZoomOut;
+
+  /// No description provided for @productBrushErase.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase'**
+  String get productBrushErase;
+
+  /// No description provided for @productBrushRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get productBrushRestore;
+
+  /// No description provided for @productBrushSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush size'**
+  String get productBrushSize;
+
+  /// No description provided for @productBrushSoftness.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge softness'**
+  String get productBrushSoftness;
+
+  /// No description provided for @productBrushHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase removes the background. Restore brings back parts of the original photo.'**
+  String get productBrushHint;
+
+  /// No description provided for @productMaskHistoryFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This stroke wasn\'t added. Undo a step or reset the mask, then try again.'**
+  String get productMaskHistoryFull;
+
+  /// No description provided for @productResetMask.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset mask'**
+  String get productResetMask;
+
+  /// No description provided for @productStartedFromAlpha.
+  ///
+  /// In en, this message translates to:
+  /// **'This image already has transparency, so its cutout is the starting point.'**
+  String get productStartedFromAlpha;
+
+  /// No description provided for @productAutoRemovalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic background removal'**
+  String get productAutoRemovalTitle;
+
+  /// No description provided for @productAutoRemovalUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available in this version. Lumora doesn\'t include a licensed on-device model yet, and it never uploads your photos. Use Erase and Restore instead.'**
+  String get productAutoRemovalUnavailable;
+
+  /// No description provided for @productBackgroundColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get productBackgroundColor;
+
+  /// No description provided for @productBackgroundGradient.
+  ///
+  /// In en, this message translates to:
+  /// **'Gradient'**
+  String get productBackgroundGradient;
+
+  /// No description provided for @productBackgroundImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get productBackgroundImage;
+
+  /// No description provided for @productTransparentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Transparent areas stay transparent in PNG exports.'**
+  String get productTransparentNote;
+
+  /// No description provided for @productColorSwatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Color {hex}'**
+  String productColorSwatch(String hex);
+
+  /// No description provided for @productCustomColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Hex color'**
+  String get productCustomColor;
+
+  /// No description provided for @productHexError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a color like #1579E6.'**
+  String get productHexError;
+
+  /// No description provided for @productGradientStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start color'**
+  String get productGradientStart;
+
+  /// No description provided for @productGradientEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End color'**
+  String get productGradientEnd;
+
+  /// No description provided for @productGradientDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get productGradientDirection;
+
+  /// No description provided for @productGradientVertical.
+  ///
+  /// In en, this message translates to:
+  /// **'Top to bottom'**
+  String get productGradientVertical;
+
+  /// No description provided for @productGradientHorizontal.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to right'**
+  String get productGradientHorizontal;
+
+  /// No description provided for @productReplaceImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose image'**
+  String get productReplaceImage;
+
+  /// No description provided for @productResetPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset position'**
+  String get productResetPosition;
+
+  /// No description provided for @productImageBackgroundNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumora keeps a private copy of this image in the project. Your original stays unchanged.'**
+  String get productImageBackgroundNote;
+
+  /// No description provided for @productBackgroundMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The background image is missing. Choose another one in Background.'**
+  String get productBackgroundMissing;
+
+  /// No description provided for @productBackgroundImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That image couldn\'t be used as a background. Try another one.'**
+  String get productBackgroundImportFailed;
+
+  /// No description provided for @productPreviewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The preview couldn\'t update. Your edits are kept.'**
+  String get productPreviewFailed;
+
+  /// No description provided for @productCanvasSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Canvas size'**
+  String get productCanvasSize;
+
+  /// No description provided for @productTemplateSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Template {width} × {height}'**
+  String productTemplateSize(int width, int height);
+
+  /// No description provided for @productHorizontalPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal position'**
+  String get productHorizontalPosition;
+
+  /// No description provided for @productVerticalPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical position'**
+  String get productVerticalPosition;
+
+  /// No description provided for @productScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get productScale;
+
+  /// No description provided for @productRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation'**
+  String get productRotation;
+
+  /// No description provided for @productCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get productCenter;
+
+  /// No description provided for @productFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit to canvas'**
+  String get productFit;
+
+  /// No description provided for @productTransformNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The product keeps its proportions. It snaps to the center lines while you drag.'**
+  String get productTransformNote;
+
+  /// No description provided for @productShadowOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Opacity'**
+  String get productShadowOpacity;
+
+  /// No description provided for @productShadowSoftness.
+  ///
+  /// In en, this message translates to:
+  /// **'Softness'**
+  String get productShadowSoftness;
+
+  /// No description provided for @productShadowOffsetX.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal offset'**
+  String get productShadowOffsetX;
+
+  /// No description provided for @productShadowOffsetY.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical offset'**
+  String get productShadowOffsetY;
+
+  /// No description provided for @productShadowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A flat drop shadow from the product\'s outline. It doesn\'t simulate real lighting.'**
+  String get productShadowNote;
+
+  /// No description provided for @productAdjustNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes apply to the product only, not the background.'**
+  String get productAdjustNote;
+
+  /// No description provided for @productTemplatesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Previews show your own product. Tap a template to apply its canvas, background, position, and shadow.'**
+  String get productTemplatesNote;
+
+  /// No description provided for @productTemplateApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on {name}'**
+  String productTemplateApplied(String name);
+
+  /// No description provided for @productTemplateAppliedModified.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on {name}, with your changes'**
+  String productTemplateAppliedModified(String name);
+
+  /// No description provided for @productResetToTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to template'**
+  String get productResetToTemplate;
+
+  /// No description provided for @templateCleanCommerce.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean Commerce'**
+  String get templateCleanCommerce;
+
+  /// No description provided for @templateLuxuryNoir.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxury Noir'**
+  String get templateLuxuryNoir;
+
+  /// No description provided for @templateGlacierProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Glacier'**
+  String get templateGlacierProduct;
+
+  /// No description provided for @templateSoftPastel.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft Pastel'**
+  String get templateSoftPastel;
+
+  /// No description provided for @templateNaturalEssence.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural Essence'**
+  String get templateNaturalEssence;
+
+  /// No description provided for @templateMinimalStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal Studio'**
+  String get templateMinimalStudio;
+
+  /// No description provided for @templatePremiumBeauty.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium Beauty'**
+  String get templatePremiumBeauty;
+
+  /// No description provided for @templateFoodCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Catalog'**
+  String get templateFoodCatalog;
+
+  /// No description provided for @templateModernTechnology.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern Tech'**
+  String get templateModernTechnology;
+
+  /// No description provided for @templateFashionCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Fashion Catalog'**
+  String get templateFashionCatalog;
+
+  /// No description provided for @templateWarmLifestyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm Lifestyle'**
+  String get templateWarmLifestyle;
+
+  /// No description provided for @templateBoldCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold Campaign'**
+  String get templateBoldCampaign;
+
+  /// No description provided for @productDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your product edits aren\'t saved. Your original photo stays unchanged.'**
+  String get productDiscardBody;
+
+  /// No description provided for @productLeaveUnsavedNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumora couldn\'t save this product as a project. If you leave now, your edits are lost. Your original photo stays unchanged.'**
+  String get productLeaveUnsavedNewBody;
+
+  /// No description provided for @productMaskUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This project\'s mask file can\'t be read, so it can\'t be exported. Open the project to start a new mask.'**
+  String get productMaskUnreadable;
+
+  /// No description provided for @productMaskDamagedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The mask can\'t be read'**
+  String get productMaskDamagedTitle;
+
+  /// No description provided for @productMaskDamagedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved cutout for this project is missing or damaged. You can start a new mask; the damaged file is replaced only after your next edit. Your original photo and composition settings stay unchanged.'**
+  String get productMaskDamagedBody;
+
+  /// No description provided for @productMaskDamagedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new mask'**
+  String get productMaskDamagedAction;
+
+  /// No description provided for @productPngNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG is lossless.'**
+  String get productPngNote;
+
+  /// No description provided for @productPngTransparentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG keeps transparent areas transparent.'**
+  String get productPngTransparentNote;
+
+  /// No description provided for @productJpegNote.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG can\'t store transparency. Transparent areas are filled with the color you choose.'**
+  String get productJpegNote;
+
+  /// No description provided for @productFlattenColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill transparent areas with'**
+  String get productFlattenColor;
+
+  /// No description provided for @productExportCanvasSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Canvas · {size}'**
+  String productExportCanvasSize(String size);
+
+  /// No description provided for @productExportDoubleSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Double · {size}'**
+  String productExportDoubleSize(String size);
+
+  /// No description provided for @productExportOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Output {size}. Needs about {memory} of memory.'**
+  String productExportOutput(String size, String memory);
+
+  /// No description provided for @productExportUpscaled.
+  ///
+  /// In en, this message translates to:
+  /// **'At this size the product is enlarged beyond its original pixels, so it may look softer.'**
+  String get productExportUpscaled;
+
+  /// No description provided for @productExportPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Rendered from your original photo, not the preview. Location, camera details, and other metadata aren\'t copied.'**
+  String get productExportPrivacy;
+
+  /// No description provided for @productExportPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved composition preview'**
+  String get productExportPreviewLabel;
+
+  /// No description provided for @studioProductBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get studioProductBadge;
 }
 
 class _AppLocalizationsDelegate

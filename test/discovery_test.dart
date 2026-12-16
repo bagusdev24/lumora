@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lumora/media/import_screens.dart';
 import 'package:lumora/main.dart';
 import 'package:lumora/preferences.dart';
 import 'package:material_ui/material_ui.dart';
@@ -59,12 +60,11 @@ void main() {
     (tester) async {
       await tester.pumpWidget(LumoraApp(store: returningGuestStore()));
       await tester.pumpAndSettle();
-      // Photo opens the import flow; other shortcuts remain informational.
+      // Photo and Product open the import flow; other shortcuts remain
+      // informational.
       await _tap(tester, 'Product');
+      expect(find.byType(MediaImportScreen), findsOneWidget);
       expect(find.text('Product Studio'), findsOneWidget);
-      expect(find.text('Planned capabilities'), findsOneWidget);
-      expect(find.text('In development'), findsOneWidget);
-      expect(find.text('Import a photo'), findsNothing);
       await _back(tester);
       await _tap(tester, 'Studios');
       await _tap(tester, 'Business');

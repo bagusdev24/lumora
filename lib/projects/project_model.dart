@@ -14,11 +14,20 @@ import '../export/export_format.dart';
 import '../media/media_model.dart';
 import '../processing/adjustments.dart';
 import '../processing/preset_definitions.dart';
+import '../product/product_edit.dart';
+import '../product/product_mask_store.dart';
+import '../product/product_segmentation.dart';
 import '../workspace/edit_state.dart';
 import '../workspace/image_geometry.dart';
 
-/// Manifest schema written by this version.
-const projectSchemaVersion = 1;
+/// Newest manifest schema this version reads. Photo projects are still written
+/// as schema 1, so earlier app versions keep opening them; schema 2 adds the
+/// product studio.
+const projectSchemaVersion = 2;
+const photoSchemaVersion = 1;
+const productSchemaVersion = 2;
+
+enum ProjectStudio { photo, product }
 
 /// Fixed name of the project-owned source copy inside a project directory.
 const projectSourceFile = 'source.media';
@@ -145,6 +154,66 @@ class ExportRecord {
   }
 }
 
+/// Product Studio state stored next to the source: the committed edit and a
+/// reference to the current mask revision inside the project directory.
+@immutable
+class ProductProjectData {
+  const ProductProjectData({
+    required this.edit,
+    required this.maskFile,
+    required this.initialization,
+  });
+
+  /// Mask document format written by [ProductMaskStore.writeDocument].
+  static const maskFormat = 2;
+
+  final ProductEdit edit;
+  final String maskFile;
+  final MaskInitialization initialization;
+
+  /// Project-owned files this state references, besides the source.
+  Set<String> get files => {maskFile, ?edit.background.imageFile};
+
+  ProductProjectData copyWith({ProductEdit? edit, String? maskFile}) =>
+      ProductProjectData(
+        edit: edit ?? this.edit,
+        maskFile: maskFile ?? this.maskFile,
+        initialization: initialization,
+      );
+
+  Map<String, Object?> toJson() => {
+    'edit': edit.toJson(),
+    'mask': {'file': maskFile, 'format': maskFormat},
+    'initialization': initialization.name,
+  };
+
+  static ProductProjectData fromJson(Object? data) {
+    final map = _map(data, 'product');
+    final mask = _map(map['mask'], 'mask');
+    final file = mask['file'];
+    if (file is! String ||
+        !ProductMaskStore.isMaskFileName(file) ||
+        mask['format'] != maskFormat) {
+      throw const FormatException('Invalid mask reference');
+    }
+    return ProductProjectData(
+      edit: ProductEdit.fromJson(map['edit']),
+      maskFile: file,
+      initialization: _enum(MaskInitialization.values, map['initialization']),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is ProductProjectData &&
+      other.edit == edit &&
+      other.maskFile == maskFile &&
+      other.initialization == initialization;
+
+  @override
+  int get hashCode => Object.hash(edit, maskFile, initialization);
+}
+
 @immutable
 class Project {
   const Project({
@@ -155,6 +224,7 @@ class Project {
     required this.source,
     required this.edit,
     this.exports = const [],
+    this.product,
   });
 
   static const maxTitleLength = 60;
@@ -166,6 +236,12 @@ class Project {
   final DateTime updatedAt;
   final ProjectSource source;
   final EditState edit;
+
+  /// Present exactly for Product Studio projects.
+  final ProductProjectData? product;
+
+  ProjectStudio get studio =>
+      product == null ? ProjectStudio.photo : ProjectStudio.product;
 
   /// Newest first, at most [maxExportRecords].
   final List<ExportRecord> exports;
@@ -185,6 +261,18 @@ class Project {
     source: source,
     edit: edit ?? this.edit,
     exports: exports ?? this.exports,
+    product: product,
+  );
+
+  Project withProduct(ProductProjectData product) => Project(
+    id: id,
+    title: title,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    source: source,
+    edit: edit,
+    exports: exports,
+    product: product,
   );
 
   Project withExport(ExportRecord record) => copyWith(
@@ -192,9 +280,11 @@ class Project {
   );
 
   Map<String, Object?> toJson() => {
-    'schemaVersion': projectSchemaVersion,
+    'schemaVersion': product == null
+        ? photoSchemaVersion
+        : productSchemaVersion,
     'id': id,
-    'studio': 'photo',
+    'studio': studio.name,
     'title': title,
     'createdAt': createdAt.toUtc().toIso8601String(),
     'updatedAt': updatedAt.toUtc().toIso8601String(),
@@ -202,16 +292,22 @@ class Project {
     'recipeVersion': imageEngineVersion,
     'edit': editStateToJson(edit),
     'exports': [for (final e in exports) e.toJson()],
+    if (product case final product?) 'product': product.toJson(),
   };
 
   /// Parses an untrusted manifest. Throws [FormatException].
   static Project fromJson(Object? data) {
     final map = _map(data, 'project');
-    if (map['schemaVersion'] != projectSchemaVersion) {
+    final schema = map['schemaVersion'];
+    if (schema != photoSchemaVersion && schema != productSchemaVersion) {
       throw const FormatException('Unsupported schema version');
     }
-    if (map['studio'] != 'photo') {
+    final studio = _enum(ProjectStudio.values, map['studio']);
+    if (studio == ProjectStudio.product && schema != productSchemaVersion) {
       throw const FormatException('Unsupported studio');
+    }
+    if ((studio == ProjectStudio.product) != map.containsKey('product')) {
+      throw const FormatException('Studio data mismatch');
     }
     if (map['recipeVersion'] != imageEngineVersion) {
       throw const FormatException('Unsupported recipe version');
@@ -238,6 +334,9 @@ class Project {
       source: ProjectSource.fromJson(map['source']),
       edit: editStateFromJson(map['edit']),
       exports: List.unmodifiable(exports.map(ExportRecord.fromJson)),
+      product: studio == ProjectStudio.product
+          ? ProductProjectData.fromJson(map['product'])
+          : null,
     );
   }
 }
