@@ -62,6 +62,10 @@ Import is a quiet list of two system sources with a privacy note. Recoverable er
 - Export puts the composition preview first on the neutral canvas, drawn to scale from the saved thumbnail with the real canvas, padding color, or checkerboard for transparency, followed by the pixel size and an enlargement note when relevant. Settings follow in sections. The Export action stays pinned at the bottom and becomes the stage label, progress bar (determinate only while rendering), and Cancel while exporting. Tablets and landscape use a preview pane and a 320–400dp settings column.
 - The result shows the decoded file on the neutral canvas, its details, status lines with a check that appear only after the platform confirms, Save to gallery as the filled action, Share as outlined, and Continue editing and Back to projects as text actions.
 
+## Social Studio
+
+The canvas dominates. A main tool row stays at the bottom; a second row appears only for a selection. Properties open in bottom sheets that commit one undo step on Save. From 840 dp the layer list is a side panel. Numeric position and size fields are the alternative to gestures. Snap guides are magenta to stand apart from selection blue.
+
 ## Product Studio
 
 - The workspace is canvas first. The mask tool shows the cutout on the transparency checkerboard; every other tool shows the composition at the canvas's real aspect ratio. The brush trace is drawn in sky blue with a deep glacier ring at the brush size, so it reads on light and dark photos.

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Phase 08 · Advanced Social Media Studio
+
+- Added layer names, opacity, lock, hide, flip, multi-select, groups, front/back ordering, alignment, spacing and snapping guides.
+- Added typography controls with wrapping, eight procedural shapes, image fit, crop and clipping, gradient, picture and transparent backgrounds, and landscape, marketplace, poster and custom canvas sizes.
+- Added 26 original bilingual templates with search, filters, favorites and recents, and blank or template designs without a photo.
+- Added Brand Kit description, mark, color roles and search, autosave with recovery, PNG and JPEG export with size, progress and cancel, and "Use in a Social design" from any export result.
+- Added a notice when an added image is stored smaller, and an export warning when images would be enlarged. Export now uses full stored resolution.
+- Fixed Brand Kit reload and logo replacement, pinch release jumping a layer, double Back, aspect lock while typing and newer designs being written with the old schema.
+- Fixed a save that could be lost when it arrived while the thumbnail was rendering.
+- Designs using the new features are saved as schema 4. Earlier builds report them as made by a newer version.
+
 ### Phase 08 · Early access
 
 - Added local Social designs for Post, Portrait, Story and Thumbnail with layers, editable typography, transforms, Brand Kit profiles and PNG export. Projects use schema 3. Photo and Product schemas remain unchanged.

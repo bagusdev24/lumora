@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../design/design_start.dart';
 import '../design_system/lumora_theme.dart';
 import '../discovery/discovery_widgets.dart';
 import '../design_system/lumora_components.dart';
@@ -70,6 +71,22 @@ class StudioDetails extends StatelessWidget {
                           onPressed: () =>
                               openMediaImport(context, studio: studio.id),
                         ),
+                        if (studio.id == StudioId.social) ...[
+                          const SizedBox(height: LumoraSpacing.xs),
+                          OutlinedButton.icon(
+                            onPressed: () => startTemplateDesign(context),
+                            icon: const Icon(
+                              Icons.dashboard_customize_outlined,
+                            ),
+                            label: Text(copy.designFromTemplate),
+                          ),
+                          const SizedBox(height: LumoraSpacing.xs),
+                          OutlinedButton.icon(
+                            onPressed: () => startBlankDesign(context),
+                            icon: const Icon(Icons.crop_square),
+                            label: Text(copy.designBlank),
+                          ),
+                        ],
                       ],
                       const SizedBox(height: LumoraSpacing.lg),
                       DiscoveryHeading(copy.studioGuide),

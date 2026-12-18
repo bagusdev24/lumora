@@ -1,11 +1,15 @@
 import 'dart:io';
-import 'dart:typed_data';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
 
 import '../export/export_format.dart';
 import '../export/export_job.dart';
 import '../export/export_platform.dart';
 import '../projects/project_store.dart';
+import 'design_asset.dart';
+import 'design_document.dart';
 import 'design_renderer.dart';
 
 Future<Uint8List> designThumbnail(DesignRenderer renderer) async {
@@ -19,17 +23,126 @@ Future<Uint8List> designThumbnail(DesignRenderer renderer) async {
   }
 }
 
+class DesignExportSpec {
+  const DesignExportSpec({
+    this.format = ExportFormat.png,
+    this.quality = 92,
+    this.longEdge,
+    this.matte = 0xffffffff,
+  });
+  final ExportFormat format;
+  final int quality;
+
+  /// Null keeps the canvas size. The aspect ratio never changes.
+  final int? longEdge;
+
+  /// Painted behind transparent pages when the format has no alpha.
+  final int matte;
+
+  (int, int) dimensions(DesignDocument page) {
+    final size = page.size;
+    final factor = longEdge == null
+        ? 1.0
+        : longEdge!.clamp(minCanvasEdge, maxCanvasEdge) / size.longestSide;
+    return (
+      math.max(1, (size.width * factor).round()),
+      math.max(1, (size.height * factor).round()),
+    );
+  }
+
+  /// Pixel buffers held at once, excluding the decoded source photo.
+  int estimatedBytes(DesignDocument page) {
+    final (w, h) = dimensions(page);
+    return w * h * 16;
+  }
+}
+
+class ExportCancel {
+  bool requested = false;
+
+  void check() {
+    if (requested) throw const ExportPlatformException('cancelled');
+  }
+}
+
+/// Stretch beyond which a layer is reported as enlarged.
+const _upscaleTolerance = 1.1;
+
+/// Visible pictures drawn larger than their stored pixels at [width] ×
+/// [height]. Those export soft, so the person is told before exporting.
+int upscaledImages(
+  DesignDocument page,
+  int width,
+  int height, {
+  ui.Size? photo,
+}) {
+  final sx = width / page.size.width;
+  var count = 0;
+  bool stretched(
+    double boxWidth,
+    double boxHeight,
+    ui.Size pixels,
+    LayerFit fit,
+  ) {
+    final x = boxWidth / pixels.width, y = boxHeight / pixels.height;
+    final factor = switch (fit) {
+      LayerFit.cover || LayerFit.fill => math.max(x, y),
+      LayerFit.contain => math.min(x, y),
+    };
+    return factor > _upscaleTolerance;
+  }
+
+  ui.Size stored(String asset) {
+    final (w, h) = DesignAsset.dimensions(asset);
+    return ui.Size(w.toDouble(), h.toDouble());
+  }
+
+  if (page.image case final image? when !page.transparent) {
+    if (stretched(
+      width * page.imageScale,
+      height * page.imageScale,
+      stored(image),
+      LayerFit.cover,
+    )) {
+      count++;
+    }
+  }
+  for (final l in page.layers) {
+    if (!l.isImage || !l.visible || l.opacity == 0) continue;
+    var pixels = l.kind == LayerKind.asset ? stored(l.asset!) : photo;
+    if (pixels == null) continue;
+    if (l.crop case final crop?) {
+      pixels = ui.Size(pixels.width * crop.width, pixels.height * crop.height);
+    }
+    if (stretched(
+      page.size.width * l.width * sx,
+      page.size.height * l.height * sx,
+      pixels,
+      l.fit ?? (l.kind == LayerKind.photo ? LayerFit.cover : LayerFit.contain),
+    )) {
+      count++;
+    }
+  }
+  return count;
+}
+
 /// Reopen the owned original for final output. Never encode a viewport capture.
 Future<ExportResult> exportDesign(
   DesignRenderer renderer,
   File source,
   Directory exports,
-  ExportPlatform platform,
-) async {
-  final resources = await platform.resources();
-  final size = renderer.page.format.size;
-  final width = size.width.toInt(), height = size.height.toInt();
+  ExportPlatform platform, {
+  DesignExportSpec spec = const DesignExportSpec(),
+  ExportCancel? cancel,
+  ValueChanged<double>? onProgress,
+}) async {
+  final page = renderer.page;
+  final (width, height) = spec.dimensions(page);
   final pixels = width * height;
+  if (pixels > maxCanvasPixels) {
+    throw const ExportPlatformException('insufficientMemory');
+  }
+  final resources = await platform.resources();
   if ((resources.freeStorage ?? (1 << 50)) <
       exportStorageReserve + pixels * 10) {
     throw const ExportPlatformException('insufficientStorage');
@@ -39,26 +152,63 @@ Future<ExportResult> exportDesign(
   await work.create(recursive: true);
   final raw = File('${work.path}/$id.rgba'),
       part = File('${work.path}/$id.part');
-  final buffer = await ui.ImmutableBuffer.fromFilePath(source.path);
+  final needsSource = page.layers.any(
+    (l) => l.kind == LayerKind.photo && l.visible && l.opacity > 0,
+  );
+  ui.ImmutableBuffer? buffer;
   ui.ImageDescriptor? descriptor;
   ui.Codec? codec;
   ui.Image? original;
+  // The editor holds reduced previews; export decodes the stored pixels.
+  final full = <String, ui.Image>{};
+  final needed = {
+    if (!page.transparent) ?page.image,
+    for (final l in page.layers)
+      if (l.visible && l.opacity > 0) ?l.asset,
+  };
   try {
-    descriptor = await ui.ImageDescriptor.encoded(buffer);
-    final estimate =
-        descriptor.width * descriptor.height * 4 +
-        pixels * 16 +
-        await source.length();
+    cancel?.check();
+    var estimate = spec.estimatedBytes(page);
+    for (final asset in needed) {
+      final (w, h) = DesignAsset.dimensions(asset);
+      estimate += w * h * 4;
+    }
+    if (needsSource) {
+      buffer = await ui.ImmutableBuffer.fromFilePath(source.path);
+      descriptor = await ui.ImageDescriptor.encoded(buffer);
+      estimate +=
+          descriptor.width * descriptor.height * 4 + await source.length();
+    }
     if (estimate > resources.memoryBudget) {
       throw const ExportPlatformException('insufficientMemory');
     }
-    codec = await descriptor.instantiateCodec();
-    original = (await codec.getNextFrame()).image;
-    final image = await DesignRenderer(
-      renderer.page,
-      original,
-      renderer.assets,
-    ).render();
+    if (descriptor != null) {
+      codec = await descriptor.instantiateCodec();
+      original = (await codec.getNextFrame()).image;
+    }
+    for (final asset in needed) {
+      cancel?.check();
+      full[asset] = await DesignAsset.decode(asset);
+    }
+    onProgress?.call(.2);
+    cancel?.check();
+    final recorder = ui.PictureRecorder();
+    final canvas = ui.Canvas(recorder);
+    final size = ui.Size(width.toDouble(), height.toDouble());
+    if (!spec.format.supportsAlpha) {
+      canvas.drawRect(
+        ui.Offset.zero & size,
+        ui.Paint()..color = ui.Color(spec.matte),
+      );
+    }
+    DesignRenderer(page, original, full).paint(canvas, size);
+    final picture = recorder.endRecording();
+    final ui.Image image;
+    try {
+      image = await picture.toImage(width, height);
+    } finally {
+      picture.dispose();
+    }
     try {
       final bytes = (await image.toByteData(
         format: ui.ImageByteFormat.rawRgba,
@@ -67,33 +217,42 @@ Future<ExportResult> exportDesign(
     } finally {
       image.dispose();
     }
+    onProgress?.call(.6);
+    cancel?.check();
     await platform.encode(
       rawPath: raw.path,
       width: width,
       height: height,
-      format: ExportFormat.png,
-      quality: 100,
+      format: spec.format,
+      quality: spec.quality,
       outputPath: part.path,
     );
+    cancel?.check();
     final length = await part.length();
     if (length == 0) throw const ExportPlatformException('encodeFailed');
-    final filename = File('${exports.path}/Lumora-${id.substring(0, 12)}.png');
+    final filename = File(
+      '${exports.path}/Lumora-${id.substring(0, 12)}.${spec.format.extension}',
+    );
     if (await filename.exists()) {
       throw const ExportPlatformException('encodeFailed');
     }
     final target = await part.rename(filename.path);
+    onProgress?.call(1);
     return ExportResult(
       file: target,
-      format: ExportFormat.png,
+      format: spec.format,
       width: width,
       height: height,
       byteSize: length,
     );
   } finally {
     original?.dispose();
+    for (final image in full.values) {
+      image.dispose();
+    }
     codec?.dispose();
     descriptor?.dispose();
-    buffer.dispose();
+    buffer?.dispose();
     for (final file in [raw, part]) {
       if (await file.exists()) await file.delete();
     }

@@ -31,3 +31,7 @@ Phase 07 continuation (2026-12-16, Claude Code): `superpowers:test-driven-develo
 Phase 07Q used `ecc:flutter-dart-code-review` and `ecc:accessibility` for targeted review, with project-specific pixel and layout tests.
 
 Phase 07Q-H and 08 used Flutter integration-test guidance, Matt Pocock TDD, ECC design direction, coding standards and Flutter review, and Flutter architecture guidance. Public UX references were checked with web search after reviewing the ECC research workflow. Archify was inspected only. No architecture diagram was needed.
+
+Phase 08 advanced (2026-12-19, Claude Code): `superpowers:writing-plans` was consulted; the owner asked for autonomous execution, so the plan was not held for review. Domain tests were written before implementation but were not all watched failing; the autosave race was proven by restoring the old loop. No subagents, device skills or web research; editor patterns already recorded in Phase 08 were reused.
+
+Phase 08 final gate used `superpowers:test-driven-development` (each review fix watched failing first), the `code-review` skill (medium), and `superpowers:verification-before-completion`.

@@ -462,3 +462,62 @@ The owner authorized continuing while 07Q-H is PENDING_MANUAL_QA. See [roadmap](
 - **08J–K** fixed a profile refresh callback that returned a Future, short drags that lost the original pointer position, missing canvas semantics and truncated size text. The final scratch harness captured 11 Flutter renders, 11 reviewed including repeated initial states, under ignored `build/social/`. Covered English light editor, branding and results plus Indonesian dark at 320 × 520, 740 × 360 and 840 × 1180 with 200% text. Horizontal tool rows require scrolling. No Android screenshots.
 - **Verification** pinned format check on changed code, analysis, 69 targeted tests across nine files, ARM64 release build, apksigner, archive checks and git diff whitespace checks exited 0. Tests covered the new engine, brand persistence, editor, registry and affected project and navigation paths. The 402-test baseline was run before Phase 08. No full suite rerun after Phase 08. The first manual APK and fixtures remain under build/manual-07Q. The standalone app-release.apk path now contains Phase 08.
 - **08L** PENDING_MANUAL_QA. [Manual checklist](MANUAL_ANDROID_QA.md). `build/manual-08/Lumora-08-arm64.apk` is 21,464,265 bytes, SHA-256 `58adfe62ddfddc4da1594115974dcf5e87d99d32b2d1772c4ace1cfd976bfefd`. Debug certificate, no network permission, no experimental model or Python paths. Personal phone runtime, native output and resource use remain unverified. No production readiness claim. No commit, push or distribution.
+
+## Phase 08 · Advanced Social Media Studio · 2026-12-19 (Claude Code)
+
+Started at clean a972ba8 with 411 passing tests and no analyzer issues. Phase 09 not started.
+
+| Step | State |
+| --- | --- |
+| 08A–B audit, Brand Kit | HOST_VERIFIED |
+| 08C–F layers, typography, image, shape, background, snapping, groups | HOST_VERIFIED |
+| 08G–H templates, persistence, autosave | HOST_VERIFIED |
+| 08I transfer from Photo and Product export results | HOST_VERIFIED, including the Photo and Product result buttons and deletion of the source project |
+| 08J PNG and JPEG export | PNG HOST_VERIFIED; native JPEG PENDING_MANUAL_QA |
+| 08K performance, security self-review, visual QA | Host only |
+| 08L handover | Android PENDING_MANUAL_QA |
+
+Verification with the pinned SDK: format check, analyzer, 439 tests, debug and split release builds and `git diff --check` exited 0. APK signatures verify with the Android Debug certificate; do not distribute. Release manifest requests only the dynamic receiver permission. The only archive name matching the exclusion patterns is AndroidX `annotation-experimental.version`; no ONNX, U²-Net, Python or integration-test entries. ARM64 21,532,293 bytes (previous Phase 08 build 21,464,265), ARMv7 19,561,937, x86_64 22,899,117, debug 194,917,637. Manual package: `build/manual-08b/Lumora-08b-arm64.apk`, SHA-256 starting `c365e78984c7`.
+
+Visual QA: 26 screen captures from Flutter renders and 3 template contact sheets, reviewed as composed sheets (ignored `build/social-08/`). Covered English light phone, Indonesian dark, Indonesian 320 × 520 at 200% text, English dark landscape and Indonesian dark tablet. Fixed a wrapped Indonesian thumbnail title, clipped shape labels and truncated layer names in the tablet panel. Not captured: alignment guides, error states, project library and reopened project.
+
+Host timings, `flutter test tool/benchmark_design.dart`, Apple Silicon macOS, test engine (not AOT, not Android), median of five after warmup, 1080 × 1350 with mixed photo, wrapped text and shape layers:
+
+| Layers | Record ms | 384 px ms | Full size ms | Snap and move ms |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 0.24 | 2.3 | 16.1 | 0.10 |
+| 20 | 0.55 | 4.0 | 25.6 | 0.28 |
+| 50 | 1.47 | 8.2 | 43.0 | 0.45 |
+| 100 | 2.35 | 14.4 | 75.0 | 0.58 |
+
+No frame-rate claim. Memory, long sessions and repeated export were not profiled.
+
+Not done: per-layer photo adjustments, additional font families, curved text, side-by-side template application that keeps existing content, unsaved-template thumbnails in the project library before the first save.
+
+### Final quality gate · 2026-12-19
+
+Verification with the pinned SDK after the gate: format check, analyzer, 456 tests, debug and split release builds and `git diff --check` exited 0. This replaces the counts and artifacts above. ARM64 21,532,293 bytes, ARMv7 19,578,321, x86_64 22,899,117, debug 194,930,836, all Android Debug signed. The release APKs request only the dynamic receiver permission; the debug APK also has Flutter's `INTERNET` permission. Manual package SHA-256 starts `8eaa800555fc`.
+
+Found and fixed, each with a regression test:
+
+- Multi-line text and images above 1024 px or 512 KiB were written as schema 3, which the first Social release would report as damaged. They now use schema 4.
+- Export reused the editor's preview-size images. It now decodes full stored pixels and counts them in the memory preflight.
+- Images could be stored or exported below their source resolution without notice. Both cases now say so.
+- Review findings: a full Brand Kit could not be reloaded; a second brand did not replace the first logo; an oversized image replacement threw; a second Back could pop two screens; layer names with control characters were refused; typing a size lost the aspect ratio; lines offered an unused border color; lifting one finger of a pinch moved the layer.
+
+Visual QA added: snapping guides, export error, project library with newer and unreadable projects, reopened project.
+
+Host memory, desktop test engine, not Android:
+
+- Twelve 1600 × 1600 layers decode to 117.2 MiB at full size and 48.0 MiB at the 1024 px preview size.
+- 200 edit, thumbnail and export cycles (`tool/profile_design_memory.dart`): RSS 246 MiB at start, about 450–461 MiB from cycle 20 on, peak 470.7. No unbounded growth seen.
+- Project library load with designs holding about 9.5 MiB of image text each (`tool/profile_design_library.dart`): see table. This is an open limit.
+
+| Designs | loadAll ms | RSS before → after MiB |
+| ---: | ---: | ---: |
+| 1 | 100 | 240 → 208 |
+| 10 | 670 | 207 → 294 |
+| 25 | 1730 | 260 → 465 |
+| 50 | 3359 | 339 → 576 |
+
+RSS before and after includes collector noise, so read the trend, not single values.

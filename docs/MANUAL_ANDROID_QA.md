@@ -71,3 +71,25 @@ Gunakan [APK ARM64 Phase 08](../build/manual-08/Lumora-08-arm64.apk) untuk menco
 3. **08.3** Buka Kit Merek. Buat dua profil. Gunakan product_alpha.png untuk logo dan landscape.png untuk aset. Pilih warna dan ketebalan huruf, terapkan gaya lalu sisipkan logo. Ganti nama, duplikasi dan hapus hanya profil QA. Desain tersimpan harus mempertahankan gaya dan logo.
 4. **08.4** Tekan Simpan sebelum keluar. Buka ulang dari Proyek, duplikasi, lalu ekspor PNG. Ulangi untuk Story, Portrait dan Thumbnail. Periksa ukuran 1080 × 1080, 1080 × 1920, 1080 × 1350 dan 1280 × 720. Tidak ada garis seleksi atau zoom editor di hasil ekspor.
 5. **08.5** Uji saat offline jika tersedia. Catat kasus dengan format laporan di atas. Pemeriksaan Android Phase 08 juga berstatus PENDING_MANUAL_QA.
+
+## Tambahan Phase 08 lanjutan · 2026-12-19
+
+Gunakan [APK ARM64 08b](../build/manual-08b/Lumora-08b-arm64.apk). Desain yang memakai fitur baru tidak bisa dibuka oleh APK 08 lama, jadi jangan turunkan versi. Semua kasus di bawah berstatus PENDING_MANUAL_QA.
+
+| ID | Langkah | Hasil yang diharapkan |
+| --- | --- | --- |
+| 08b.1 | Sosial → Mulai dari templat, cari "quote", tandai favorit, pakai | Templat terbuka sebagai lapisan yang bisa diedit; favorit dan "Terbaru" tersimpan |
+| 08b.2 | Kanvas kosong → Elemen: tambah beberapa bentuk; geser ke tengah dan tepi | Garis pandu muncul, posisi menempel tanpa bergetar; "Matikan perata" menonaktifkannya |
+| 08b.3 | Lapisan: kunci, sembunyikan, ganti nama; centang dua, kelompokkan, geser | Lapisan terkunci tidak berubah; grup bergerak bersama |
+| 08b.4 | Teks panjang beberapa baris → Tipografi: ukuran, miring, rata, bayangan, garis tepi | Pratinjau dan hasil ekspor sama |
+| 08b.5 | Tambah foto besar dari galeri, ganti gambar, pangkas, bentuk elips | Foto berhasil masuk; transparansi PNG terjaga |
+| 08b.6 | Latar: gradasi, gambar, transparan; ekspor PNG lalu JPEG 720 px | PNG transparan; JPEG berlatar putih; dimensi sesuai |
+| 08b.7 | Ekspor dari Foto dan dari Produk → "Pakai di desain Social" | Desain baru berisi salinan gambar; menghapus proyek asal tidak merusaknya |
+| 08b.8 | Edit, tunggu 2 detik, tutup paksa aplikasi, buka lagi | Proyek tersedia untuk dipulihkan dengan perubahan terakhir |
+| 08b.9 | Simpan ke galeri dan bagikan (manual) | Berkas tampil di galeri; lembar berbagi terbuka |
+| 08b.10 | TalkBack pada toolbar, daftar lapisan, dan kolom posisi | Semua kontrol bernama dan bisa dipakai tanpa gestur |
+| 08b.11 | Desain 30+ lapisan dan 6 foto; geser dan ekspor | Catat tersendat, panas, atau crash |
+| 08b.12 | Tambah foto resolusi tinggi sebagai lapisan, lalu ekspor di ukuran besar | Muncul info ukuran gambar tersimpan; lembar ekspor memperingatkan jika gambar akan diperbesar |
+| 08b.13 | Cubit untuk memperbesar lapisan, angkat satu jari, lalu geser | Lapisan tidak melompat |
+| 08b.14 | Tekan Kembali dua kali cepat saat desain belum tersimpan | Hanya editor yang tertutup |
+| 08b.15 | Buat 20+ desain berisi foto, tutup paksa, buka lagi | Catat lama buka daftar proyek dan crash bila ada |

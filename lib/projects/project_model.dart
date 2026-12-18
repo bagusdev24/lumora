@@ -24,8 +24,11 @@ import '../workspace/image_geometry.dart';
 /// Newest manifest schema this version reads. Photo projects are still written
 /// as schema 1, so earlier app versions keep opening them; schema 2 adds the
 /// product studio. Schema 3 stores layered social designs.
-const projectSchemaVersion = designSchemaVersion;
+const projectSchemaVersion = designExtendedSchemaVersion;
 const designSchemaVersion = 3;
+
+/// Social pages using anything the first release would drop or reject.
+const designExtendedSchemaVersion = 4;
 const photoSchemaVersion = 1;
 const productSchemaVersion = 2;
 
@@ -291,7 +294,7 @@ class Project {
   Map<String, Object?> toJson() => {
     if (design != null) 'design': design!.toJson(),
     'schemaVersion': design != null
-        ? designSchemaVersion
+        ? (design!.extended ? designExtendedSchemaVersion : designSchemaVersion)
         : product == null
         ? photoSchemaVersion
         : productSchemaVersion,
@@ -313,11 +316,14 @@ class Project {
     final schema = map['schemaVersion'];
     if (schema != photoSchemaVersion &&
         schema != productSchemaVersion &&
-        schema != designSchemaVersion) {
+        schema != designSchemaVersion &&
+        schema != designExtendedSchemaVersion) {
       throw const FormatException('Unsupported schema version');
     }
     final studio = _enum(ProjectStudio.values, map['studio']);
-    if ((studio == ProjectStudio.social) != (schema == designSchemaVersion) ||
+    final designSchema =
+        schema == designSchemaVersion || schema == designExtendedSchemaVersion;
+    if ((studio == ProjectStudio.social) != designSchema ||
         (studio == ProjectStudio.social) != map.containsKey('design')) {
       throw const FormatException('Design schema mismatch');
     }

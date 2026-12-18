@@ -2422,7 +2422,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get designIntro =>
-      'Start with a photo, arrange layers and export a PNG on this device.';
+      'Start from a photo, a template or a blank canvas, then export PNG or JPEG on this device.';
 
   @override
   String get designSize => 'Canvas size';
@@ -2496,7 +2496,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get designMax =>
-      'This page supports 32 layers including up to 6 embedded images.';
+      'Limit reached: 100 layers, 12 images, and 9 MB of embedded pictures in total.';
 
   @override
   String get designEmpty => 'No layers yet';
@@ -2531,4 +2531,336 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get designHeight => 'Height';
+
+  @override
+  String get designTemplates => 'Templates';
+
+  @override
+  String get designElements => 'Elements';
+
+  @override
+  String get designStyle => 'Style';
+
+  @override
+  String get designTypography => 'Typography';
+
+  @override
+  String get designArrange => 'Arrange';
+
+  @override
+  String get designCanvasSize => 'Canvas size';
+
+  @override
+  String get designQuality => 'Quality';
+
+  @override
+  String get designJpegMatte =>
+      'JPEG has no transparency. A white background is added.';
+
+  @override
+  String designOutput(int width, int height, int memory) {
+    return '$width × $height px · about $memory MB of memory';
+  }
+
+  @override
+  String get designExportImage => 'Export image';
+
+  @override
+  String get designLandscape => 'Landscape';
+
+  @override
+  String get designMarketplace => 'Marketplace square';
+
+  @override
+  String get designPoster => 'Poster';
+
+  @override
+  String get designCustomSize => 'Custom size';
+
+  @override
+  String designSizeRule(int min, int max) {
+    return '$min–$max px per side, up to 12 megapixels.';
+  }
+
+  @override
+  String get designRounded => 'Rounded';
+
+  @override
+  String get designEllipse => 'Ellipse';
+
+  @override
+  String get designTriangle => 'Triangle';
+
+  @override
+  String get designLine => 'Line';
+
+  @override
+  String get designArrow => 'Arrow';
+
+  @override
+  String get designBadge => 'Badge';
+
+  @override
+  String get designDivider => 'Divider';
+
+  @override
+  String get designFontSize => 'Font size';
+
+  @override
+  String get designItalic => 'Italic';
+
+  @override
+  String get designUnderline => 'Underline';
+
+  @override
+  String get designAlignLeft => 'Left';
+
+  @override
+  String get designAlignCenter => 'Center';
+
+  @override
+  String get designAlignRight => 'Right';
+
+  @override
+  String get designAlignTop => 'Top';
+
+  @override
+  String get designAlignMiddle => 'Middle';
+
+  @override
+  String get designAlignBottom => 'Bottom';
+
+  @override
+  String get designSpacing => 'Letter spacing';
+
+  @override
+  String get designLineHeight => 'Line height';
+
+  @override
+  String get designBoxWidth => 'Text box width';
+
+  @override
+  String get designShadow => 'Shadow';
+
+  @override
+  String get designOutline => 'Outline';
+
+  @override
+  String get designOutlineColor => 'Outline color';
+
+  @override
+  String get designFill => 'Color';
+
+  @override
+  String get designFilled => 'Filled';
+
+  @override
+  String get designStrokeWidth => 'Border width';
+
+  @override
+  String get designStrokeColor => 'Border color';
+
+  @override
+  String get designCorner => 'Corner radius';
+
+  @override
+  String get designReplace => 'Replace image';
+
+  @override
+  String get designFitCover => 'Fill frame';
+
+  @override
+  String get designFitContain => 'Fit inside';
+
+  @override
+  String get designFitStretch => 'Stretch';
+
+  @override
+  String get designCrop => 'Crop from each side';
+
+  @override
+  String get designLockAspect => 'Lock aspect ratio';
+
+  @override
+  String get designCenter => 'Center on canvas';
+
+  @override
+  String get designReset => 'Reset';
+
+  @override
+  String get designTransparent => 'Transparent background';
+
+  @override
+  String get designGradient => 'Gradient';
+
+  @override
+  String get designGradientColor => 'Second color';
+
+  @override
+  String get designDirection => 'Direction';
+
+  @override
+  String get designBackgroundImage => 'Background image';
+
+  @override
+  String get designScale => 'Scale';
+
+  @override
+  String get designRemoveImage => 'Remove background image';
+
+  @override
+  String get designToFront => 'Bring to front';
+
+  @override
+  String get designToBack => 'Send to back';
+
+  @override
+  String get designDistributeH => 'Space horizontally';
+
+  @override
+  String get designDistributeV => 'Space vertically';
+
+  @override
+  String get designGroup => 'Group';
+
+  @override
+  String get designUngroup => 'Ungroup';
+
+  @override
+  String get designGrouped => 'Grouped';
+
+  @override
+  String get designFlipH => 'Flip horizontally';
+
+  @override
+  String get designFlipV => 'Flip vertically';
+
+  @override
+  String get designOpacity => 'Opacity';
+
+  @override
+  String get designApplyOpacity => 'Apply opacity';
+
+  @override
+  String get designRename => 'Rename layer';
+
+  @override
+  String get designSelectMore => 'Add to selection';
+
+  @override
+  String get designHide => 'Hide layer';
+
+  @override
+  String get designShow => 'Show layer';
+
+  @override
+  String get designLock => 'Lock layer';
+
+  @override
+  String get designUnlock => 'Unlock layer';
+
+  @override
+  String get designSnapOn => 'Snapping on';
+
+  @override
+  String get designSnapOff => 'Snapping off';
+
+  @override
+  String get designPreview => 'Full preview';
+
+  @override
+  String get designSearchTemplates => 'Search templates';
+
+  @override
+  String get designSearchBrands => 'Search brands';
+
+  @override
+  String get designAll => 'All';
+
+  @override
+  String get designFavorites => 'Favorites';
+
+  @override
+  String get designRecent => 'Recent';
+
+  @override
+  String get designNoTemplates => 'No matching templates.';
+
+  @override
+  String get designUseTemplate => 'Use this template';
+
+  @override
+  String get designTemplateBrand => 'Works with Brand Kit colors and logo.';
+
+  @override
+  String get designCatBusiness => 'Business';
+
+  @override
+  String get designCatFood => 'Food';
+
+  @override
+  String get designCatCreator => 'Creator';
+
+  @override
+  String get designCatLifestyle => 'Lifestyle';
+
+  @override
+  String get designCatBranding => 'Branding';
+
+  @override
+  String get designBlank => 'Blank canvas';
+
+  @override
+  String get designFromTemplate => 'Start from a template';
+
+  @override
+  String get designUseInSocial => 'Use in a Social design';
+
+  @override
+  String get designDescription => 'Description';
+
+  @override
+  String get designRoles => 'Color roles';
+
+  @override
+  String get designRolePrimary => 'Primary color';
+
+  @override
+  String get designRoleSecondary => 'Secondary color';
+
+  @override
+  String get designRoleAccent => 'Accent color';
+
+  @override
+  String get designRoleNeutral => 'Neutral color';
+
+  @override
+  String get designFromPalette => 'From palette order';
+
+  @override
+  String get designMark => 'Icon or brand mark';
+
+  @override
+  String get designFromTemplateBody =>
+      'Editable layouts with your own text, photo and colors.';
+
+  @override
+  String get designBlankBody => 'Add text, shapes and images yourself.';
+
+  @override
+  String designImageStored(int width, int height) {
+    return 'This design keeps the image at $width × $height px.';
+  }
+
+  @override
+  String designUpscaled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count images are enlarged beyond their stored pixels at this size and may look soft.',
+      one: '1 image is enlarged beyond its stored pixels at this size and may look soft.',
+    );
+    return '$_temp0';
+  }
 }

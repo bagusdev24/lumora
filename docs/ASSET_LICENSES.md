@@ -25,3 +25,7 @@ The generated files can be bundled in the commercial app subject to the applicab
 ## Phase 07 product fixture
 
 `test/fixtures/media/product_alpha.png` is a synthetic 64 × 48 RGBA image written by `write_product_alpha` in `tool/generate_media_fixtures.py`: an opaque core, a half-transparent ring, and a transparent surround with non-zero RGB, used to test that source alpha is applied once. It is generated from code and has no third-party content. SHA-256 `21d62b3f2ab35790fce7a9e88c7f3e5c9a19aa2e73575b7615d318724c4a5fad`.
+
+## Phase 08 templates
+
+The 26 Social templates, shapes and the photo placeholder are original procedural artwork drawn by Lumora's own code. Sample names, prices, addresses and phone numbers are placeholders. No asset, font or icon pack was added.

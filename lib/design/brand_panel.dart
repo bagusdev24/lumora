@@ -8,27 +8,46 @@ import '../media/media_model.dart';
 import '../media/media_services.dart';
 import 'brand_kit.dart';
 import 'design_asset.dart';
+import 'design_document.dart';
 import 'design_tools.dart';
 
-Future<String?> pickDesignAsset(BuildContext context) async {
+Future<String?> pickDesignAsset(
+  BuildContext context, {
+  bool layer = false,
+}) async {
   final c = AppLocalizations.of(context)!;
   final messenger = ScaffoldMessenger.of(context);
   ImportedMedia? media;
   try {
     media = await MediaServices.of(context)
         .importImage(MediaSource.photoPicker);
-    return await DesignAsset.snapshot(media.preview);
+    if (!layer) return await DesignAsset.snapshot(media.preview);
+    final data = await DesignAsset.fit(media.preview);
+    final (w, h) = DesignAsset.dimensions(data);
+    // Never shrink silently: say what the design actually keeps.
+    if (w < media.source.pixelWidth || h < media.source.pixelHeight) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(c.designImageStored(w, h))),
+      );
+    }
+    return data;
   } on MediaImportException catch (e) {
     if (e.error != MediaImportError.cancelled) {
       messenger.showSnackBar(SnackBar(content: Text(c.designFailure)));
     }
   } on Object {
-    messenger.showSnackBar(SnackBar(content: Text(c.designLimit)));
+    messenger.showSnackBar(
+      SnackBar(content: Text(layer ? c.designFailure : c.designLimit)),
+    );
   } finally {
     await media?.release();
   }
   return null;
 }
+
+/// Like [pickDesignAsset], sized for a layer or background instead of a logo.
+Future<String?> pickLayerImage(BuildContext context) =>
+    pickDesignAsset(context, layer: true);
 
 Future<void> showBrands(
   BuildContext context,
@@ -57,6 +76,7 @@ class _BrandLibrary extends StatefulWidget {
 
 class _BrandLibraryState extends State<_BrandLibrary> {
   late Future<List<BrandKit>> data = widget.store.load();
+  String query = '';
   AppLocalizations get c => AppLocalizations.of(context)!;
   Future<void> change(Future<void> Function() action) async {
     try {
@@ -110,6 +130,7 @@ class _BrandLibraryState extends State<_BrandLibrary> {
       builder: (ctx, result) {
         if (result.hasError) return ListTile(title: Text(c.designFailure));
         if (!result.hasData) return const LinearProgressIndicator();
+        final needle = query.trim().toLowerCase();
         return ListView(
           shrinkWrap: true,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -121,7 +142,17 @@ class _BrandLibraryState extends State<_BrandLibrary> {
               icon: const Icon(Icons.add),
               label: Text(c.designCreate),
             ),
-            for (final kit in result.data!) ...[
+            if (result.data!.length > 3)
+              TextField(
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search),
+                  labelText: c.designSearchBrands,
+                ),
+                onChanged: (v) => setState(() => query = v),
+              ),
+            for (final kit in result.data!.where(
+              (k) => k.name.toLowerCase().contains(needle),
+            )) ...[
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(
@@ -133,6 +164,11 @@ class _BrandLibraryState extends State<_BrandLibrary> {
                 subtitle: Wrap(
                   spacing: 4,
                   children: [
+                    if (kit.description.isNotEmpty)
+                      SizedBox(
+                        width: double.infinity,
+                        child: Text(kit.description),
+                      ),
                     for (final color in kit.palette)
                       Chip(
                         label: Text(hex(color)),
@@ -203,6 +239,9 @@ class _BrandFormState extends State<_BrandForm> {
   late bool bold = widget.kit?.bold ?? true;
   late String? primary = widget.kit?.primary, secondary = widget.kit?.secondary;
   late final assets = [...?widget.kit?.assets];
+  late String description = widget.kit?.description ?? '';
+  late String? mark = widget.kit?.mark;
+  late final roles = <DesignRole, int>{...?widget.kit?.roles};
   bool error = false;
   void save() {
     try {
@@ -219,6 +258,9 @@ class _BrandFormState extends State<_BrandForm> {
         primary: primary,
         secondary: secondary,
         assets: assets,
+        description: description,
+        mark: mark,
+        roles: roles,
       );
       Navigator.pop(context, kit);
     } on FormatException {
@@ -266,6 +308,13 @@ class _BrandFormState extends State<_BrandForm> {
               onChanged: (s) => name = s,
               decoration: InputDecoration(labelText: c.designName),
             ),
+            TextFormField(
+              initialValue: description,
+              maxLength: 200,
+              maxLines: 2,
+              onChanged: (s) => description = s,
+              decoration: InputDecoration(labelText: c.designDescription),
+            ),
             Text(c.designColors),
             TextFormField(
               initialValue: colors,
@@ -275,6 +324,45 @@ class _BrandFormState extends State<_BrandForm> {
             Text(
               c.designPaletteHint,
               style: Theme.of(context).textTheme.bodySmall,
+            ),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(c.designRoles),
+              children: [
+                for (final (role, label) in [
+                  (DesignRole.background, c.productToolBackground),
+                  (DesignRole.text, c.designCaption),
+                  (DesignRole.primary, c.designRolePrimary),
+                  (DesignRole.secondary, c.designRoleSecondary),
+                  (DesignRole.accent, c.designRoleAccent),
+                  (DesignRole.neutral, c.designRoleNeutral),
+                ])
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(label),
+                    subtitle: Text(
+                      roles[role] == null
+                          ? c.designFromPalette
+                          : '#${hex(roles[role]!)}',
+                    ),
+                    onTap: () async {
+                      final color = await chooseColor(
+                        context,
+                        roles[role] ?? 0xff1579e6,
+                      );
+                      if (mounted && color != null) {
+                        setState(() => roles[role] = color);
+                      }
+                    },
+                    trailing: roles[role] == null
+                        ? null
+                        : IconButton(
+                            tooltip: c.designReset,
+                            onPressed: () => setState(() => roles.remove(role)),
+                            icon: const Icon(Icons.close),
+                          ),
+                  ),
+              ],
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
@@ -286,6 +374,7 @@ class _BrandFormState extends State<_BrandForm> {
             Text(c.designLimit),
             imageField(c.designPrimary, primary, (v) => primary = v),
             imageField(c.designSecondary, secondary, (v) => secondary = v),
+            imageField(c.designMark, mark, (v) => mark = v),
             for (final (i, image) in assets.indexed)
               imageField('${c.designAssets} ${i + 1}', image, (v) {
                 if (v == null) {

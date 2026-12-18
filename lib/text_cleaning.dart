@@ -7,3 +7,7 @@ final _unsafe = RegExp(
 );
 
 String stripUnsafeCharacters(String input) => input.replaceAll(_unsafe, '');
+
+/// Like [stripUnsafeCharacters] but keeps line breaks for design text.
+String stripUnsafeText(String input) =>
+    input.split('\n').map(stripUnsafeCharacters).join('\n');

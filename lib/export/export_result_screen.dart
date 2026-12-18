@@ -3,6 +3,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../design/design_start.dart';
 import '../design_system/lumora_components.dart';
 import '../design_system/lumora_theme.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -42,8 +43,25 @@ class _ExportResultScreenState extends State<ExportResultScreen> {
   DeviceResources? _resources;
   _GalleryState _gallery = _GalleryState.idle;
   bool _sharing = false;
+  bool _transferring = false;
   bool _shareOpened = false;
   bool _shareFailed = false;
+
+  Future<void> _useInSocial() async {
+    setState(() => _transferring = true);
+    final copy = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    await startDesign(
+      context,
+      () => designFromImage(
+        widget.result.file,
+        onReduced: (width, height) => messenger.showSnackBar(
+          SnackBar(content: Text(copy.designImageStored(width, height))),
+        ),
+      ),
+    );
+    if (mounted) setState(() => _transferring = false);
+  }
 
   @override
   void initState() {
@@ -271,6 +289,12 @@ class _ExportResultScreenState extends State<ExportResultScreen> {
             TextButton(
               onPressed: () => ProjectServices.showProjects(context),
               child: Text(copy.backToProjects),
+            ),
+            // The design gets its own copy of this image; it is not linked
+            // to this export or its project.
+            TextButton(
+              onPressed: _transferring ? null : _useInSocial,
+              child: Text(copy.designUseInSocial),
             ),
           ],
         ),

@@ -4370,7 +4370,7 @@ abstract class AppLocalizations {
   /// No description provided for @designIntro.
   ///
   /// In en, this message translates to:
-  /// **'Start with a photo, arrange layers and export a PNG on this device.'**
+  /// **'Start from a photo, a template or a blank canvas, then export PNG or JPEG on this device.'**
   String get designIntro;
 
   /// No description provided for @designSize.
@@ -4514,7 +4514,7 @@ abstract class AppLocalizations {
   /// No description provided for @designMax.
   ///
   /// In en, this message translates to:
-  /// **'This page supports 32 layers including up to 6 embedded images.'**
+  /// **'Limit reached: 100 layers, 12 images, and 9 MB of embedded pictures in total.'**
   String get designMax;
 
   /// No description provided for @designEmpty.
@@ -4582,6 +4582,636 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Height'**
   String get designHeight;
+
+  /// No description provided for @designTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get designTemplates;
+
+  /// No description provided for @designElements.
+  ///
+  /// In en, this message translates to:
+  /// **'Elements'**
+  String get designElements;
+
+  /// No description provided for @designStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get designStyle;
+
+  /// No description provided for @designTypography.
+  ///
+  /// In en, this message translates to:
+  /// **'Typography'**
+  String get designTypography;
+
+  /// No description provided for @designArrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange'**
+  String get designArrange;
+
+  /// No description provided for @designCanvasSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Canvas size'**
+  String get designCanvasSize;
+
+  /// No description provided for @designQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get designQuality;
+
+  /// No description provided for @designJpegMatte.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG has no transparency. A white background is added.'**
+  String get designJpegMatte;
+
+  /// No description provided for @designOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'{width} × {height} px · about {memory} MB of memory'**
+  String designOutput(int width, int height, int memory);
+
+  /// No description provided for @designExportImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Export image'**
+  String get designExportImage;
+
+  /// No description provided for @designLandscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Landscape'**
+  String get designLandscape;
+
+  /// No description provided for @designMarketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplace square'**
+  String get designMarketplace;
+
+  /// No description provided for @designPoster.
+  ///
+  /// In en, this message translates to:
+  /// **'Poster'**
+  String get designPoster;
+
+  /// No description provided for @designCustomSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom size'**
+  String get designCustomSize;
+
+  /// No description provided for @designSizeRule.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}–{max} px per side, up to 12 megapixels.'**
+  String designSizeRule(int min, int max);
+
+  /// No description provided for @designRounded.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded'**
+  String get designRounded;
+
+  /// No description provided for @designEllipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Ellipse'**
+  String get designEllipse;
+
+  /// No description provided for @designTriangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Triangle'**
+  String get designTriangle;
+
+  /// No description provided for @designLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get designLine;
+
+  /// No description provided for @designArrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrow'**
+  String get designArrow;
+
+  /// No description provided for @designBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge'**
+  String get designBadge;
+
+  /// No description provided for @designDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'Divider'**
+  String get designDivider;
+
+  /// No description provided for @designFontSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Font size'**
+  String get designFontSize;
+
+  /// No description provided for @designItalic.
+  ///
+  /// In en, this message translates to:
+  /// **'Italic'**
+  String get designItalic;
+
+  /// No description provided for @designUnderline.
+  ///
+  /// In en, this message translates to:
+  /// **'Underline'**
+  String get designUnderline;
+
+  /// No description provided for @designAlignLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get designAlignLeft;
+
+  /// No description provided for @designAlignCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get designAlignCenter;
+
+  /// No description provided for @designAlignRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get designAlignRight;
+
+  /// No description provided for @designAlignTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top'**
+  String get designAlignTop;
+
+  /// No description provided for @designAlignMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle'**
+  String get designAlignMiddle;
+
+  /// No description provided for @designAlignBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom'**
+  String get designAlignBottom;
+
+  /// No description provided for @designSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter spacing'**
+  String get designSpacing;
+
+  /// No description provided for @designLineHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Line height'**
+  String get designLineHeight;
+
+  /// No description provided for @designBoxWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Text box width'**
+  String get designBoxWidth;
+
+  /// No description provided for @designShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadow'**
+  String get designShadow;
+
+  /// No description provided for @designOutline.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline'**
+  String get designOutline;
+
+  /// No description provided for @designOutlineColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline color'**
+  String get designOutlineColor;
+
+  /// No description provided for @designFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get designFill;
+
+  /// No description provided for @designFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled'**
+  String get designFilled;
+
+  /// No description provided for @designStrokeWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Border width'**
+  String get designStrokeWidth;
+
+  /// No description provided for @designStrokeColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Border color'**
+  String get designStrokeColor;
+
+  /// No description provided for @designCorner.
+  ///
+  /// In en, this message translates to:
+  /// **'Corner radius'**
+  String get designCorner;
+
+  /// No description provided for @designReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace image'**
+  String get designReplace;
+
+  /// No description provided for @designFitCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill frame'**
+  String get designFitCover;
+
+  /// No description provided for @designFitContain.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit inside'**
+  String get designFitContain;
+
+  /// No description provided for @designFitStretch.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch'**
+  String get designFitStretch;
+
+  /// No description provided for @designCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop from each side'**
+  String get designCrop;
+
+  /// No description provided for @designLockAspect.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock aspect ratio'**
+  String get designLockAspect;
+
+  /// No description provided for @designCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center on canvas'**
+  String get designCenter;
+
+  /// No description provided for @designReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get designReset;
+
+  /// No description provided for @designTransparent.
+  ///
+  /// In en, this message translates to:
+  /// **'Transparent background'**
+  String get designTransparent;
+
+  /// No description provided for @designGradient.
+  ///
+  /// In en, this message translates to:
+  /// **'Gradient'**
+  String get designGradient;
+
+  /// No description provided for @designGradientColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Second color'**
+  String get designGradientColor;
+
+  /// No description provided for @designDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get designDirection;
+
+  /// No description provided for @designBackgroundImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Background image'**
+  String get designBackgroundImage;
+
+  /// No description provided for @designScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get designScale;
+
+  /// No description provided for @designRemoveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove background image'**
+  String get designRemoveImage;
+
+  /// No description provided for @designToFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring to front'**
+  String get designToFront;
+
+  /// No description provided for @designToBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to back'**
+  String get designToBack;
+
+  /// No description provided for @designDistributeH.
+  ///
+  /// In en, this message translates to:
+  /// **'Space horizontally'**
+  String get designDistributeH;
+
+  /// No description provided for @designDistributeV.
+  ///
+  /// In en, this message translates to:
+  /// **'Space vertically'**
+  String get designDistributeV;
+
+  /// No description provided for @designGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get designGroup;
+
+  /// No description provided for @designUngroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Ungroup'**
+  String get designUngroup;
+
+  /// No description provided for @designGrouped.
+  ///
+  /// In en, this message translates to:
+  /// **'Grouped'**
+  String get designGrouped;
+
+  /// No description provided for @designFlipH.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip horizontally'**
+  String get designFlipH;
+
+  /// No description provided for @designFlipV.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip vertically'**
+  String get designFlipV;
+
+  /// No description provided for @designOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Opacity'**
+  String get designOpacity;
+
+  /// No description provided for @designApplyOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply opacity'**
+  String get designApplyOpacity;
+
+  /// No description provided for @designRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename layer'**
+  String get designRename;
+
+  /// No description provided for @designSelectMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to selection'**
+  String get designSelectMore;
+
+  /// No description provided for @designHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide layer'**
+  String get designHide;
+
+  /// No description provided for @designShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show layer'**
+  String get designShow;
+
+  /// No description provided for @designLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock layer'**
+  String get designLock;
+
+  /// No description provided for @designUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock layer'**
+  String get designUnlock;
+
+  /// No description provided for @designSnapOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapping on'**
+  String get designSnapOn;
+
+  /// No description provided for @designSnapOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapping off'**
+  String get designSnapOff;
+
+  /// No description provided for @designPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Full preview'**
+  String get designPreview;
+
+  /// No description provided for @designSearchTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Search templates'**
+  String get designSearchTemplates;
+
+  /// No description provided for @designSearchBrands.
+  ///
+  /// In en, this message translates to:
+  /// **'Search brands'**
+  String get designSearchBrands;
+
+  /// No description provided for @designAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get designAll;
+
+  /// No description provided for @designFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get designFavorites;
+
+  /// No description provided for @designRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get designRecent;
+
+  /// No description provided for @designNoTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching templates.'**
+  String get designNoTemplates;
+
+  /// No description provided for @designUseTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this template'**
+  String get designUseTemplate;
+
+  /// No description provided for @designTemplateBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Works with Brand Kit colors and logo.'**
+  String get designTemplateBrand;
+
+  /// No description provided for @designCatBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get designCatBusiness;
+
+  /// No description provided for @designCatFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get designCatFood;
+
+  /// No description provided for @designCatCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator'**
+  String get designCatCreator;
+
+  /// No description provided for @designCatLifestyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle'**
+  String get designCatLifestyle;
+
+  /// No description provided for @designCatBranding.
+  ///
+  /// In en, this message translates to:
+  /// **'Branding'**
+  String get designCatBranding;
+
+  /// No description provided for @designBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank canvas'**
+  String get designBlank;
+
+  /// No description provided for @designFromTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template'**
+  String get designFromTemplate;
+
+  /// No description provided for @designUseInSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Use in a Social design'**
+  String get designUseInSocial;
+
+  /// No description provided for @designDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get designDescription;
+
+  /// No description provided for @designRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Color roles'**
+  String get designRoles;
+
+  /// No description provided for @designRolePrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary color'**
+  String get designRolePrimary;
+
+  /// No description provided for @designRoleSecondary.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary color'**
+  String get designRoleSecondary;
+
+  /// No description provided for @designRoleAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color'**
+  String get designRoleAccent;
+
+  /// No description provided for @designRoleNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral color'**
+  String get designRoleNeutral;
+
+  /// No description provided for @designFromPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'From palette order'**
+  String get designFromPalette;
+
+  /// No description provided for @designMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon or brand mark'**
+  String get designMark;
+
+  /// No description provided for @designFromTemplateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Editable layouts with your own text, photo and colors.'**
+  String get designFromTemplateBody;
+
+  /// No description provided for @designBlankBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add text, shapes and images yourself.'**
+  String get designBlankBody;
+
+  /// No description provided for @designImageStored.
+  ///
+  /// In en, this message translates to:
+  /// **'This design keeps the image at {width} × {height} px.'**
+  String designImageStored(int width, int height);
+
+  /// No description provided for @designUpscaled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 image is enlarged beyond its stored pixels at this size and may look soft.} other{{count} images are enlarged beyond their stored pixels at this size and may look soft.}}'**
+  String designUpscaled(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -2424,7 +2424,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get designIntro =>
-      'Mulai dengan foto, susun lapisan, lalu ekspor PNG di perangkat ini.';
+      'Mulai dari foto, templat, atau kanvas kosong, lalu ekspor PNG atau JPEG di perangkat ini.';
 
   @override
   String get designSize => 'Ukuran kanvas';
@@ -2500,7 +2500,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get designMax =>
-      'Halaman ini mendukung 32 lapisan termasuk maksimal 6 gambar tersemat.';
+      'Batas tercapai: 100 lapisan, 12 gambar, dan total 9 MB gambar tersemat.';
 
   @override
   String get designEmpty => 'Belum ada lapisan';
@@ -2535,4 +2535,335 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get designHeight => 'Tinggi';
+
+  @override
+  String get designTemplates => 'Templat';
+
+  @override
+  String get designElements => 'Elemen';
+
+  @override
+  String get designStyle => 'Gaya';
+
+  @override
+  String get designTypography => 'Tipografi';
+
+  @override
+  String get designArrange => 'Susun';
+
+  @override
+  String get designCanvasSize => 'Ukuran kanvas';
+
+  @override
+  String get designQuality => 'Kualitas';
+
+  @override
+  String get designJpegMatte =>
+      'JPEG tidak mendukung transparansi. Latar putih ditambahkan.';
+
+  @override
+  String designOutput(int width, int height, int memory) {
+    return '$width × $height px · memori sekitar $memory MB';
+  }
+
+  @override
+  String get designExportImage => 'Ekspor gambar';
+
+  @override
+  String get designLandscape => 'Lanskap';
+
+  @override
+  String get designMarketplace => 'Persegi marketplace';
+
+  @override
+  String get designPoster => 'Poster';
+
+  @override
+  String get designCustomSize => 'Ukuran khusus';
+
+  @override
+  String designSizeRule(int min, int max) {
+    return '$min–$max px per sisi, maksimal 12 megapiksel.';
+  }
+
+  @override
+  String get designRounded => 'Tumpul';
+
+  @override
+  String get designEllipse => 'Elips';
+
+  @override
+  String get designTriangle => 'Segitiga';
+
+  @override
+  String get designLine => 'Garis';
+
+  @override
+  String get designArrow => 'Panah';
+
+  @override
+  String get designBadge => 'Lencana';
+
+  @override
+  String get designDivider => 'Pembatas';
+
+  @override
+  String get designFontSize => 'Ukuran huruf';
+
+  @override
+  String get designItalic => 'Miring';
+
+  @override
+  String get designUnderline => 'Garis bawah';
+
+  @override
+  String get designAlignLeft => 'Kiri';
+
+  @override
+  String get designAlignCenter => 'Tengah';
+
+  @override
+  String get designAlignRight => 'Kanan';
+
+  @override
+  String get designAlignTop => 'Atas';
+
+  @override
+  String get designAlignMiddle => 'Tengah vertikal';
+
+  @override
+  String get designAlignBottom => 'Bawah';
+
+  @override
+  String get designSpacing => 'Jarak huruf';
+
+  @override
+  String get designLineHeight => 'Tinggi baris';
+
+  @override
+  String get designBoxWidth => 'Lebar kotak teks';
+
+  @override
+  String get designShadow => 'Bayangan';
+
+  @override
+  String get designOutline => 'Garis tepi huruf';
+
+  @override
+  String get designOutlineColor => 'Warna tepi huruf';
+
+  @override
+  String get designFill => 'Warna';
+
+  @override
+  String get designFilled => 'Terisi';
+
+  @override
+  String get designStrokeWidth => 'Tebal bingkai';
+
+  @override
+  String get designStrokeColor => 'Warna bingkai';
+
+  @override
+  String get designCorner => 'Radius sudut';
+
+  @override
+  String get designReplace => 'Ganti gambar';
+
+  @override
+  String get designFitCover => 'Penuhi bingkai';
+
+  @override
+  String get designFitContain => 'Muat utuh';
+
+  @override
+  String get designFitStretch => 'Regangkan';
+
+  @override
+  String get designCrop => 'Pangkas dari tiap sisi';
+
+  @override
+  String get designLockAspect => 'Kunci rasio';
+
+  @override
+  String get designCenter => 'Pusatkan di kanvas';
+
+  @override
+  String get designReset => 'Atur ulang';
+
+  @override
+  String get designTransparent => 'Latar transparan';
+
+  @override
+  String get designGradient => 'Gradasi';
+
+  @override
+  String get designGradientColor => 'Warna kedua';
+
+  @override
+  String get designDirection => 'Arah';
+
+  @override
+  String get designBackgroundImage => 'Gambar latar';
+
+  @override
+  String get designScale => 'Skala';
+
+  @override
+  String get designRemoveImage => 'Hapus gambar latar';
+
+  @override
+  String get designToFront => 'Ke paling depan';
+
+  @override
+  String get designToBack => 'Ke paling belakang';
+
+  @override
+  String get designDistributeH => 'Ratakan jarak mendatar';
+
+  @override
+  String get designDistributeV => 'Ratakan jarak tegak';
+
+  @override
+  String get designGroup => 'Kelompokkan';
+
+  @override
+  String get designUngroup => 'Pisahkan';
+
+  @override
+  String get designGrouped => 'Dalam grup';
+
+  @override
+  String get designFlipH => 'Balik mendatar';
+
+  @override
+  String get designFlipV => 'Balik tegak';
+
+  @override
+  String get designOpacity => 'Opasitas';
+
+  @override
+  String get designApplyOpacity => 'Terapkan opasitas';
+
+  @override
+  String get designRename => 'Ganti nama lapisan';
+
+  @override
+  String get designSelectMore => 'Tambahkan ke pilihan';
+
+  @override
+  String get designHide => 'Sembunyikan lapisan';
+
+  @override
+  String get designShow => 'Tampilkan lapisan';
+
+  @override
+  String get designLock => 'Kunci lapisan';
+
+  @override
+  String get designUnlock => 'Buka kunci lapisan';
+
+  @override
+  String get designSnapOn => 'Aktifkan perata';
+
+  @override
+  String get designSnapOff => 'Matikan perata';
+
+  @override
+  String get designPreview => 'Pratinjau penuh';
+
+  @override
+  String get designSearchTemplates => 'Cari templat';
+
+  @override
+  String get designSearchBrands => 'Cari merek';
+
+  @override
+  String get designAll => 'Semua';
+
+  @override
+  String get designFavorites => 'Favorit';
+
+  @override
+  String get designRecent => 'Terbaru';
+
+  @override
+  String get designNoTemplates => 'Tidak ada templat yang cocok.';
+
+  @override
+  String get designUseTemplate => 'Gunakan templat ini';
+
+  @override
+  String get designTemplateBrand => 'Mendukung warna dan logo Brand Kit.';
+
+  @override
+  String get designCatBusiness => 'Bisnis';
+
+  @override
+  String get designCatFood => 'Kuliner';
+
+  @override
+  String get designCatCreator => 'Kreator';
+
+  @override
+  String get designCatLifestyle => 'Gaya hidup';
+
+  @override
+  String get designCatBranding => 'Branding';
+
+  @override
+  String get designBlank => 'Kanvas kosong';
+
+  @override
+  String get designFromTemplate => 'Mulai dari templat';
+
+  @override
+  String get designUseInSocial => 'Pakai di desain Social';
+
+  @override
+  String get designDescription => 'Deskripsi';
+
+  @override
+  String get designRoles => 'Peran warna';
+
+  @override
+  String get designRolePrimary => 'Warna utama';
+
+  @override
+  String get designRoleSecondary => 'Warna sekunder';
+
+  @override
+  String get designRoleAccent => 'Warna aksen';
+
+  @override
+  String get designRoleNeutral => 'Warna netral';
+
+  @override
+  String get designFromPalette => 'Mengikuti urutan palet';
+
+  @override
+  String get designMark => 'Ikon atau tanda merek';
+
+  @override
+  String get designFromTemplateBody =>
+      'Tata letak yang bisa diubah: teks, foto, dan warna sendiri.';
+
+  @override
+  String get designBlankBody => 'Tambahkan teks, bentuk, dan gambar sendiri.';
+
+  @override
+  String designImageStored(int width, int height) {
+    return 'Desain menyimpan gambar ini pada $width × $height px.';
+  }
+
+  @override
+  String designUpscaled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count gambar diperbesar melebihi piksel yang tersimpan pada ukuran ini dan bisa tampak kurang tajam.',
+    );
+    return '$_temp0';
+  }
 }

@@ -32,4 +32,6 @@ Regenerate localizations with `.fvm/flutter_sdk/bin/flutter gen-l10n` after edit
 - Do not modify global Claude Code configuration.
 - Widget tests that touch the processing isolate or real file IO need `tester.runAsync`. See `_settleEngine` in `test/workspace_flow_test.dart`.
 
+Social engine timings: `.fvm/flutter_sdk/bin/flutter test tool/benchmark_design.dart` (host only).
+
 Phase 07Q handover: run the AOT product benchmark with `--cache` for worker timings. Recheck the [open device gate](docs/DEVICE_QA.md) before any runtime work.

@@ -175,3 +175,19 @@ Keep one Float64 checkpoint per preview controller, up to 1024² samples (8 MiB 
 - [Procreate Pocket transforms](https://help.procreate.com/pocket/handbook/4.0/transform/transform-interface-gestures) group transform actions and support precision changes. Keep viewport movement separate from layer movement. Commit one history entry per gesture.
 
 Use original Glacier Blue controls, project-owned fixtures and local Plus Jakarta Sans. Keep normalized page geometry independent of viewport scale and paint selection outside exported pixels.
+
+## Phase 08 · Design schema 4
+
+A design stays schema 3 while the first release could read all of it, and becomes 4 when any newer property, format or limit is used. Old readers ignore unknown keys and would otherwise drop them on save.
+
+## Phase 08 · One painter, embedded images
+
+`DesignRenderer` paints preview, thumbnails, template previews and export in page pixels. Layer images are PNG copies inside the manifest (2 MiB and 2048 px each, 12 per page, 12 MiB encoded together), so deleting a brand or source project never breaks a design. Photos are downscaled to at most 1600 px to fit, in 10% steps, and the app states the stored size; the project's own photo layer still exports from the original. The editor decodes previews at 1024 px. Export decodes the full stored pixels once, inside the memory preflight, and frees them. Keeping originals for full-resolution layers was rejected for now: it needs asset files and a new schema. Project-owned asset files are the next step if this limits quality.
+
+## Phase 08 · Color roles
+
+A Brand Kit recolors layers by role. Picking a color by hand marks the layer `custom` and brands leave it alone. Locked layers are never changed. Layers without a role follow the original text and shape rules.
+
+## Phase 08 · Templates are code
+
+Templates are typed definitions built from ordinary layers. The composed document is the project's snapshot. Designs without a photo get a neutral placeholder as their project source, which keeps the existing project layout.

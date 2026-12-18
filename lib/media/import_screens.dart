@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../design/design_start.dart';
 import '../design/social_workspace.dart';
 import '../design_system/lumora_components.dart';
 import '../design_system/lumora_feedback.dart';
@@ -247,6 +248,22 @@ class _MediaImportScreenState extends State<MediaImportScreen>
                       onTap: () => _import(MediaSource.files),
                     ),
                     const Divider(height: 1),
+                    if (widget.studio == StudioId.social) ...[
+                      _SourceRow(
+                        icon: Icons.dashboard_customize_outlined,
+                        title: copy.designFromTemplate,
+                        body: copy.designFromTemplateBody,
+                        onTap: () => startTemplateDesign(context),
+                      ),
+                      const Divider(height: 1),
+                      _SourceRow(
+                        icon: Icons.crop_square,
+                        title: copy.designBlank,
+                        body: copy.designBlankBody,
+                        onTap: () => startBlankDesign(context),
+                      ),
+                      const Divider(height: 1),
+                    ],
                   ],
                   const SizedBox(height: LumoraSpacing.xxl),
                   _PrivacyNote(

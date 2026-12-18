@@ -1070,7 +1070,7 @@
   "productExportPrivacy": "Rendered from your original photo, not the preview. Location, camera details, and other metadata aren't copied.",
   "productExportPreviewLabel": "Saved composition preview",
   "studioProductBadge": "Product",
-  "designIntro": "Start with a photo, arrange layers and export a PNG on this device.",
+  "designIntro": "Start from a photo, a template or a blank canvas, then export PNG or JPEG on this device.",
   "designSize": "Canvas size",
   "designText": "Add text",
   "designEdit": "Edit text",
@@ -1094,7 +1094,7 @@
   "designInvalid": "Check the name, colors and image limits.",
   "designFailure": "Could not complete this action. Try again.",
   "designRemove": "Delete this brand? Saved designs will keep their style.",
-  "designMax": "This page supports 32 layers including up to 6 embedded images.",
+  "designMax": "Limit reached: 100 layers, 12 images, and 9 MB of embedded pictures in total.",
   "designEmpty": "No layers yet",
   "designLeave": "Leave without saving your changes?",
   "designCaption": "Text",
@@ -1105,5 +1105,150 @@
   "designEditBrand": "Edit brand",
   "designAddAsset": "Add brand asset",
   "designWidth": "Width",
-  "designHeight": "Height"
+  "designHeight": "Height",
+  "designTemplates": "Templates",
+  "designElements": "Elements",
+  "designStyle": "Style",
+  "designTypography": "Typography",
+  "designArrange": "Arrange",
+  "designCanvasSize": "Canvas size",
+  "designQuality": "Quality",
+  "designJpegMatte": "JPEG has no transparency. A white background is added.",
+  "designOutput": "{width} × {height} px · about {memory} MB of memory",
+  "designExportImage": "Export image",
+  "designLandscape": "Landscape",
+  "designMarketplace": "Marketplace square",
+  "designPoster": "Poster",
+  "designCustomSize": "Custom size",
+  "designSizeRule": "{min}–{max} px per side, up to 12 megapixels.",
+  "designRounded": "Rounded",
+  "designEllipse": "Ellipse",
+  "designTriangle": "Triangle",
+  "designLine": "Line",
+  "designArrow": "Arrow",
+  "designBadge": "Badge",
+  "designDivider": "Divider",
+  "designFontSize": "Font size",
+  "designItalic": "Italic",
+  "designUnderline": "Underline",
+  "designAlignLeft": "Left",
+  "designAlignCenter": "Center",
+  "designAlignRight": "Right",
+  "designAlignTop": "Top",
+  "designAlignMiddle": "Middle",
+  "designAlignBottom": "Bottom",
+  "designSpacing": "Letter spacing",
+  "designLineHeight": "Line height",
+  "designBoxWidth": "Text box width",
+  "designShadow": "Shadow",
+  "designOutline": "Outline",
+  "designOutlineColor": "Outline color",
+  "designFill": "Color",
+  "designFilled": "Filled",
+  "designStrokeWidth": "Border width",
+  "designStrokeColor": "Border color",
+  "designCorner": "Corner radius",
+  "designReplace": "Replace image",
+  "designFitCover": "Fill frame",
+  "designFitContain": "Fit inside",
+  "designFitStretch": "Stretch",
+  "designCrop": "Crop from each side",
+  "designLockAspect": "Lock aspect ratio",
+  "designCenter": "Center on canvas",
+  "designReset": "Reset",
+  "designTransparent": "Transparent background",
+  "designGradient": "Gradient",
+  "designGradientColor": "Second color",
+  "designDirection": "Direction",
+  "designBackgroundImage": "Background image",
+  "designScale": "Scale",
+  "designRemoveImage": "Remove background image",
+  "designToFront": "Bring to front",
+  "designToBack": "Send to back",
+  "designDistributeH": "Space horizontally",
+  "designDistributeV": "Space vertically",
+  "designGroup": "Group",
+  "designUngroup": "Ungroup",
+  "designGrouped": "Grouped",
+  "designFlipH": "Flip horizontally",
+  "designFlipV": "Flip vertically",
+  "designOpacity": "Opacity",
+  "designApplyOpacity": "Apply opacity",
+  "designRename": "Rename layer",
+  "designSelectMore": "Add to selection",
+  "designHide": "Hide layer",
+  "designShow": "Show layer",
+  "designLock": "Lock layer",
+  "designUnlock": "Unlock layer",
+  "designSnapOn": "Snapping on",
+  "designSnapOff": "Snapping off",
+  "designPreview": "Full preview",
+  "designSearchTemplates": "Search templates",
+  "designSearchBrands": "Search brands",
+  "designAll": "All",
+  "designFavorites": "Favorites",
+  "designRecent": "Recent",
+  "designNoTemplates": "No matching templates.",
+  "designUseTemplate": "Use this template",
+  "designTemplateBrand": "Works with Brand Kit colors and logo.",
+  "designCatBusiness": "Business",
+  "designCatFood": "Food",
+  "designCatCreator": "Creator",
+  "designCatLifestyle": "Lifestyle",
+  "designCatBranding": "Branding",
+  "designBlank": "Blank canvas",
+  "designFromTemplate": "Start from a template",
+  "designUseInSocial": "Use in a Social design",
+  "designDescription": "Description",
+  "designRoles": "Color roles",
+  "designRolePrimary": "Primary color",
+  "designRoleSecondary": "Secondary color",
+  "designRoleAccent": "Accent color",
+  "designRoleNeutral": "Neutral color",
+  "designFromPalette": "From palette order",
+  "designMark": "Icon or brand mark",
+  "@designOutput": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "memory": {
+        "type": "int"
+      }
+    }
+  },
+  "@designSizeRule": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "designFromTemplateBody": "Editable layouts with your own text, photo and colors.",
+  "designBlankBody": "Add text, shapes and images yourself.",
+  "designImageStored": "This design keeps the image at {width} × {height} px.",
+  "designUpscaled": "{count, plural, =1{1 image is enlarged beyond its stored pixels at this size and may look soft.} other{{count} images are enlarged beyond their stored pixels at this size and may look soft.}}",
+  "@designImageStored": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "@designUpscaled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

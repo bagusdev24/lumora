@@ -121,6 +121,8 @@ void main() {
           await _frames(tester);
         }
         await tester.tap(find.byTooltip('Export'));
+        await _settle(tester, find.text('Export image'));
+        await _tapText(tester, 'Export image');
         await _settle(tester, find.byType(ExportResultScreen));
         final data = _manifest(projects);
         expect(data['studio'], 'social');
