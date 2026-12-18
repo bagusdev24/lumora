@@ -22,6 +22,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import '../design/design_document.dart';
 import '../product/product_edit.dart';
 import '../product/product_mask.dart';
 import '../product/product_mask_store.dart';
@@ -109,6 +110,7 @@ class ProjectStore {
     required ProjectSource source,
     required String title,
     required EditState edit,
+    DesignDocument? design,
     DateTime? now,
   }) async {
     final time = (now ?? DateTime.now()).toUtc();
@@ -119,6 +121,7 @@ class ProjectStore {
       updatedAt: time,
       source: source,
       edit: edit,
+      design: design,
     );
     await _publish(project, (staging) async {
       await sourceFile.rename('${staging.path}/$projectSourceFile');
@@ -209,6 +212,7 @@ class ProjectStore {
       source: original.source,
       edit: original.edit,
       product: original.product,
+      design: original.design,
     );
     await _publish(project, (staging) async {
       await sourceFile(original.id).copy('${staging.path}/$projectSourceFile');

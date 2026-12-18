@@ -80,7 +80,62 @@ String _mb(int bytes) => '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
 void _row(String label, String value) =>
     stdout.writeln('${label.padRight(52)} $value');
 
-void main() {
+Future<void> _cacheBenchmark() async {
+  var doc = MaskDocument(
+    initialCoverage(),
+    workingWidth: 1536,
+    workingHeight: 2048,
+  );
+  Future<int> timed(MaskPreviewCache cache, MaskDocument mask) async {
+    final watch = Stopwatch()..start();
+    await cache.render(mask, 768, 1024, (bytes) => bytes);
+    return watch.elapsedMicroseconds;
+  }
+
+  for (final count in [1, 20, 100]) {
+    while (doc.activeStrokes.length < count) {
+      doc = doc.apply(_stroke(doc.activeStrokes.length));
+    }
+    final cold = <int>[], warm = <int>[], undo = <int>[];
+    for (var i = 0; i < 4; i++) {
+      final cache = MaskPreviewCache();
+      final a = await timed(cache, doc);
+      final b = await timed(cache, doc.undo());
+      final c = await timed(cache, doc);
+      if (i > 0) {
+        cold.add(a);
+        undo.add(b);
+        warm.add(c);
+      }
+    }
+    for (final (label, times) in [
+      ('cold', cold),
+      ('undo', undo),
+      ('append/redo', warm),
+    ]) {
+      _row('worker $count $label', _ms((times..sort())[1]));
+    }
+  }
+  final cache = MaskPreviewCache();
+  var small = MaskDocument(
+    initialCoverage(),
+    workingWidth: 128,
+    workingHeight: 128,
+  );
+  final watch = Stopwatch()..start();
+  for (var i = 0; i < 500; i++) {
+    small = small.apply(_stroke(i));
+    await cache.render(small, 96, 128, (bytes) => bytes);
+  }
+  _row(
+    '500 consecutive commits 96x128 incl consolidation',
+    _ms(watch.elapsedMicroseconds),
+  );
+  _row('process peak RSS bytes', ProcessInfo.maxRss.toString());
+}
+
+Future<void> main(List<String> args) async {
+  if (args.contains('--cache')) return _cacheBenchmark();
   stdout.writeln('Lumora Product Studio host benchmark (not Android timings)');
   stdout.writeln('${Platform.operatingSystem} ${Platform.version}');
   stdout.writeln('');

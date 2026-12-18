@@ -21,6 +21,25 @@ ProductSession _session() => ProductSession(
 );
 
 void main() {
+  test(
+    'worker consolidation is undoable and never replaces a newer edit',
+    () async {
+      final session = _session();
+      for (var i = 0; i < 100; i++) {
+        session.addStroke(_stroke(i / 100));
+      }
+      final full = session.mask;
+      final pending = session.consolidateStroke(_stroke());
+      session.undo();
+      expect(await pending, isFalse);
+      expect(session.mask.activeStrokes, hasLength(99));
+      session.redo();
+      expect(await session.consolidateStroke(_stroke()), isTrue);
+      expect(session.mask.render(64, 64), full.apply(_stroke()).render(64, 64));
+      session.undo();
+      expect(session.mask, same(full));
+    },
+  );
   test('edits and strokes share one undo history', () {
     final session = _session();
     session.commit(

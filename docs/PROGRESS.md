@@ -390,3 +390,75 @@ Android: not run. The handover requires explicit confirmation before using the p
 ### 07J.2 · Documentation and blockers
 
 Updated project context, decisions, design system, security, device QA, known issues, asset licenses, roadmap, skill routing, and the changelog. Blockers: automatic background removal stays disabled (`MODEL_TECHNICAL_STATUS=EXPERIMENTAL`, `COMMERCIAL_LICENSE_STATUS=PENDING`, `MODEL_DISTRIBUTION=BLOCKED`, `PRODUCTION_FEATURE=DISABLED`), and Android runtime verification needs a confirmed, safe device session. Nothing was committed or pushed.
+
+## Phase 07Q
+
+### 07Q-A–B · Handover and review
+
+Started at clean c31e51e. Reproduced 395 passing tests with pinned Flutter 3.50.3. Counted 13 studio definitions and verified the 15 executable photo presets and 12 product templates. The baseline analyzer overlapped the first red test, so only the final clean analysis is reported. No confirmed P0 data loss or critical security issue in this review.
+
+### 07Q-C–D · Rendering and memory
+
+- P1 responsiveness: the workspace synchronously flattened history on stroke 101. A worker now computes it while the workspace displays progress and guards navigation. Changed or disposed sessions reject late commits.
+- P2: each interactive edit replayed all strokes. A single unrounded coverage checkpoint now reuses matching prefixes (see Decisions). Publication checks after image upload discard superseded results. Decode and upload resources are released on exceptional paths.
+- P2: mask size multiplication could overflow before allocation. Division guards reject excessive dimensions.
+- The full render path remains the reference for project thumbnails and export. Tests compare cached bytes across soft erase/restore, consolidation, undo/redo, reset, resizing and source replacement. Four controller sessions each queue 20 requests and verify the latest cutout and partial alpha. This is not a leak profile.
+
+Apple Silicon macOS, Dart 3.14.3 AOT, synthetic 160-point strokes, 768 × 1024, hardness 0.6. Run the compiled tool with `--cache`. One warmup and median of three worker calls per case, including isolate transfer. Compare a cold full replay with applying the final stroke to its cached prefix in the same run.
+
+| Strokes | Replay ms | Append/redo ms | Undo ms |
+| --- | ---: | ---: | ---: |
+| 1 | 11.3 | 11.5 | 4.9 |
+| 20 | 129.3 | 11.6 | 122.2 |
+| 100 | 622.5 | 13.4 | 620.2 |
+
+500 consecutive commits including consolidation at a smaller 96 × 128 preview and 128² working size took 655.4 ms total. Cache benchmark process peak RSS was 75,874,304 bytes. No frame-rate inference. These timings preceded a final empty-suffix allocation shortcut.
+
+The separate original AOT suite ran before and after implementation. Baseline overlapped other host jobs. The uncached 100-stroke replay varied from 1628.7 to 618.1 ms, so these runs cannot isolate a cache speedup. Post-change reference timings in ms were 1125.7 for consolidation, 14.7 for consolidated encoding, 348.2 for recovery including rasterization, 213.9 for 576 × 720 composition, 370.8 for twelve 240px template previews and 354.5 / 1324.3 for 1080 × 1350 / 2160 × 2700 export rendering. Suite peak RSS was 229.5 MB. Full session memory growth under repeated export, background replacement and cancellation remains unprofiled.
+
+### 07Q-E–G · UI, persistence and security
+
+P2 overlap reproduced by rectangle assertions. The mask toolbar now reserves a 48dp row or rail. P3 Indonesian labels now distinguish Area gelap and Bayangan produk. Regenerated localizations. Ten sizes from 320 × 520 through tablet and landscape passed the responsive tests at 200% text.
+
+Captured 21 Flutter renders and reviewed 21 scaled previews under ignored `build/shots/` with a temporary harness, project fonts and synthetic fixtures. Covered English light, Indonesian dark, Indonesian light and English dark across landing, editor, disabled automation, brush, toolbar, background, transform, shadow, adjustments, templates, reopened project, export and result. Three loading captures were revisited after settling. The shortest layout still has limited canvas height and truncated toolbar text. Reopen was a normal saved project, not Android process recovery.
+
+Existing project and export tests cover schema compatibility, revision publication, concurrent edits, duplicate ownership, corrupt masks, symlinks, interrupted creation and decoded PNG pixels. Added white JPEG matte coverage alongside black. The host encoder supports PNG only. Native JPEG encoding and metadata need Android verification.
+
+### 07Q-H · Android
+
+No device interaction. Personal phone confirmation was absent. Phase 05–07 device QA remains pending, including native gallery, sharing, TalkBack, process death and mobile profiling. Model status remains EXPERIMENTAL, commercial license PENDING, distribution BLOCKED and production feature DISABLED.
+
+### 07Q-I · Verification
+
+Pinned SDK formatting (125 files unchanged), analysis (zero issues), 402 tests, debug build, split release build, standalone ARM64 release build and Git whitespace check passed. All five APKs under `build/app/outputs/flutter-apk/` passed apksigner verification with Android Debug certificates. Do not distribute.
+
+| APK | Bytes |
+| --- | ---: |
+| app-debug.apk | 166,689,914 |
+| app-release.apk (ARM64) | 21,201,349 |
+| app-arm64-v8a-release.apk | 20,940,445 |
+| app-armeabi-v7a-release.apk | 18,888,169 |
+| app-x86_64-release.apk | 22,241,733 |
+
+Standalone ARM64 matches the reported size. Confirmed updated Indonesian copy in all four release libraries. Release manifests request only the dynamic receiver permission. Native libraries are app, Flutter, dartjni and datastore_shared_counter. Archive checks found no ONNX, U²-Net, Python, experimental or integration-test paths. Git ignores .experiments. No commit, push or publication.
+
+## Phase 07Q-H · PENDING_MANUAL_QA
+
+The owner chose manual personal-phone QA and authorized Phase 08 in parallel. No ADB access to personal devices, emulator downloads or system image installation. Initial device inventory was empty. No Android interaction, device measurements, new screen captures or Android pass claims. See [manual checklist](MANUAL_ANDROID_QA.md). No confirmed Android defects yet. Runtime memory, frame timing, 100-stroke undo, native codecs, persistence under process death and system flows remain open. No production readiness claim.
+
+Before the manual-only decision, the pinned SDK host regression run passed 402 tests. Format, analyzer, host tests, debug and split release builds, signature checks and whitespace check exited 0. A separate host-only PNG fixture check passed. The new Android product encoder integration test was analyzed but not run on Android. SHA-256 checks passed for all ten host media fixtures. The release archives contained no experimental paths, Python scripts, ONNX runtime or model files and requested no network permission. All four rebuilt APKs use debug certificates.
+
+Under build/app/outputs/flutter-apk the debug, ARMv7, ARM64 and x86_64 split artifacts remain 166,689,914 / 18,888,169 / 20,940,445 / 22,241,733 bytes respectively. The manual package is a copy of the ARM64 split under build/manual-07Q/Lumora-07Q-arm64.apk, SHA-256 212d8194207a9bd960c1a3a7571fef0f32a04c85f3e59deef6682683d3fcbbed. The same ignored directory contains fixtures.zip and SHA256SUMS. These local artifacts are not included in Git.
+
+Model technical status remains EXPERIMENTAL, commercial license PENDING, distribution BLOCKED and production feature DISABLED.
+
+## Phase 08 · Social Media Studio early access
+
+The owner authorized continuing while 07Q-H is PENDING_MANUAL_QA. See [roadmap](ROADMAP.md#phase-08--social-media-studio) and [UX references](DECISIONS.md#phase-08--mobile-design-references). No personal device, emulator installation or network feature was used.
+
+- **08A–B** delivered normalized document coordinates, ordered layers, 60 undo steps, a viewport independent of output, shared preview/thumbnail/export painting and multiple private brand profiles. Profiles support create, edit, duplicate and delete, two logo slots, four assets, 2–8 colors and regular/bold local typography. Applying style updates the background, text and shapes in a single undo step. Insert logos separately.
+- **08C–F** connected Social to existing local photo import, Post and Story composition, explicit Save, a guarded exit, schema 3 project manifests, thumbnail creation, reopening, duplication and PNG export through the Phase 06 encoder, result view and export history. Original photos and design snapshots survive profile edits. Existing Photo and Product schemas remain 1 and 2. The registry test now checks Social's exact early-access capabilities. Existing Photo and Product assertions remain.
+- **08G–I** added profile controls, portrait and thumbnail sizes, layer list, order changes, duplication, deletion, translation, scaling, rotation and precision sliders. Tests exercise Post and Story through decoded PNG output, Story brand application, gesture undo/redo, reloading the manifest and an independent project duplicate. Portrait and YouTube Thumbnail are available but lack separate end-to-end export runs.
+- **08J–K** fixed a profile refresh callback that returned a Future, short drags that lost the original pointer position, missing canvas semantics and truncated size text. The final scratch harness captured 11 Flutter renders, 11 reviewed including repeated initial states, under ignored `build/social/`. Covered English light editor, branding and results plus Indonesian dark at 320 × 520, 740 × 360 and 840 × 1180 with 200% text. Horizontal tool rows require scrolling. No Android screenshots.
+- **Verification** pinned format check on changed code, analysis, 69 targeted tests across nine files, ARM64 release build, apksigner, archive checks and git diff whitespace checks exited 0. Tests covered the new engine, brand persistence, editor, registry and affected project and navigation paths. The 402-test baseline was run before Phase 08. No full suite rerun after Phase 08. The first manual APK and fixtures remain under build/manual-07Q. The standalone app-release.apk path now contains Phase 08.
+- **08L** PENDING_MANUAL_QA. [Manual checklist](MANUAL_ANDROID_QA.md). `build/manual-08/Lumora-08-arm64.apk` is 21,464,265 bytes, SHA-256 `58adfe62ddfddc4da1594115974dcf5e87d99d32b2d1772c4ace1cfd976bfefd`. Debug certificate, no network permission, no experimental model or Python paths. Personal phone runtime, native output and resource use remain unverified. No production readiness claim. No commit, push or distribution.

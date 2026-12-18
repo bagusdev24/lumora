@@ -2,7 +2,17 @@
 
 ## Unreleased
 
+### Phase 08 · Early access
+
+- Added local Social designs for Post, Portrait, Story and Thumbnail with layers, editable typography, transforms, Brand Kit profiles and PNG export. Projects use schema 3. Photo and Product schemas remain unchanged.
+- Android runtime checks for Phases 05–08 remain PENDING_MANUAL_QA. See [manual QA](docs/MANUAL_ANDROID_QA.md).
+
 ### Phase 07 · In progress
+
+- Added an Android-only Product Studio encoder integration test for transparent PNG and JPEG mattes. Device execution is pending.
+
+- Cached unrounded brush coverage for interactive previews, moved history consolidation off the UI isolate and guarded preview publication and resource cleanup.
+- Reserved canvas space for compare and zoom. Indonesian now distinguishes “Area gelap” from “Bayangan produk”.
 
 - Audited and pushed the Phase 01–06 baseline before new work. Researched local segmentation licenses and Android runtimes.
 - Ran a local U²-NetP to ONNX technical proof on project-owned illustrations. The checkpoint and converted graph remain outside Git and the app; commercial distribution and the user feature remain blocked.

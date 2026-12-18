@@ -177,6 +177,23 @@ void main() {
     });
   });
 
+  test('white JPEG matte preserves partial edge color before encoding', () {
+    final out = renderProductExport(
+      foreground: RgbaBuffer(1, 1, Uint8List.fromList([255, 0, 0, 128])),
+      mask: MaskDocument(initialCoverage()),
+      edit: ProductEdit.initial.copyWith(
+        canvasWidth: 1,
+        canvasHeight: 1,
+        transform: const ProductTransform(),
+      ),
+      canvasWidth: 1,
+      canvasHeight: 1,
+      format: ExportFormat.jpeg,
+      flattenArgb: 0xFFFFFFFF,
+    );
+    expect(out.pixels, [255, 127, 127, 255]);
+  });
+
   test('JPEG output flattens transparency onto the chosen color', () {
     final source = RgbaBuffer(1, 1, Uint8List.fromList([255, 0, 0, 128]));
     final edit = ProductEdit.initial.copyWith(

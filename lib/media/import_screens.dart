@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../design/social_workspace.dart';
 import '../design_system/lumora_components.dart';
 import '../design_system/lumora_feedback.dart';
 import '../design_system/lumora_theme.dart';
@@ -406,7 +407,9 @@ class _MediaPreviewScreenState extends State<MediaPreviewScreen>
     Navigator.of(context).pushReplacement(
       _route(
         context,
-        (_) => widget.studio == StudioId.product
+        (_) => widget.studio == StudioId.social
+            ? SocialWorkspace(media: media)
+            : widget.studio == StudioId.product
             ? ProductWorkspaceScreen(media: media)
             : CreativeWorkspaceScreen(media: media),
       ),

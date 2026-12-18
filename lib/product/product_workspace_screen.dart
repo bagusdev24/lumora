@@ -70,6 +70,7 @@ class _ProductWorkspaceScreenState extends State<ProductWorkspaceScreen> {
   AppLifecycleListener? _lifecycle;
   final _maskCanvas = GlobalKey<ProductMaskCanvasState>();
   bool _failed = false;
+  bool _consolidating = false;
   bool _leaving = false;
   bool _exporting = false;
   bool _choosingBackground = false;
@@ -190,10 +191,11 @@ class _ProductWorkspaceScreenState extends State<ProductWorkspaceScreen> {
     super.dispose();
   }
 
-  bool get _guardsPop => _autosaver != null || _session?.canUndo == true;
+  bool get _guardsPop =>
+      _consolidating || _autosaver != null || _session?.canUndo == true;
 
   Future<void> _handlePop() async {
-    if (_confirming || _leaving) return;
+    if (_consolidating || _confirming || _leaving) return;
     final copy = AppLocalizations.of(context)!;
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -325,81 +327,101 @@ class _ProductWorkspaceScreenState extends State<ProductWorkspaceScreen> {
           if (!didPop) _handlePop();
         },
         child: Scaffold(
-          body: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final side =
-                    constraints.maxWidth >= 840 ||
-                    (constraints.maxWidth >= 600 &&
-                        constraints.maxWidth > constraints.maxHeight);
-                final toolbar = _Toolbar(
-                  session: session,
-                  title:
-                      _autosaver?.project?.title ??
-                      widget.project?.title ??
-                      widget.media.source.displayName ??
-                      copy.productUntitled,
-                  status: _autosaver?.status,
-                  busy: _leaving || _exporting,
-                  onRetry: () => _autosaver?.flush().ignore(),
-                  onExport: _autosaver == null ? null : _export,
-                  onBack: () => Navigator.of(context).maybePop(),
-                );
-                final canvas = _buildCanvas(context, session);
-                final panel = session.activeTool == null
-                    ? null
-                    : productToolPanel(
-                        tool: session.activeTool!,
-                        session: session,
-                        initialization: _initialization,
-                        templatePreviews: _templates?.images ?? const {},
-                        onChooseBackground: _choosingBackground
-                            ? null
-                            : _chooseBackground,
-                        choosingBackground: _choosingBackground,
-                        missingBackground: _preview?.missingBackground ?? false,
-                      );
-                if (side) {
-                  return Column(
-                    children: [
-                      toolbar,
-                      Expanded(
-                        child: Row(
-                          children: [
-                            Expanded(child: canvas),
-                            SizedBox(
-                              width: constraints.maxWidth >= 840 ? 380 : 320,
-                              child: _SidePanel(session: session, panel: panel),
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              SafeArea(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final side =
+                        constraints.maxWidth >= 840 ||
+                        (constraints.maxWidth >= 600 &&
+                            constraints.maxWidth > constraints.maxHeight);
+                    final toolbar = _Toolbar(
+                      session: session,
+                      title:
+                          _autosaver?.project?.title ??
+                          widget.project?.title ??
+                          widget.media.source.displayName ??
+                          copy.productUntitled,
+                      status: _autosaver?.status,
+                      busy: _leaving || _exporting,
+                      onRetry: () => _autosaver?.flush().ignore(),
+                      onExport: _autosaver == null ? null : _export,
+                      onBack: () => Navigator.of(context).maybePop(),
+                    );
+                    final canvas = _buildCanvas(context, session);
+                    final panel = session.activeTool == null
+                        ? null
+                        : productToolPanel(
+                            tool: session.activeTool!,
+                            session: session,
+                            initialization: _initialization,
+                            templatePreviews: _templates?.images ?? const {},
+                            onChooseBackground: _choosingBackground
+                                ? null
+                                : _chooseBackground,
+                            choosingBackground: _choosingBackground,
+                            missingBackground:
+                                _preview?.missingBackground ?? false,
+                          );
+                    if (side) {
+                      return Column(
+                        children: [
+                          toolbar,
+                          Expanded(
+                            child: Row(
+                              children: [
+                                Expanded(child: canvas),
+                                SizedBox(
+                                  width: constraints.maxWidth >= 840
+                                      ? 380
+                                      : 320,
+                                  child: _SidePanel(
+                                    session: session,
+                                    panel: panel,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  );
-                }
-                return Column(
-                  children: [
-                    toolbar,
-                    Expanded(child: canvas),
-                    if (panel != null)
-                      ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxHeight: constraints.maxHeight * 0.42,
-                        ),
-                        child: Material(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          child: ListView(
-                            key: ValueKey(session.activeTool),
-                            shrinkWrap: true,
-                            children: [panel],
                           ),
-                        ),
-                      ),
-                    _ToolStrip(session: session),
-                  ],
-                );
-              },
-            ),
+                        ],
+                      );
+                    }
+                    return Column(
+                      children: [
+                        toolbar,
+                        Expanded(child: canvas),
+                        if (panel != null)
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxHeight: constraints.maxHeight * 0.42,
+                            ),
+                            child: Material(
+                              color: Theme.of(context).scaffoldBackgroundColor,
+                              child: ListView(
+                                key: ValueKey(session.activeTool),
+                                shrinkWrap: true,
+                                children: [panel],
+                              ),
+                            ),
+                          ),
+                        _ToolStrip(session: session),
+                      ],
+                    );
+                  },
+                ),
+              ),
+              if (_consolidating) ...[
+                const ModalBarrier(
+                  dismissible: false,
+                  color: LumoraEditorColors.cropScrim,
+                ),
+                Center(
+                  child: LumoraProgressIndicator(label: copy.previewUpdating),
+                ),
+              ],
+            ],
           ),
         ),
       ),
@@ -425,8 +447,18 @@ class _ProductWorkspaceScreenState extends State<ProductWorkspaceScreen> {
         radius: session.brushSize,
         hardness: session.brushHardness,
         showingOriginal: showOriginal,
-        onStroke: (stroke) {
-          if (!session.addStroke(stroke)) {
+        onStroke: (stroke) async {
+          if (_consolidating) return;
+          final bool applied;
+          if (session.mask.activeStrokes.length == MaskDocument.maxStrokes) {
+            setState(() => _consolidating = true);
+            applied = await session.consolidateStroke(stroke);
+            if (!context.mounted) return;
+            setState(() => _consolidating = false);
+          } else {
+            applied = session.addStroke(stroke);
+          }
+          if (!applied) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(copy.productMaskHistoryFull)),
             );
@@ -453,70 +485,87 @@ class _ProductWorkspaceScreenState extends State<ProductWorkspaceScreen> {
       );
     }
     final overlay = LumoraEditorColors.cropScrim;
-    return Stack(
-      children: [
-        Positioned.fill(child: surface),
-        if (preview.pending)
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: Semantics(
-              label: copy.previewUpdating,
-              child: const LinearProgressIndicator(minHeight: 2),
-            ),
-          ),
-        if (!masking && preview.missingBackground)
-          PositionedDirectional(
-            start: LumoraSpacing.sm,
-            end: LumoraSpacing.sm,
-            top: LumoraSpacing.sm,
-            child: _Banner(text: copy.productBackgroundMissing),
-          ),
-        if (preview.failed)
-          PositionedDirectional(
-            start: LumoraSpacing.sm,
-            end: LumoraSpacing.sm,
-            top: LumoraSpacing.sm,
-            child: _Banner(text: copy.productPreviewFailed),
-          ),
-        if (masking)
-          PositionedDirectional(
-            start: LumoraSpacing.sm,
-            bottom: LumoraSpacing.sm,
-            child: Material(
-              color: overlay,
-              borderRadius: BorderRadius.circular(LumoraRadius.pill),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _OverlayButton(
-                    icon: Icons.compare,
-                    label: copy.productCompare,
-                    selected: showOriginal,
-                    onPressed: () =>
-                        setState(() => _stickyOriginal = !_stickyOriginal),
-                  ),
-                  _OverlayButton(
-                    icon: Icons.zoom_in,
-                    label: copy.productZoomIn,
-                    onPressed: () => _maskCanvas.currentState?.zoomBy(1.5),
-                  ),
-                  _OverlayButton(
-                    icon: Icons.zoom_out,
-                    label: copy.productZoomOut,
-                    onPressed: () => _maskCanvas.currentState?.zoomBy(1 / 1.5),
-                  ),
-                  _OverlayButton(
-                    icon: Icons.fit_screen,
-                    label: copy.zoomFit,
-                    onPressed: () => _maskCanvas.currentState?.resetView(),
-                  ),
-                ],
+    return LayoutBuilder(
+      builder: (context, box) {
+        final rail =
+            box.maxWidth > box.maxHeight &&
+            box.maxHeight >= 4 * LumoraSpacing.touchTarget;
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: Padding(
+                padding: EdgeInsetsDirectional.only(
+                  start: masking && rail ? LumoraSpacing.touchTarget : 0,
+                  bottom: masking && !rail ? LumoraSpacing.touchTarget : 0,
+                ),
+                child: surface,
               ),
             ),
-          ),
-      ],
+            if (preview.pending)
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: Semantics(
+                  label: copy.previewUpdating,
+                  child: const LinearProgressIndicator(minHeight: 2),
+                ),
+              ),
+            if (!masking && preview.missingBackground)
+              PositionedDirectional(
+                start: LumoraSpacing.sm,
+                end: LumoraSpacing.sm,
+                top: LumoraSpacing.sm,
+                child: _Banner(text: copy.productBackgroundMissing),
+              ),
+            if (preview.failed)
+              PositionedDirectional(
+                start: LumoraSpacing.sm,
+                end: LumoraSpacing.sm,
+                top: LumoraSpacing.sm,
+                child: _Banner(text: copy.productPreviewFailed),
+              ),
+            if (masking)
+              PositionedDirectional(
+                start: 0,
+                bottom: 0,
+                child: Material(
+                  color: overlay,
+                  borderRadius: BorderRadius.circular(LumoraRadius.pill),
+                  child: Flex(
+                    direction: rail ? Axis.vertical : Axis.horizontal,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _OverlayButton(
+                        icon: Icons.compare,
+                        label: copy.productCompare,
+                        selected: showOriginal,
+                        onPressed: () =>
+                            setState(() => _stickyOriginal = !_stickyOriginal),
+                      ),
+                      _OverlayButton(
+                        icon: Icons.zoom_in,
+                        label: copy.productZoomIn,
+                        onPressed: () => _maskCanvas.currentState?.zoomBy(1.5),
+                      ),
+                      _OverlayButton(
+                        icon: Icons.zoom_out,
+                        label: copy.productZoomOut,
+                        onPressed: () =>
+                            _maskCanvas.currentState?.zoomBy(1 / 1.5),
+                      ),
+                      _OverlayButton(
+                        icon: Icons.fit_screen,
+                        label: copy.zoomFit,
+                        onPressed: () => _maskCanvas.currentState?.resetView(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

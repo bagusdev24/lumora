@@ -2,13 +2,11 @@
 
 - Phase 07 model research is preliminary. U²-NetP checkpoint code and weights have an Apache-2.0 maintainer statement, but commercial redistribution questions around DUTS training data remain unresolved. No model is bundled, and automatic background removal is unavailable. Product Studio is manual: Erase and Restore brushes over the source's own transparency.
 - Product Studio is verified on the host only (widget tests, Flutter renders, AOT benchmarks). Brush feel, pinch zoom, autosave across process death, export through the Bitmap encoder, gallery, share, TalkBack, and device timings are pending on Android.
-- Mask cost grows with the strokes in history. On the development Mac, 100 full-width strokes take about 0.6 s to rasterize at 768 × 1024 and a history flatten takes about 1.2 s; both run off the UI isolate, and the brush trace draws immediately. An incremental coverage cache is the next optimization. Android timings are unknown.
+- Long mask histories still cost a full replay on undo or invalidation. Consolidation temporarily blocks workspace input while a worker runs. Device latency and repeated-session memory remain unknown.
 - Undo history is kept in memory for the session. Reopening a product project restores the saved mask strokes and composition, but not the undo stack.
 - Imported backgrounds use nearest-neighbor sampling. The drop shadow is a flat, blurred copy of the product outline with no scale or perspective.
 - Compare in the product workspace is a toggle, not press-and-hold.
 - The export preview renders from the 1,024 px working source, so a product scaled far beyond its working size looks softer than the exported file.
-- At short canvas heights the floating zoom and compare controls overlap the lower-left of the canvas; zoom and pan move the product clear of them.
-- In Indonesian, "Bayangan" names both the drop-shadow tool and the tonal Shadows slider in Adjust.
 
 - Android runtime verification used a physical Android 13 phone. System edge gestures and a TalkBack session remain open. See [progress](PROGRESS.md) for detailed verification.
 - Studio metadata describes planned capabilities. Device minimums require measurements after local processing is implemented.
@@ -36,3 +34,7 @@
 - The library reads every manifest at launch (about 34 ms for 50 projects on the host). Very large libraries are not paged.
 - Temporary exports are removed a day after export or when cleared from Storage, which can break a share that is still open.
 - Export records keep the latest 20 per project and do not follow the file after it leaves the app.
+
+07Q-H preflight found no attached Android target or local emulator image. Native JPEG pixel checks and process-death recovery remain unverified.
+
+Phase 08 early access uses explicit Save, PNG output, single-line text, rectangles and Plus Jakarta Sans regular/bold. It does not autosave or recover unsaved changes after process termination. Additional images and brand items accept PNG snapshots up to 1024 pixels per axis and 512 KiB. A page supports 32 layers including six embedded images. The local profile editor supports two logos and four other assets per brand. Controls scroll horizontally. Verify mobile gestures, font rendering, resource pressure and native output manually. A malformed brand record can prevent the profile list from loading. No corrupted record is replaced automatically.

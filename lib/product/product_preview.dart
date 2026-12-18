@@ -55,8 +55,9 @@ Future<RgbaBuffer> decodeFile(
 }) async {
   final bytes = await file.readAsBytes();
   final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
-  final descriptor = await ui.ImageDescriptor.encoded(buffer);
+  ui.ImageDescriptor? descriptor;
   try {
+    descriptor = await ui.ImageDescriptor.encoded(buffer);
     final scale = math.min(
       1.0,
       longEdge / math.max(descriptor.width, descriptor.height),
@@ -65,15 +66,19 @@ Future<RgbaBuffer> decodeFile(
       targetWidth: math.max(1, (descriptor.width * scale).round()),
       targetHeight: math.max(1, (descriptor.height * scale).round()),
     );
-    final image = (await codec.getNextFrame()).image;
-    codec.dispose();
+    final ui.Image image;
+    try {
+      image = (await codec.getNextFrame()).image;
+    } finally {
+      codec.dispose();
+    }
     try {
       return await rgbaOf(image, longEdge: longEdge);
     } finally {
       image.dispose();
     }
   } finally {
-    descriptor.dispose();
+    descriptor?.dispose();
     buffer.dispose();
   }
 }
@@ -83,18 +88,22 @@ Future<ui.Image> imageOf(RgbaBuffer buffer) async {
   final pixels = Uint8List.fromList(buffer.pixels);
   premultiplyInPlace(pixels);
   final data = await ui.ImmutableBuffer.fromUint8List(pixels);
-  final descriptor = ui.ImageDescriptor.raw(
-    data,
-    width: buffer.width,
-    height: buffer.height,
-    pixelFormat: ui.PixelFormat.rgba8888,
-  );
-  final codec = await descriptor.instantiateCodec();
-  final frame = await codec.getNextFrame();
-  codec.dispose();
-  descriptor.dispose();
-  data.dispose();
-  return frame.image;
+  ui.ImageDescriptor? descriptor;
+  ui.Codec? codec;
+  try {
+    descriptor = ui.ImageDescriptor.raw(
+      data,
+      width: buffer.width,
+      height: buffer.height,
+      pixelFormat: ui.PixelFormat.rgba8888,
+    );
+    codec = await descriptor.instantiateCodec();
+    return (await codec.getNextFrame()).image;
+  } finally {
+    codec?.dispose();
+    descriptor?.dispose();
+    data.dispose();
+  }
 }
 
 /// Canvas size of a preview whose long edge is at most [longEdge].
@@ -127,6 +136,7 @@ class ProductPreviewController extends ChangeNotifier {
   final File? Function(String name) backgroundFile;
 
   final Map<String, RgbaBuffer?> _backgrounds = {};
+  final _cache = MaskPreviewCache();
   _Request? _queued;
   bool _running = false;
   bool _disposed = false;
@@ -175,48 +185,53 @@ class ProductPreviewController extends ChangeNotifier {
         final foreground = this.foreground;
         if (request.cutout) {
           final mask = request.mask;
-          final result = await Isolate.run(
-            () => applyCoverage(
-              foreground,
-              mask.render(foreground.width, foreground.height),
-            ),
+          final result = await _cache.render(
+            mask,
+            foreground.width,
+            foreground.height,
+            (coverage) => applyCoverage(foreground, coverage),
           );
-          if (_queued?.cutout ?? false) continue;
+          if (_disposed || _queued != null) continue;
           final image = await imageOf(result);
-          if (_disposed) {
+          if (_disposed || _queued != null) {
             image.dispose();
-            return;
+            continue;
           }
           _cutout?.dispose();
           _cutout = image;
         } else {
           final name = request.edit.background.imageFile;
           final background = await _background(name);
-          _missingBackground = name != null && background == null;
+          if (_disposed || _queued != null) continue;
           final (w, h) = previewCanvasSize(request.edit, canvasLongEdge);
           final edit = request.edit, mask = request.mask;
-          final result = await Isolate.run(
-            () => renderProduct(
+          final result = await _cache.render(
+            mask,
+            foreground.width,
+            foreground.height,
+            (coverage) => composeMaskedProduct(
               foreground: foreground,
-              mask: mask,
+              coverage: coverage,
               edit: edit,
               canvasWidth: w,
               canvasHeight: h,
               backgroundImage: background,
             ),
           );
-          if (_queued != null && !_queued!.cutout) continue;
+          if (_disposed || _queued != null) continue;
           final image = await imageOf(result);
-          if (_disposed) {
+          if (_disposed || _queued != null) {
             image.dispose();
-            return;
+            continue;
           }
+          _missingBackground = name != null && background == null;
           _composition?.dispose();
           _composition = image;
         }
         _failed = false;
       } on Object catch (error) {
         debugPrint('Lumora: product preview failed: ${error.runtimeType}');
+        if (_disposed || _queued != null) continue;
         _failed = true;
       } finally {
         _running = false;

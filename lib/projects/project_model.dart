@@ -10,6 +10,7 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 
+import '../design/design_document.dart';
 import '../export/export_format.dart';
 import '../media/media_model.dart';
 import '../processing/adjustments.dart';
@@ -22,12 +23,13 @@ import '../workspace/image_geometry.dart';
 
 /// Newest manifest schema this version reads. Photo projects are still written
 /// as schema 1, so earlier app versions keep opening them; schema 2 adds the
-/// product studio.
-const projectSchemaVersion = 2;
+/// product studio. Schema 3 stores layered social designs.
+const projectSchemaVersion = designSchemaVersion;
+const designSchemaVersion = 3;
 const photoSchemaVersion = 1;
 const productSchemaVersion = 2;
 
-enum ProjectStudio { photo, product }
+enum ProjectStudio { photo, product, social }
 
 /// Fixed name of the project-owned source copy inside a project directory.
 const projectSourceFile = 'source.media';
@@ -225,6 +227,7 @@ class Project {
     required this.edit,
     this.exports = const [],
     this.product,
+    this.design,
   });
 
   static const maxTitleLength = 60;
@@ -240,8 +243,12 @@ class Project {
   /// Present exactly for Product Studio projects.
   final ProductProjectData? product;
 
-  ProjectStudio get studio =>
-      product == null ? ProjectStudio.photo : ProjectStudio.product;
+  final DesignDocument? design;
+  ProjectStudio get studio => design != null
+      ? ProjectStudio.social
+      : product == null
+      ? ProjectStudio.photo
+      : ProjectStudio.product;
 
   /// Newest first, at most [maxExportRecords].
   final List<ExportRecord> exports;
@@ -253,6 +260,7 @@ class Project {
     DateTime? updatedAt,
     EditState? edit,
     List<ExportRecord>? exports,
+    DesignDocument? design,
   }) => Project(
     id: id,
     title: title ?? this.title,
@@ -262,6 +270,7 @@ class Project {
     edit: edit ?? this.edit,
     exports: exports ?? this.exports,
     product: product,
+    design: design ?? this.design,
   );
 
   Project withProduct(ProductProjectData product) => Project(
@@ -280,7 +289,10 @@ class Project {
   );
 
   Map<String, Object?> toJson() => {
-    'schemaVersion': product == null
+    if (design != null) 'design': design!.toJson(),
+    'schemaVersion': design != null
+        ? designSchemaVersion
+        : product == null
         ? photoSchemaVersion
         : productSchemaVersion,
     'id': id,
@@ -299,10 +311,16 @@ class Project {
   static Project fromJson(Object? data) {
     final map = _map(data, 'project');
     final schema = map['schemaVersion'];
-    if (schema != photoSchemaVersion && schema != productSchemaVersion) {
+    if (schema != photoSchemaVersion &&
+        schema != productSchemaVersion &&
+        schema != designSchemaVersion) {
       throw const FormatException('Unsupported schema version');
     }
     final studio = _enum(ProjectStudio.values, map['studio']);
+    if ((studio == ProjectStudio.social) != (schema == designSchemaVersion) ||
+        (studio == ProjectStudio.social) != map.containsKey('design')) {
+      throw const FormatException('Design schema mismatch');
+    }
     if (studio == ProjectStudio.product && schema != productSchemaVersion) {
       throw const FormatException('Unsupported studio');
     }
@@ -334,6 +352,9 @@ class Project {
       source: ProjectSource.fromJson(map['source']),
       edit: editStateFromJson(map['edit']),
       exports: List.unmodifiable(exports.map(ExportRecord.fromJson)),
+      design: studio == ProjectStudio.social
+          ? DesignDocument.fromJson(map['design'])
+          : null,
       product: studio == ProjectStudio.product
           ? ProductProjectData.fromJson(map['product'])
           : null,

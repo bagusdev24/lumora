@@ -1,0 +1,73 @@
+# Lumora Studio · Panduan uji manual Android Phase 05–07
+
+**PENDING_MANUAL_QA** · Penguji mengoperasikan HP sendiri. Semua kotak awalnya belum diuji. Centang hanya jika hasil sesuai. Catat GAGAL, TERBLOKIR atau BELUM DIUJI beserta nomor kasus lain yang terdampak.
+
+## Persiapan
+
+1. Catat model HP, versi Android, RAM, ruang kosong, bahasa, tema dan tanggal. Gunakan [APK ARM64](../build/manual-07Q/Lumora-07Q-arm64.apk) untuk perangkat ARM64. Paket `com.example.lumora` ini memakai mode release dan tanda tangan debug. Jangan distribusikan.
+2. Jika Android menolak pembaruan atau meminta menghapus versi lama, berhenti dan laporkan pesan. Jangan hapus aplikasi atau data karena proyek lokal bisa hilang.
+3. Ekstrak [empat gambar sintetis](../build/manual-07Q/fixtures.zip) ke album khusus Lumora QA. Simpan salinan asli untuk pembanding. Pilih hanya gambar uji. Jangan rekam galeri, kontak atau panel berbagi. Gunakan nama proyek berawalan QA.
+4. Buka Lumora sebagai tamu. Bila aman dan sudah offline, ulangi impor lokal, pengeditan, penyimpanan dan ekspor. Jika kondisi offline tidak tersedia, tandai belum diuji. Jangan ubah pengaturan sistem untuk menjalankan checklist ini.
+
+## Phase 05 · Photo Studio
+
+- [ ] **05.1** Impor landscape.jpg melalui pemilih foto lalu orientation_6.jpg melalui File. Gambar pertama tampil mendatar, gambar kedua tegak sesuai orientasi EXIF. Membatalkan pemilih harus kembali ke aplikasi tanpa mengubah proyek.
+- [ ] **05.2** Pangkas, putar, urungkan dan ulangi. Batas dan orientasi kembali ke langkah yang sesuai. Bandingkan dengan asli lalu kembali ke hasil edit.
+- [ ] **05.3** Terapkan preset. Geser intensitas dari 0 ke tengah lalu penuh. Perubahan bertahap dan pratinjau akhir sesuai posisi terakhir.
+- [ ] **05.4** Ubah eksposur, kontras, warna, kurva, HSL dan efek satu per satu. Coba Auto Enhance. Perubahan terlihat dan bisa diurungkan. Catat kontrol yang hilang.
+- [ ] **05.5** Simpan preset QA, tutup dan buka kembali aplikasi lalu terapkan ke landscape.png. Preset tetap tersedia dan tidak membawa foto sumber.
+
+## Phase 06 · Proyek dan ekspor
+
+- [ ] **06.1** Edit foto, tunggu status tersimpan, kembali ke Proyek. Buka ulang. Thumbnail, orientasi dan pengaturan sesuai hasil terakhir.
+- [ ] **06.2** Ganti nama, duplikasi, ubah salinan, hapus hanya salinan QA. Proyek awal, gambar asli dan ekspor publik tetap ada.
+- [ ] **06.3** Setelah status tersimpan, tutup proses aplikasi uji secara manual bila aman, lalu buka ulang. Verifikasi pemulihan edit terakhir. Jika hanya berpindah aplikasi, catat sebagai uji latar belakang saja.
+- [ ] **06.4** Ekspor PNG ukuran asli tanpa crop dan JPEG dari orientation_6.jpg. Buka hasil. Periksa resolusi terhadap sumber, orientasi, warna dan keterbacaan. Periksa detail lokasi jika tersedia. Pemeriksaan visual saja belum membuktikan ketiadaan metadata atau akurasi piksel.
+- [ ] **06.5** Uji ukuran kustom dan Story 1080 × 1920, lalu periksa riwayat dan ukuran berkas. Uji isi dan beri ruang bila tersedia. Tidak ada potongan di luar pilihan.
+- [ ] **06.6** Batalkan ekspor saat progres terlihat. Tidak ada hasil setengah jadi atau riwayat sukses palsu. Bila terlalu cepat, tandai belum diuji. Pembersihan direktori privat perlu verifikasi teknis terpisah.
+- [ ] **06.7** Bila diinginkan, simpan satu gambar sintetis ke galeri pada Android 10+. Verifikasi Pictures/Lumora. Buka Bagikan lalu batalkan tanpa memilih penerima. Lembar berbagi yang terbuka hanya membuktikan panel tampil.
+
+## Phase 07 · Product Studio
+
+- [ ] **07.1** Buka landscape.jpg lalu product_alpha.png sebagai proyek terpisah. JPEG awal utuh. PNG memiliki pusat opak, cincin setengah transparan dan sudut transparan. Penghapusan otomatis tetap nonaktif.
+- [ ] **07.2** Hapus garis melintasi pusat, ubah ukuran dan kelembutan, lalu pulihkan. Periksa jejak kuas, perbesar, geser, pas-kan, bandingkan, urungkan, ulangi dan reset. Pemulihan tidak membuat sudut transparan menjadi opak.
+- [ ] **07.3** Coba latar polos, gradien dan landscape.png. Geser, putar dan ubah skala produk. Ubah Bayangan produk dan Area gelap. Pengaturan warna produk tidak mengubah latar.
+- [ ] **07.4** Terapkan 12 templat satu per satu. Catat nama yang gagal. Kanvas dan posisi mengikuti pratinjau, mask tetap sama. Simpan lalu buka kembali.
+- [ ] **07.5** Duplikasi proyek, hapus sebagian objek di salinan lalu buka proyek awal. Mask keduanya independen. Ulangi 06.3 untuk proyek produk.
+- [ ] **07.6** Pilih latar transparan tanpa bayangan lalu ekspor PNG. Periksa hasil di atas latar berbeda. Ekspor JPEG dengan latar putih dan hitam. Sudut mengikuti latar, tepi tidak berhalo dan dimensi sesuai pilihan.
+- [ ] **07.7** Bandingkan keempat sumber dengan salinan awal setelah pengeditan dan penghapusan proyek QA. Isi sumber tidak berubah. Catat jika hanya memeriksa secara visual.
+
+## Lintas fase
+
+- [ ] **QA.1** Coba tombol kembali, potret dan lanskap. Periksa tema terang/gelap dan bahasa Indonesia/Inggris. Bila tersedia, coba layar pendek, tablet, teks 200% dan TalkBack yang sudah aktif. Kontrol dapat dijangkau, label terbaca dan zoom tidak menutup objek.
+- [ ] **QA.2** Catat waktu perkiraan dari buka aplikasi, impor hingga gambar siap, ganti preset, terapkan templat, buka kembali proyek dan ekspor. Catat resolusi gambar. Uji kuas setelah 1, 20, 100 dan 101 sapuan termasuk undo/redo. Pada konsolidasi, tunggu indikator selesai. Laporkan jika macet atau hasil lama muncul.
+- [ ] **QA.3** Ulangi buka/tutup, ganti latar, templat, undo/redo, ekspor, pembatalan dan kembali dari latar belakang selama tiga putaran. Catat perlambatan, aplikasi dimuat ulang, panas atau crash. Hentikan jika HP terlalu panas. Bila RAM dan waktu frame tidak terukur, tulis tidak diukur.
+- [ ] **QA.4** Jika tersedia, pastikan alur offline dari persiapan berhasil tanpa akun atau jaringan.
+
+## Kirim laporan di chat
+
+Salin satu blok per masalah. Sertakan hanya tangkapan layar Lumora dengan gambar sintetis. Samarkan data pribadi. Jika terjadi kehilangan data, hentikan pengujian dan pertahankan berkas yang tersisa.
+
+```text
+ID kasus dan status:
+Model HP / Android / RAM:
+APK / bahasa / tema / orientasi:
+Gambar dan dimensi / jumlah sapuan:
+Langkah reproduksi:
+Hasil yang diharapkan:
+Hasil aktual dan pesan galat:
+Frekuensi (mis. 2 dari 3) / durasi:
+Lampiran aman (opsional):
+```
+
+Prioritas P0 untuk kehilangan data atau keamanan kritis, P1 untuk alur utama yang gagal, P2 untuk performa atau kesulitan penggunaan dan P3 untuk masalah kecil. Laporkan juga kasus lulus dan belum diuji. Status Android tetap tertunda sampai bukti ditinjau.
+
+## Tambahan Phase 08 · Social Media Studio
+
+Gunakan [APK ARM64 Phase 08](../build/manual-08/Lumora-08-arm64.apk) untuk mencoba editor baru. Paket ini juga memuat Photo dan Product Studio. Kedua APK memakai ID aplikasi yang sama. Bila ingin membandingkan, uji 07Q terlebih dahulu. Jangan menurunkan versi setelah membuat desain sosial karena versi 07Q tidak mengenali proyek skema 3. Jangan hapus instalasi jika pembaruan ditolak.
+
+1. **08.1** Pilih Sosial dari Beranda, impor landscape.jpg, lalu buka ruang kerja. Pilih ukuran Instagram Post dan tambahkan teks. Geser teks, perbesar dengan dua jari dan putar. Coba urungkan dan ulangi. Perubahan harus memengaruhi lapisan terpilih saja.
+2. **08.2** Geser baris alat secara horizontal untuk melihat semua pilihan. Tambahkan bidang warna, atur urutan dan pilih lapisan dari daftar. Mode geser dan perbesar mengubah tampilan saja. Kembali ke mode pindah lapisan untuk mengedit.
+3. **08.3** Buka Kit Merek. Buat dua profil. Gunakan product_alpha.png untuk logo dan landscape.png untuk aset. Pilih warna dan ketebalan huruf, terapkan gaya lalu sisipkan logo. Ganti nama, duplikasi dan hapus hanya profil QA. Desain tersimpan harus mempertahankan gaya dan logo.
+4. **08.4** Tekan Simpan sebelum keluar. Buka ulang dari Proyek, duplikasi, lalu ekspor PNG. Ulangi untuk Story, Portrait dan Thumbnail. Periksa ukuran 1080 × 1080, 1080 × 1920, 1080 × 1350 dan 1280 × 720. Tidak ada garis seleksi atau zoom editor di hasil ekspor.
+5. **08.5** Uji saat offline jika tersedia. Catat kasus dengan format laporan di atas. Pemeriksaan Android Phase 08 juga berstatus PENDING_MANUAL_QA.

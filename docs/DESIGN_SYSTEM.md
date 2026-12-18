@@ -65,7 +65,7 @@ Import is a quiet list of two system sources with a privacy note. Recoverable er
 ## Product Studio
 
 - The workspace is canvas first. The mask tool shows the cutout on the transparency checkerboard; every other tool shows the composition at the canvas's real aspect ratio. The brush trace is drawn in sky blue with a deep glacier ring at the brush size, so it reads on light and dark photos.
-- Zoom in, zoom out, fit, and compare sit in one floating pill on the canvas scrim at the lower left. Compare is a sticky toggle with a selected state, not a hold gesture.
+- Zoom in, zoom out, fit, and compare occupy a reserved 48dp strip below the mask canvas or along its leading edge when a wide canvas has room for four targets. Compare is a sticky toggle with a selected state, not a hold gesture.
 - Tools are Remove, Background, Position, Shadow, Adjust, and Templates. At 840dp, or 600dp in landscape, they sit in a two-row grid above a side panel; otherwise in a bottom strip under a panel capped at 42% of the height.
 - Panels use the shared adjustment slider (drag drafts, release commits, typed values). Erase and Restore are one segmented control. Notes about honest limits, such as the flat shadow and unavailable automatic removal, use the secondary text role with a leading icon.
 - Templates are tiles with a preview rendered from the person's product, the template name, and its pixel size; the applied tile has a primary outline, and a modified template shows Based on and Reset to template.
@@ -75,3 +75,5 @@ Import is a quiet list of two system sources with a privacy note. Recoverable er
 Use tested role pairs for normal text (4.5:1), focus, and meaningful graphics (3:1). Let text scale and scroll. Label actions, show focus, and include the actual availability of disabled features.
 
 [Flutter accessibility testing](https://docs.flutter.dev/ui/accessibility/accessibility-testing), verified 2026-12-15.
+
+Social keeps media on the neutral editor surface. The selection outline and zoom are view-only. The two horizontal strips separate creation and page tools from selected-layer and viewport actions. Brand colors affect artwork only. On small screens scroll each row independently. Layer position, extent and angle can also be edited through sliders.

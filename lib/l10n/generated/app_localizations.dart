@@ -4366,6 +4366,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Product'**
   String get studioProductBadge;
+
+  /// No description provided for @designIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a photo, arrange layers and export a PNG on this device.'**
+  String get designIntro;
+
+  /// No description provided for @designSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Canvas size'**
+  String get designSize;
+
+  /// No description provided for @designText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add text'**
+  String get designText;
+
+  /// No description provided for @designEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit text'**
+  String get designEdit;
+
+  /// No description provided for @designShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Add rectangle'**
+  String get designShape;
+
+  /// No description provided for @designImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add image'**
+  String get designImage;
+
+  /// No description provided for @designLayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Layers'**
+  String get designLayers;
+
+  /// No description provided for @designUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring forward'**
+  String get designUp;
+
+  /// No description provided for @designDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Send backward'**
+  String get designDown;
+
+  /// No description provided for @designPan.
+  ///
+  /// In en, this message translates to:
+  /// **'Pan and zoom'**
+  String get designPan;
+
+  /// No description provided for @designMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move layer'**
+  String get designMove;
+
+  /// No description provided for @designBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Kit'**
+  String get designBrand;
+
+  /// No description provided for @designCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'New brand'**
+  String get designCreate;
+
+  /// No description provided for @designName.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand name'**
+  String get designName;
+
+  /// No description provided for @designColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Palette (2–8 hex colors, separated by spaces)'**
+  String get designColors;
+
+  /// No description provided for @designBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get designBold;
+
+  /// No description provided for @designPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary logo'**
+  String get designPrimary;
+
+  /// No description provided for @designSecondary.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary logo'**
+  String get designSecondary;
+
+  /// No description provided for @designAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand assets'**
+  String get designAssets;
+
+  /// No description provided for @designLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Use an image up to 1024 × 1024 and 512 KB as PNG.'**
+  String get designLimit;
+
+  /// No description provided for @designApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply style'**
+  String get designApply;
+
+  /// No description provided for @designInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the name, colors and image limits.'**
+  String get designInvalid;
+
+  /// No description provided for @designFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete this action. Try again.'**
+  String get designFailure;
+
+  /// No description provided for @designRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this brand? Saved designs will keep their style.'**
+  String get designRemove;
+
+  /// No description provided for @designMax.
+  ///
+  /// In en, this message translates to:
+  /// **'This page supports 32 layers including up to 6 embedded images.'**
+  String get designMax;
+
+  /// No description provided for @designEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No layers yet'**
+  String get designEmpty;
+
+  /// No description provided for @designLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving your changes?'**
+  String get designLeave;
+
+  /// No description provided for @designCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get designCaption;
+
+  /// No description provided for @designRectangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectangle'**
+  String get designRectangle;
+
+  /// No description provided for @designPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get designPhoto;
+
+  /// No description provided for @designAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get designAsset;
+
+  /// No description provided for @designPaletteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'First color for background, second for text, last for shapes.'**
+  String get designPaletteHint;
+
+  /// No description provided for @designEditBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit brand'**
+  String get designEditBrand;
+
+  /// No description provided for @designAddAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Add brand asset'**
+  String get designAddAsset;
+
+  /// No description provided for @designWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get designWidth;
+
+  /// No description provided for @designHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get designHeight;
 }
 
 class _AppLocalizationsDelegate

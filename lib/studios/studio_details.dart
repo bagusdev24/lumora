@@ -58,6 +58,7 @@ class StudioDetails extends StatelessWidget {
                             : switch (studio.id) {
                                 StudioId.photo => copy.photoEarlyAccessBody,
                                 StudioId.product => copy.productEarlyAccessBody,
+                                StudioId.social => copy.designIntro,
                                 _ => copy.studioDisabled,
                               },
                       ),

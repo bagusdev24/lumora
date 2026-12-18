@@ -1,5 +1,7 @@
 # Device QA and automation safety
 
+**Current owner decision · PENDING_MANUAL_QA.** Follow the [manual checklist](MANUAL_ANDROID_QA.md). No personal device ADB access or emulator downloads. Automated device instructions are deferred. Phase 08 may proceed independently.
+
 These rules apply to every Android interaction: manual sessions, ADB commands, scripts, and agents. They exist because an automated text sequence in Phase 04 reached a messaging app instead of Lumora. That must never happen again.
 
 ## Before any interaction
@@ -57,3 +59,9 @@ The suite never opens the system picker, the gallery, or the share sheet. Those 
 ## Phase 07 Product Studio checks (pending)
 
 No device run has covered Product Studio. When a dedicated or idle device is available and the person confirms, verify by hand inside Lumora only: brush feel and pinch zoom on the mask, a background photo picked through the system picker from a test album, autosave after force stop and reopen, PNG and JPEG export through Android's encoder, Save to gallery, the share sheet (the person chooses; nothing is sent automatically), and TalkBack on the workspace and export screens. Use the synthetic `product_alpha.png` fixture or project-owned images only.
+
+Phase 07Q still needs an authorized session. Include strokes 100–101, undo during long histories, repeated open/close and background replacement, cancellation, process recovery, TalkBack and measured peak memory. Keep personal gallery and sharing checks manual.
+
+### 07Q-H · Android product encoder
+
+After the safety preflight, use the pinned Flutter SDK to run `flutter test integration_test/product_export_test.dart -d <serial>` on an authorized Android target. This input-free check uses an embedded copy of the 64 × 48 synthetic product fixture and a unique private QA directory. It requests native PNG and JPEG encodes at 128 × 96, decodes the results and checks color, erase coverage, the translucent ring, black and white mattes, EXIF signature absence, unchanged source bytes and work-file cleanup. It does not exercise the picker, interactive editing, gallery or sharing. Run the Phase 06 suite separately. Record device, OS, memory, build mode and results before closing the gate.

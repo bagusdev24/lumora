@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:ui' as ui;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +8,7 @@ import 'package:lumora/processing/pixel_renderer.dart';
 import 'package:lumora/product/product_composition.dart';
 import 'package:lumora/product/product_edit.dart';
 import 'package:lumora/product/product_mask.dart';
+import 'package:lumora/product/product_preview.dart';
 import 'package:lumora/product/product_render.dart';
 import 'package:lumora/product/product_segmentation.dart';
 
@@ -30,6 +33,52 @@ RgbaBuffer _disc(int size, {int edgeAlpha = 255}) {
 }
 
 void main() {
+  test(
+    'only the latest queued mask is published across repeated sessions',
+    () async {
+      for (var i = 0; i < 4; i++) {
+        final controller = ProductPreviewController(
+          foreground: _disc(24, edgeAlpha: 128),
+          backgroundFile: (_) => null,
+        );
+        final mask = MaskDocument(initialCoverage());
+        final erased = mask.apply(
+          MaskStroke(
+            mode: MaskBrushMode.erase,
+            points: const [MaskPoint(0.5, 0.5)],
+            radius: 0.35,
+            hardness: 0.5,
+          ),
+        );
+        final done = Completer<void>();
+        var publications = 0;
+        controller.addListener(() {
+          if (controller.cutout != null) publications++;
+          if (!controller.pending && !done.isCompleted) done.complete();
+        });
+        try {
+          for (var n = 0; n < 20; n++) {
+            controller.request(
+              ProductEdit.initial,
+              n.isOdd ? erased : mask,
+              cutout: true,
+            );
+          }
+          await done.future.timeout(const Duration(seconds: 10));
+          expect(controller.failed, isFalse);
+          expect(publications, 1);
+          final pixels = await controller.cutout!.toByteData(
+            format: ui.ImageByteFormat.rawStraightRgba,
+          );
+          expect(pixels!.getUint8((12 * 24 + 12) * 4 + 3), 0);
+          expect(pixels.getUint8((12 * 24 + 2) * 4 + 3), 128);
+        } finally {
+          controller.dispose();
+        }
+      }
+    },
+  );
+
   test('source alpha is applied once, not multiplied by itself', () {
     final source = RgbaBuffer(1, 1, Uint8List.fromList([255, 0, 0, 128]));
     final out = renderProduct(

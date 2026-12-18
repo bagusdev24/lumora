@@ -26,6 +26,27 @@ RgbaBuffer renderProduct({
   RgbaBuffer? backgroundImage,
   bool includeBackground = true,
 }) {
+  return composeMaskedProduct(
+    foreground: foreground,
+    coverage: mask.render(foreground.width, foreground.height),
+    edit: edit,
+    canvasWidth: canvasWidth,
+    canvasHeight: canvasHeight,
+    backgroundImage: backgroundImage,
+    includeBackground: includeBackground,
+  );
+}
+
+/// Shared composition stage for freshly rasterized and cached coverage.
+RgbaBuffer composeMaskedProduct({
+  required RgbaBuffer foreground,
+  required Uint8List coverage,
+  required ProductEdit edit,
+  required int canvasWidth,
+  required int canvasHeight,
+  RgbaBuffer? backgroundImage,
+  bool includeBackground = true,
+}) {
   var subject = foreground;
   final renderer = PixelRenderer(edit.foregroundRecipe);
   if (!renderer.isIdentity) {
@@ -39,7 +60,7 @@ RgbaBuffer renderProduct({
   }
   return composeProduct(
     foreground: subject,
-    mask: mask.render(foreground.width, foreground.height),
+    mask: coverage,
     canvasWidth: canvasWidth,
     canvasHeight: canvasHeight,
     background: includeBackground

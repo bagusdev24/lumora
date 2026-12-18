@@ -2,6 +2,7 @@
 /// are kept separately so history never duplicates a full-sized mask.
 library;
 
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -102,7 +103,7 @@ class MaskDocument {
         (workingWidth != null &&
             (workingWidth! <= 0 ||
                 workingHeight! <= 0 ||
-                workingWidth! * workingHeight! > maxWorkingPixels))) {
+                workingWidth! > maxWorkingPixels ~/ workingHeight!))) {
       throw ArgumentError('Invalid mask working size');
     }
   }
@@ -174,18 +175,29 @@ class MaskDocument {
   /// own pixel dimensions without replaying an edit made on a preview bitmap.
   /// Each stroke only visits the pixels inside its padded bounds.
   Uint8List render(int width, int height) {
-    if (width <= 0 || height <= 0 || width * height > 25 * 1000 * 1000) {
+    return _bytes(_raster(width, height, null, 0));
+  }
+
+  Float64List _raster(
+    int width,
+    int height,
+    Float64List? checkpoint,
+    int skip,
+  ) {
+    if (width <= 0 || height <= 0 || width > 25000000 ~/ height) {
       throw ArgumentError('Invalid output mask dimensions');
     }
-    final restore = _sampleAll(original, width, height);
-    final start = base == null ? restore : _sampleAll(base!, width, height);
-    final active = _strokes.take(_cursor).toList(growable: false);
+    final active = _strokes.skip(skip).take(_cursor - skip);
     if (active.isEmpty) {
-      return Uint8List.fromList([
-        for (final v in start) v.round().clamp(0, 255),
-      ]);
+      return checkpoint ?? _sampleAll(base ?? original, width, height);
     }
-    final alpha = Float64List.fromList(start);
+    final restore = _sampleAll(original, width, height);
+    final alpha =
+        checkpoint ??
+        (base == null
+            ? Float64List.fromList(restore)
+            : _sampleAll(base!, width, height));
+
     final shorter = math.min(width, height);
     final aspectX = width / shorter;
     final aspectY = height / shorter;
@@ -281,7 +293,11 @@ class MaskDocument {
         }
       }
     }
-    final result = Uint8List(width * height);
+    return alpha;
+  }
+
+  static Uint8List _bytes(Float64List alpha) {
+    final result = Uint8List(alpha.length);
     for (var i = 0; i < result.length; i++) {
       final v = alpha[i].round();
       result[i] = v < 0 ? 0 : (v > 255 ? 255 : v);
@@ -302,5 +318,50 @@ class MaskDocument {
       }
     }
     return values;
+  }
+}
+
+/// One unrounded coverage checkpoint per preview controller. Isolate.run
+/// copies the seed into the worker, so a failed render cannot mutate it.
+class MaskPreviewCache {
+  MaskDocument? _previous;
+  Float64List? _values;
+  int _width = 0, _height = 0;
+
+  bool _extends(MaskDocument doc) {
+    final old = _previous;
+    if (old == null ||
+        old.original != doc.original ||
+        old.base != doc.base ||
+        old._cursor > doc._cursor) {
+      return false;
+    }
+    for (var i = 0; i < old._cursor; i++) {
+      if (!identical(old._strokes[i], doc._strokes[i])) return false;
+    }
+    return true;
+  }
+
+  Future<T> render<T>(
+    MaskDocument doc,
+    int width,
+    int height,
+    T Function(Uint8List) process,
+  ) async {
+    if (width <= 0 || height <= 0 || width > 1024 || height > 1024) {
+      throw ArgumentError('Invalid preview size');
+    }
+    final reuse = width == _width && height == _height && _extends(doc);
+    final seed = reuse ? _values : null;
+    final skip = reuse ? _previous!._cursor : 0;
+    final (values, result) = await Isolate.run(() {
+      final raster = doc._raster(width, height, seed, skip);
+      return (raster, process(MaskDocument._bytes(raster)));
+    });
+    _previous = doc;
+    _width = width;
+    _height = height;
+    _values = values;
+    return result;
   }
 }

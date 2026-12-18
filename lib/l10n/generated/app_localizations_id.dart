@@ -1217,7 +1217,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get adjHighlights => 'Sorotan';
 
   @override
-  String get adjShadows => 'Bayangan';
+  String get adjShadows => 'Area gelap';
 
   @override
   String get adjWhites => 'Putih';
@@ -2114,7 +2114,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get productToolTransform => 'Posisi';
 
   @override
-  String get productToolShadow => 'Bayangan';
+  String get productToolShadow => 'Bayangan produk';
 
   @override
   String get productToolAdjust => 'Sesuaikan';
@@ -2299,7 +2299,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get productShadowNote =>
-      'Bayangan datar dari garis luar produk. Ini tidak meniru pencahayaan nyata.';
+      'Bayangan produk mengikuti garis luar objek. Ini tidak meniru pencahayaan nyata.';
 
   @override
   String get productAdjustNote =>
@@ -2421,4 +2421,118 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studioProductBadge => 'Produk';
+
+  @override
+  String get designIntro =>
+      'Mulai dengan foto, susun lapisan, lalu ekspor PNG di perangkat ini.';
+
+  @override
+  String get designSize => 'Ukuran kanvas';
+
+  @override
+  String get designText => 'Tambah teks';
+
+  @override
+  String get designEdit => 'Edit teks';
+
+  @override
+  String get designShape => 'Tambah persegi panjang';
+
+  @override
+  String get designImage => 'Tambah gambar';
+
+  @override
+  String get designLayers => 'Lapisan';
+
+  @override
+  String get designUp => 'Majukan';
+
+  @override
+  String get designDown => 'Mundurkan';
+
+  @override
+  String get designPan => 'Geser dan perbesar';
+
+  @override
+  String get designMove => 'Geser lapisan';
+
+  @override
+  String get designBrand => 'Kit Merek';
+
+  @override
+  String get designCreate => 'Merek baru';
+
+  @override
+  String get designName => 'Nama merek';
+
+  @override
+  String get designColors =>
+      'Palet (2–8 warna heksadesimal, pisahkan dengan spasi)';
+
+  @override
+  String get designBold => 'Tebal';
+
+  @override
+  String get designPrimary => 'Logo utama';
+
+  @override
+  String get designSecondary => 'Logo kedua';
+
+  @override
+  String get designAssets => 'Aset merek';
+
+  @override
+  String get designLimit =>
+      'Gunakan gambar maksimal 1024 × 1024 dan 512 KB dalam format PNG.';
+
+  @override
+  String get designApply => 'Terapkan gaya';
+
+  @override
+  String get designInvalid => 'Periksa nama, warna, dan batas gambar.';
+
+  @override
+  String get designFailure => 'Tindakan gagal. Coba lagi.';
+
+  @override
+  String get designRemove =>
+      'Hapus merek ini? Desain tersimpan tetap memakai gaya sebelumnya.';
+
+  @override
+  String get designMax =>
+      'Halaman ini mendukung 32 lapisan termasuk maksimal 6 gambar tersemat.';
+
+  @override
+  String get designEmpty => 'Belum ada lapisan';
+
+  @override
+  String get designLeave => 'Keluar tanpa menyimpan perubahan?';
+
+  @override
+  String get designCaption => 'Teks';
+
+  @override
+  String get designRectangle => 'Persegi panjang';
+
+  @override
+  String get designPhoto => 'Foto';
+
+  @override
+  String get designAsset => 'Gambar';
+
+  @override
+  String get designPaletteHint =>
+      'Warna pertama untuk latar, kedua untuk teks, terakhir untuk bentuk.';
+
+  @override
+  String get designEditBrand => 'Edit merek';
+
+  @override
+  String get designAddAsset => 'Tambah aset merek';
+
+  @override
+  String get designWidth => 'Lebar';
+
+  @override
+  String get designHeight => 'Tinggi';
 }

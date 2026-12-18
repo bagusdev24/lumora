@@ -21,6 +21,7 @@ import '../product/product_mask.dart';
 import '../product/product_mask_store.dart';
 import '../product/product_segmentation.dart';
 import '../product/product_workspace_screen.dart';
+import '../design/social_workspace.dart';
 import '../workspace/workspace_screen.dart';
 import 'project_library.dart';
 import 'project_model.dart';
@@ -29,7 +30,11 @@ import 'project_store.dart';
 
 /// Opens a saved project in the editor. Its private source is decoded and
 /// checked against the saved dimensions before the editor opens.
-Future<bool> openProject(BuildContext context, Project project) async {
+Future<bool> openProject(
+  BuildContext context,
+  Project project, {
+  bool exportDesign = false,
+}) async {
   final services = ProjectServices.read(context);
   final library = services?.notifier;
   if (library == null) return false;
@@ -97,7 +102,13 @@ Future<bool> openProject(BuildContext context, Project project) async {
     navigator.push(
       exportRoute<void>(
         navigator.context,
-        (_) => project.studio == ProjectStudio.product
+        (_) => project.design != null
+            ? SocialWorkspace(
+                media: media,
+                project: project,
+                exportOnOpen: exportDesign,
+              )
+            : project.studio == ProjectStudio.product
             ? ProductWorkspaceScreen(media: media, project: project, mask: mask)
             : CreativeWorkspaceScreen(media: media, project: project),
       ),
@@ -110,15 +121,20 @@ Future<bool> openProject(BuildContext context, Project project) async {
   }
 }
 
-void openProjectExport(BuildContext context, Project project) =>
-    Navigator.of(context, rootNavigator: true).push(
-      exportRoute<void>(
-        context,
-        (_) => project.studio == ProjectStudio.product
-            ? ProductExportScreen(projectId: project.id)
-            : ExportScreen(projectId: project.id),
-      ),
-    );
+void openProjectExport(BuildContext context, Project project) {
+  if (project.design != null) {
+    openProject(context, project, exportDesign: true);
+    return;
+  }
+  Navigator.of(context, rootNavigator: true).push(
+    exportRoute<void>(
+      context,
+      (_) => project.studio == ProjectStudio.product
+          ? ProductExportScreen(projectId: project.id)
+          : ExportScreen(projectId: project.id),
+    ),
+  );
+}
 
 void openProjectStorage(BuildContext context) =>
     openDiscovery(context, (_) => const ProjectStorageScreen());
@@ -206,7 +222,9 @@ class _ProjectCard extends StatelessWidget {
     final status = missing
         ? copy.projectSourceMissing
         : _editedLabel(project, context);
-    final subtitle = project.studio == ProjectStudio.product
+    final subtitle = project.design != null
+        ? '${copy.socialShortcut} · $status'
+        : project.studio == ProjectStudio.product
         ? '${copy.studioProductBadge} · $status'
         : status;
     final text = Column(

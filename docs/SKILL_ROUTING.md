@@ -27,3 +27,7 @@ Phase 06 session (2026-12-15, Claude Code handover): `superpowers:test-driven-de
 Phase 07 session (2026-12-15, Codex handover): `mattpocock-skills:research` guided primary-source model and runtime investigation; `mattpocock-skills:tdd` guided red/green tests for the mask, composition, templates, and mask files. Current PyTorch, ONNX Runtime, and Pillow APIs were checked through Context7 before writing the host PoC. No UI design skill has been applied yet because no Product Studio screen is implemented. No device skill or automation has run.
 
 Phase 07 continuation (2026-12-16, Claude Code): `superpowers:test-driven-development` guided red/green tests for every new domain behavior and each defect found in review (stale thumbnails, the export preview, the library studio label). `frontend-design:frontend-design` guided the workspace, panels, and export layouts within the Glacier Blue system. The final gate (format, analyze, tests, builds, APK inspection) was run directly; no separate verification skill was invoked. No device skill or automation ran.
+
+Phase 07Q used `ecc:flutter-dart-code-review` and `ecc:accessibility` for targeted review, with project-specific pixel and layout tests.
+
+Phase 07Q-H and 08 used Flutter integration-test guidance, Matt Pocock TDD, ECC design direction, coding standards and Flutter review, and Flutter architecture guidance. Public UX references were checked with web search after reviewing the ECC research workflow. Archify was inspected only. No architecture diagram was needed.

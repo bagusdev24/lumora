@@ -20,3 +20,5 @@ A Phase 04 ADB sequence sent test text into a messaging app. Follow [device QA](
 - Never interact with messaging, email, social, or banking apps, personal photos or documents, notifications, or contacts. Never change system settings, including navigation mode, without approval.
 - Prefer widget and Flutter integration tests over global ADB input. If safety cannot be guaranteed, run those tests only and request manual runtime verification.
 - Do not start device runs while a personal phone is in use (another app in the foreground). Never automate Save to gallery or the share sheet on a personal device; request manual verification.
+
+For Product Studio changes, preserve pixel parity between cached previews and full mask replay. See [Phase 07Q](docs/PROGRESS.md#phase-07q).

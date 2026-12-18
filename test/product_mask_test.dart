@@ -7,6 +7,48 @@ import 'package:lumora/product/product_mask.dart';
 void main() {
   _boundedRasterTests();
   test(
+    'preview coverage matches replay across branches, consolidation and resize',
+    () async {
+      final cache = MaskPreviewCache();
+      var doc = MaskDocument(
+        ProductMask(2, 1, Uint8List.fromList([120, 255])),
+        workingWidth: 32,
+        workingHeight: 24,
+      );
+      Future<void> check(MaskDocument mask, [int width = 31]) async {
+        final result = await cache.render(mask, width, 23, (bytes) => bytes);
+        expect(result, mask.render(width, 23));
+        result.fillRange(0, result.length, 0);
+      }
+
+      for (var i = 0; i < 105; i++) {
+        doc = doc.apply(
+          MaskStroke(
+            mode: MaskBrushMode.values[i % 2],
+            points: [MaskPoint(i / 105, 0.43)],
+            radius: 0.3,
+            hardness: 0.4,
+          ),
+        );
+        if (i < 5 || i >= 98) await check(doc);
+      }
+      await check(doc.undo());
+      await check(doc.undo().redo());
+      await check(doc, 17);
+      await check(doc.reset());
+      await check(
+        MaskDocument(
+          ProductMask(1, 1, Uint8List.fromList([27])),
+          strokes: doc.activeStrokes,
+        ),
+      );
+    },
+  );
+  test('oversized render axes cannot overflow the pixel limit', () {
+    final doc = MaskDocument(ProductMask(1, 1, Uint8List(1)));
+    expect(() => doc.render(1 << 62, 4), throwsArgumentError);
+  });
+  test(
     'an erase stroke changes output alpha and undo restores the AI mask',
     () {
       final original = ProductMask(

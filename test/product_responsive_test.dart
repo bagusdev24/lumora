@@ -65,7 +65,13 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
+  test('Indonesian distinguishes tonal shadows from product shadow', () {
+    final copy = lookupAppLocalizations(const Locale('id'));
+    expect(copy.adjShadows, 'Area gelap');
+    expect(copy.productToolShadow, 'Bayangan produk');
+  });
   const cases = [
+    (Size(320, 520), 'id', 'light'),
     (Size(320, 640), 'en', 'light'),
     (Size(360, 740), 'en', 'light'),
     (Size(393, 852), 'id', 'dark'),
@@ -102,6 +108,19 @@ void main() {
         await _settle(tester, find.text(copy.openWorkspace));
         await _tap(tester, find.text(copy.openWorkspace));
         await _settle(tester, find.byType(ProductMaskCanvas));
+        final canvas = tester.getRect(find.byType(ProductMaskCanvas));
+        expect(canvas.height, greaterThan(0));
+        for (final icon in [
+          Icons.compare,
+          Icons.zoom_in,
+          Icons.zoom_out,
+          Icons.fit_screen,
+        ]) {
+          expect(
+            canvas.overlaps(tester.getRect(find.byIcon(icon).first)),
+            isFalse,
+          );
+        }
         expect(tester.takeException(), isNull);
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));

@@ -16,3 +16,26 @@
 | 12 | Advanced on-device AI, optimization, and release |
 
 See [progress](PROGRESS.md) for implementation and runtime verification. Phase 04 delivered photo import, the workspace foundation, and geometry editing. Phase 05 delivered the local preset engine, Light, Color, and Effects adjustments, compare, histogram, Auto Enhance, and custom presets on the same session and geometry model. Sharpening and noise reduction (Detail) and device performance profiling carry forward. Phase 06 delivered local projects with autosave and recovery, the project library, full-resolution JPEG and PNG export through the same `RenderRecipe` contract, social sizes, Save to gallery, and the Android share sheet. Its Android runtime checks carry forward. Phase 07 delivers a manual Product Studio: brush-based background removal, backgrounds, position, shadow, product-only adjustments, 12 templates, product projects, and full-resolution export. Automatic background removal stays disabled until a model's commercial license is resolved, and Android runtime checks carry forward.
+
+Phase 07Q host stabilization is complete. Android remains PENDING_MANUAL_QA under the [manual checklist](MANUAL_ANDROID_QA.md). The owner authorized Phase 08 to proceed independently. Model distribution remains blocked.
+
+## Phase 08 · Social Media Studio
+
+| Step | Deliverable |
+| --- | --- |
+| 08A | Normalized design document, layer order, history and shared canvas renderer |
+| 08B | Local Brand Kit profiles, colors, typography, logos and assets |
+| 08C | Post and Story import, layer selection and viewport gestures |
+| 08D | Editable text, photo and shape layers, background and transforms |
+| 08E | Save, reopen and duplicate using the project library |
+| 08F | Full-size PNG, export history and result screen |
+| 08G | Apply brand snapshots and manage profiles from the editor |
+| 08H | Portrait and YouTube thumbnail formats |
+| 08I | Layer arrangement and precise controls |
+| 08J | Responsive layout, accessibility and bilingual copy |
+| 08K | Offline regression, storage and rendering review |
+| 08L | Manual Android verification and handover |
+
+Deliver the Post and Story workflow through export before expanding formats. Keep the design engine independent of studio navigation.
+
+08A–I have an early-access implementation. 08J–K have focused host evidence for Post and Story. Remaining coverage includes the extra formats and Android runtime. 08L is PENDING_MANUAL_QA. See [progress](PROGRESS.md#phase-08--social-media-studio-early-access).

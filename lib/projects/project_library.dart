@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../design/design_document.dart';
 import '../product/product_edit.dart';
 import '../product/product_mask.dart';
 import '../product/product_segmentation.dart';
@@ -155,12 +156,14 @@ class ProjectLibrary extends ChangeNotifier {
     required ProjectSource source,
     required String title,
     required EditState edit,
+    DesignDocument? design,
   }) async {
     final project = await _required.create(
       sourceFile: sourceFile,
       source: source,
       title: cleanProjectTitle(title),
       edit: edit,
+      design: design,
     );
     _put(project);
     return project;

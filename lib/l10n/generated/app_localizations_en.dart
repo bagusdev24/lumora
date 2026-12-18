@@ -2419,4 +2419,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioProductBadge => 'Product';
+
+  @override
+  String get designIntro =>
+      'Start with a photo, arrange layers and export a PNG on this device.';
+
+  @override
+  String get designSize => 'Canvas size';
+
+  @override
+  String get designText => 'Add text';
+
+  @override
+  String get designEdit => 'Edit text';
+
+  @override
+  String get designShape => 'Add rectangle';
+
+  @override
+  String get designImage => 'Add image';
+
+  @override
+  String get designLayers => 'Layers';
+
+  @override
+  String get designUp => 'Bring forward';
+
+  @override
+  String get designDown => 'Send backward';
+
+  @override
+  String get designPan => 'Pan and zoom';
+
+  @override
+  String get designMove => 'Move layer';
+
+  @override
+  String get designBrand => 'Brand Kit';
+
+  @override
+  String get designCreate => 'New brand';
+
+  @override
+  String get designName => 'Brand name';
+
+  @override
+  String get designColors => 'Palette (2–8 hex colors, separated by spaces)';
+
+  @override
+  String get designBold => 'Bold';
+
+  @override
+  String get designPrimary => 'Primary logo';
+
+  @override
+  String get designSecondary => 'Secondary logo';
+
+  @override
+  String get designAssets => 'Brand assets';
+
+  @override
+  String get designLimit => 'Use an image up to 1024 × 1024 and 512 KB as PNG.';
+
+  @override
+  String get designApply => 'Apply style';
+
+  @override
+  String get designInvalid => 'Check the name, colors and image limits.';
+
+  @override
+  String get designFailure => 'Could not complete this action. Try again.';
+
+  @override
+  String get designRemove =>
+      'Delete this brand? Saved designs will keep their style.';
+
+  @override
+  String get designMax =>
+      'This page supports 32 layers including up to 6 embedded images.';
+
+  @override
+  String get designEmpty => 'No layers yet';
+
+  @override
+  String get designLeave => 'Leave without saving your changes?';
+
+  @override
+  String get designCaption => 'Text';
+
+  @override
+  String get designRectangle => 'Rectangle';
+
+  @override
+  String get designPhoto => 'Photo';
+
+  @override
+  String get designAsset => 'Image';
+
+  @override
+  String get designPaletteHint =>
+      'First color for background, second for text, last for shapes.';
+
+  @override
+  String get designEditBrand => 'Edit brand';
+
+  @override
+  String get designAddAsset => 'Add brand asset';
+
+  @override
+  String get designWidth => 'Width';
+
+  @override
+  String get designHeight => 'Height';
 }

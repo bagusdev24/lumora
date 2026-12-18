@@ -99,6 +99,15 @@ void main() {
           StudioCapability.socialSharing,
         });
         expect(studio.supports(StudioCapability.detailProcessing), isFalse);
+      } else if (studio.id == StudioId.social) {
+        expect(studio.availability, StudioAvailability.earlyAccess);
+        expect(studio.capabilities, {
+          StudioCapability.mediaImport,
+          StudioCapability.mediaPreview,
+          StudioCapability.layeredDesign,
+          StudioCapability.projectPersistence,
+          StudioCapability.export,
+        });
       } else if (studio.id == StudioId.product) {
         // Phase 07: the manual workflow only. Automatic segmentation is not
         // a capability, and Android runtime checks are still pending.

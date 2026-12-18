@@ -3,6 +3,8 @@
 /// and brush settings. Independent of widgets and storage.
 library;
 
+import 'dart:isolate';
+
 import 'package:flutter/foundation.dart';
 
 import 'product_edit.dart';
@@ -131,6 +133,30 @@ class ProductSession extends ChangeNotifier {
 
   void commit(ProductEdit edit, ProductOperation operation) =>
       _push(committed.copyWith(edit: edit), operation);
+
+  bool _disposed = false;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  /// Flatten the oldest strokes off the UI isolate at the history boundary.
+  Future<bool> consolidateStroke(MaskStroke stroke) async {
+    final before = committed;
+    final mask = before.mask;
+    try {
+      final next = await Isolate.run(() => mask.apply(stroke));
+      if (_disposed || !identical(before, committed)) return false;
+      historyFull = false;
+      _push(before.copyWith(mask: next), ProductOperation.mask);
+      return true;
+    } on Object catch (error) {
+      debugPrint('Lumora: mask consolidation failed: ${error.runtimeType}');
+      return false;
+    }
+  }
 
   /// Returns false when the stroke was refused because history is full.
   bool addStroke(MaskStroke stroke) {

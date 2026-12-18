@@ -159,3 +159,19 @@ Product manifests are schema 2 with `studio: product` and a `product` object: th
 ## 2026-12-16 · One render contract for preview, thumbnails, and export
 
 `renderProduct` produces every product image: the workspace preview (720 px), template previews (240 px), the export preview (1,280 px), project thumbnails, and the export. The export decodes the original only at the drawn size, renders the mask at output resolution in the existing worker isolate, and encodes through the Phase 06 platform encoder, gallery, and share path. JPEG flattens transparency onto a chosen white or black.
+
+## Phase 07Q · Interactive coverage
+
+Keep one Float64 checkpoint per preview controller, up to 1024² samples (8 MiB plus transient worker copies). Rounding only at output preserves soft brush edges. Reuse requires matching dimensions, original, consolidated base and identical applied stroke prefix. Undo, branching before that prefix, consolidation and reload replay as needed. Reset cannot reuse a longer prefix. Source alpha enters once during cutout or composition (source alpha × coverage / 255). Export and persistence remain independent of this cache. The workspace blocks input during worker consolidation and rejects stale commits.
+
+07Q-H keeps the single preview checkpoint until Android undo latency and retained memory are measured. No new cache policy follows from host timing alone.
+
+**Current owner decision · PENDING_MANUAL_QA.** Follow the [manual checklist](MANUAL_ANDROID_QA.md). No personal device ADB access or emulator downloads. Automated device instructions are deferred. Phase 08 may proceed independently.
+
+## Phase 08 · Mobile design references
+
+- [Canva Brand Kits](https://www.canva.com/help/using-brand-templates/) group logos, colors and type. Keep the brand switcher close to the selected design and store resolved styles with the page.
+- [Adobe Express mobile styles](https://helpx.adobe.com/in/express/mobile/add-images-and-visuals/apply-styles.html) apply coordinated colors and fonts. Make style application one undoable action and keep logo insertion explicit.
+- [Procreate Pocket transforms](https://help.procreate.com/pocket/handbook/4.0/transform/transform-interface-gestures) group transform actions and support precision changes. Keep viewport movement separate from layer movement. Commit one history entry per gesture.
+
+Use original Glacier Blue controls, project-owned fixtures and local Plus Jakarta Sans. Keep normalized page geometry independent of viewport scale and paint selection outside exported pixels.

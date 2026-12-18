@@ -44,3 +44,11 @@ Self-review by the implementing agent of the product project, mask, background, 
 | Privacy | Product editing, previews, thumbnails, and export run on the device. No network call, upload, analytics, or watermark is added. Logs record error types only. |
 
 Residual risk: Product Studio has not run on Android, so file-system behavior under process death and low memory is verified on the host only.
+
+## Phase 07Q review
+
+Mask working and raster dimensions use division before allocation to avoid integer multiplication overflow. Preview caches reject axes above 1024. Reviewed project IDs, linked mask rejection, revision-before-manifest writes, owned export paths, MediaStore pending publication and temporary read grants. No dependency or permission changes. Native runtime, concurrent filesystem changes and low-memory behavior remain unverified. This was a source review and host regression run.
+
+07Q-H static review confirmed canonical export-root checks, a non-exported FileProvider scoped to cache exports and a read URI grant for sharing. Runtime recipient access and native metadata behavior remain unverified.
+
+Phase 08 uses a private brand directory with one randomized, atomically published JSON file per profile. Input names are stripped of unsafe formatting. Embedded brand assets contain PNG snapshots, never external paths. Size and PNG dimensions are checked before decoding. Design exports use an app-owned source, private temporary files and the existing read-only share flow. No new permissions, network services, models or packages were added. Manual device checks remain pending.
