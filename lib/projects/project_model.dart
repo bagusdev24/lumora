@@ -10,6 +10,7 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 
+import '../design/design_asset.dart' show isAssetRef;
 import '../design/design_document.dart';
 import '../export/export_format.dart';
 import '../media/media_model.dart';
@@ -24,7 +25,9 @@ import '../workspace/image_geometry.dart';
 /// Newest manifest schema this version reads. Photo projects are still written
 /// as schema 1, so earlier app versions keep opening them; schema 2 adds the
 /// product studio. Schema 3 stores layered social designs.
-const projectSchemaVersion = designExtendedSchemaVersion;
+/// Schema 5 keeps Social images as files next to the manifest.
+const projectSchemaVersion = designFileSchemaVersion;
+const designFileSchemaVersion = 5;
 const designSchemaVersion = 3;
 
 /// Social pages using anything the first release would drop or reject.
@@ -219,6 +222,27 @@ class ProductProjectData {
   int get hashCode => Object.hash(edit, maskFile, initialization);
 }
 
+/// What the project library shows about a Social page, read without keeping
+/// its layers or images in memory.
+@immutable
+class DesignOutline {
+  const DesignOutline({
+    required this.width,
+    required this.height,
+    required this.layers,
+    required this.embedded,
+  });
+  DesignOutline.of(DesignDocument page)
+    : width = page.size.width.round(),
+      height = page.size.height.round(),
+      layers = page.layers.length,
+      embedded = page.assets.any((a) => !isAssetRef(a));
+  final int width, height, layers;
+
+  /// Images still inside the manifest (schema 3 or 4, not yet upgraded).
+  final bool embedded;
+}
+
 @immutable
 class Project {
   const Project({
@@ -231,7 +255,10 @@ class Project {
     this.exports = const [],
     this.product,
     this.design,
-  });
+    DesignOutline? outline,
+    // Public name, private field: the outline is derived when a page is set.
+    // ignore: prefer_initializing_formals
+  }) : _outline = outline;
 
   static const maxTitleLength = 60;
   static const maxExportRecords = 20;
@@ -246,8 +273,30 @@ class Project {
   /// Present exactly for Product Studio projects.
   final ProductProjectData? product;
 
+  /// The whole page when loaded. The library keeps only [outline]; open a
+  /// project through [ProjectLibrary.openDesign] to read it.
   final DesignDocument? design;
-  ProjectStudio get studio => design != null
+  final DesignOutline? _outline;
+
+  /// Present exactly for Social projects.
+  DesignOutline? get outline =>
+      _outline ?? (design == null ? null : DesignOutline.of(design!));
+
+  /// A copy that keeps only the outline of its page.
+  Project withoutDesign() => design == null
+      ? this
+      : Project(
+          id: id,
+          title: title,
+          createdAt: createdAt,
+          updatedAt: updatedAt,
+          source: source,
+          edit: edit,
+          exports: exports,
+          outline: outline,
+        );
+
+  ProjectStudio get studio => outline != null
       ? ProjectStudio.social
       : product == null
       ? ProjectStudio.photo
@@ -274,6 +323,7 @@ class Project {
     exports: exports ?? this.exports,
     product: product,
     design: design ?? this.design,
+    outline: design == null ? _outline : null,
   );
 
   Project withProduct(ProductProjectData product) => Project(
@@ -291,10 +341,24 @@ class Project {
     exports: List.unmodifiable([record, ...exports].take(maxExportRecords)),
   );
 
+  /// Metadata fields only, for updating a manifest whose page is not loaded.
+  Map<String, Object?> toJsonWithoutDesign() => {
+    'title': title,
+    'updatedAt': updatedAt.toUtc().toIso8601String(),
+    'exports': [for (final e in exports) e.toJson()],
+  };
+
+  /// Throws for a Social project whose page is not loaded: writing it would
+  /// lose the page.
   Map<String, Object?> toJson() => {
-    if (design != null) 'design': design!.toJson(),
+    if (studio == ProjectStudio.social)
+      'design': (design ?? (throw StateError('Design not loaded'))).toJson(),
     'schemaVersion': design != null
-        ? (design!.extended ? designExtendedSchemaVersion : designSchemaVersion)
+        ? (design!.usesFiles
+              ? designFileSchemaVersion
+              : design!.extended
+              ? designExtendedSchemaVersion
+              : designSchemaVersion)
         : product == null
         ? photoSchemaVersion
         : productSchemaVersion,
@@ -310,19 +374,24 @@ class Project {
     if (product case final product?) 'product': product.toJson(),
   };
 
-  /// Parses an untrusted manifest. Throws [FormatException].
-  static Project fromJson(Object? data) {
+  /// Parses an untrusted manifest. Throws [FormatException]. With
+  /// [outlineOnly], a Social page is checked but only its outline is kept, and
+  /// embedded images are not decoded.
+  static Project fromJson(Object? data, {bool outlineOnly = false}) {
     final map = _map(data, 'project');
     final schema = map['schemaVersion'];
     if (schema != photoSchemaVersion &&
         schema != productSchemaVersion &&
         schema != designSchemaVersion &&
-        schema != designExtendedSchemaVersion) {
+        schema != designExtendedSchemaVersion &&
+        schema != designFileSchemaVersion) {
       throw const FormatException('Unsupported schema version');
     }
     final studio = _enum(ProjectStudio.values, map['studio']);
     final designSchema =
-        schema == designSchemaVersion || schema == designExtendedSchemaVersion;
+        schema == designSchemaVersion ||
+        schema == designExtendedSchemaVersion ||
+        schema == designFileSchemaVersion;
     if ((studio == ProjectStudio.social) != designSchema ||
         (studio == ProjectStudio.social) != map.containsKey('design')) {
       throw const FormatException('Design schema mismatch');
@@ -350,6 +419,16 @@ class Project {
     if (exports is! List || exports.length > maxExportRecords) {
       throw const FormatException('Invalid exports');
     }
+    DesignDocument? page;
+    if (studio == ProjectStudio.social) {
+      page = outlineOnly
+          ? readOutline(map['design'])
+          : DesignDocument.fromJson(map['design']);
+      // Earlier schemas only ever embedded images.
+      if (page.usesFiles && schema != designFileSchemaVersion) {
+        throw const FormatException('Asset files need schema 5');
+      }
+    }
     return Project(
       id: id,
       title: title,
@@ -358,9 +437,8 @@ class Project {
       source: ProjectSource.fromJson(map['source']),
       edit: editStateFromJson(map['edit']),
       exports: List.unmodifiable(exports.map(ExportRecord.fromJson)),
-      design: studio == ProjectStudio.social
-          ? DesignDocument.fromJson(map['design'])
-          : null,
+      design: outlineOnly ? null : page,
+      outline: outlineOnly && page != null ? DesignOutline.of(page) : null,
       product: studio == ProjectStudio.product
           ? ProductProjectData.fromJson(map['product'])
           : null,

@@ -8,29 +8,29 @@ import '../media/media_model.dart';
 import '../media/media_services.dart';
 import 'brand_kit.dart';
 import 'design_asset.dart';
+import 'design_assets.dart';
 import 'design_document.dart';
 import 'design_tools.dart';
 
+/// A brand image (embedded, small) or, with [vault], a layer image stored as
+/// the original file.
 Future<String?> pickDesignAsset(
   BuildContext context, {
-  bool layer = false,
+  AssetVault? vault,
 }) async {
+  final layer = vault != null;
   final c = AppLocalizations.of(context)!;
   final messenger = ScaffoldMessenger.of(context);
   ImportedMedia? media;
   try {
     media = await MediaServices.of(context)
         .importImage(MediaSource.photoPicker);
-    if (!layer) return await DesignAsset.snapshot(media.preview);
-    final data = await DesignAsset.fit(media.preview);
-    final (w, h) = DesignAsset.dimensions(data);
-    // Never shrink silently: say what the design actually keeps.
-    if (w < media.source.pixelWidth || h < media.source.pixelHeight) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(c.designImageStored(w, h))),
-      );
-    }
-    return data;
+    if (vault == null) return await DesignAsset.snapshot(media.preview);
+    // The original bytes are kept; anything the importer accepts fits.
+    return await vault.adoptFile(
+      File(media.source.internalPath),
+      preview: media.preview,
+    );
   } on MediaImportException catch (e) {
     if (e.error != MediaImportError.cancelled) {
       messenger.showSnackBar(SnackBar(content: Text(c.designFailure)));
@@ -46,8 +46,8 @@ Future<String?> pickDesignAsset(
 }
 
 /// Like [pickDesignAsset], sized for a layer or background instead of a logo.
-Future<String?> pickLayerImage(BuildContext context) =>
-    pickDesignAsset(context, layer: true);
+Future<String?> pickLayerImage(BuildContext context, AssetVault vault) =>
+    pickDesignAsset(context, vault: vault);
 
 Future<void> showBrands(
   BuildContext context,

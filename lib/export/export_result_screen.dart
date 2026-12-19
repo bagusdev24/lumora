@@ -50,14 +50,32 @@ class _ExportResultScreenState extends State<ExportResultScreen> {
   Future<void> _useInSocial() async {
     setState(() => _transferring = true);
     final copy = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
     await startDesign(
       context,
-      () => designFromImage(
+      (vault) => designFromImage(
         widget.result.file,
-        onReduced: (width, height) => messenger.showSnackBar(
-          SnackBar(content: Text(copy.designImageStored(width, height))),
-        ),
+        vault,
+        // Larger than a design keeps: the person decides, with the sizes.
+        confirmReduced: (w, h, kw, kh) async =>
+            mounted &&
+            await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: Text(copy.designReduceTitle),
+                    content: Text(copy.designReduceBody(w, h, kw, kh)),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx, false),
+                        child: Text(copy.cancelAction),
+                      ),
+                      FilledButton(
+                        onPressed: () => Navigator.pop(ctx, true),
+                        child: Text(copy.designReduceAction),
+                      ),
+                    ],
+                  ),
+                ) ==
+                true,
       ),
     );
     if (mounted) setState(() => _transferring = false);

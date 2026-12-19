@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import '../media/media_import.dart';
 import '../projects/project_library.dart';
 import '../projects/project_model.dart';
+import 'design_assets.dart';
 import 'design_document.dart';
 import 'design_project.dart';
 
@@ -16,6 +17,7 @@ class DesignAutosaver extends ChangeNotifier {
     required this.library,
     required this.media,
     required DesignDocument initial,
+    this.vault,
     Project? project,
     this.debounce = const Duration(milliseconds: 1200),
     this.thumbnail,
@@ -28,6 +30,7 @@ class DesignAutosaver extends ChangeNotifier {
 
   final ProjectLibrary library;
   final ImportedMedia media;
+  final AssetVault? vault;
   final Duration debounce;
   final Future<Uint8List> Function(DesignDocument page)? thumbnail;
 
@@ -70,7 +73,13 @@ class DesignAutosaver extends ChangeNotifier {
       final page = _wanted!;
       try {
         final first = _project == null;
-        _project = await saveDesign(library, media, _project, page);
+        _project = await saveDesign(
+          library,
+          media,
+          _project,
+          page,
+          vault: vault,
+        );
         if (first) {
           await library.markEditing(_project!.id, editing: true);
         }
@@ -95,16 +104,39 @@ class DesignAutosaver extends ChangeNotifier {
     return true;
   }
 
-  /// Clears the recovery marker after a normal close.
+  /// Clears the recovery marker after a normal close and removes image files
+  /// only the closed session's undo history used.
   Future<void> end() async {
     _timer?.cancel();
     await _running;
     final id = _project?.id;
-    if (id == null) return;
+    if (id == null) {
+      // Never saved: the pending images belong to nobody.
+      final home = vault?.home;
+      // Most blank sessions never stored an image: skip the IO.
+      if (home != null &&
+          home.existsSync() &&
+          home.uri.pathSegments
+              .lastWhere((s) => s.isNotEmpty)
+              .startsWith('.pending-')) {
+        try {
+          await home.delete(recursive: true);
+        } on Object {
+          // Swept at the next launch.
+        }
+      }
+      return;
+    }
     try {
       await library.markEditing(id, editing: false);
     } on Object {
       // A stale marker only offers recovery for an already saved project.
+    }
+    if (failed) return;
+    try {
+      await library.removeUnreferencedAssets(id, keep: assetRefs(saved));
+    } on Object {
+      // Leftovers are retried at the next close.
     }
   }
 

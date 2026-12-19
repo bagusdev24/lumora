@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumora/design/design_autosave.dart';
+import 'package:lumora/design/design_assets.dart';
 import 'package:lumora/design/design_document.dart';
 import 'package:lumora/design/design_export.dart';
 import 'package:lumora/design/design_renderer.dart';
@@ -128,7 +129,10 @@ void main() {
       expect(projects.projectIds, hasLength(1));
       final store = ProjectStore(env.projectsRoot);
       var scan = await store.loadAll();
-      expect(scan.projects.single.design!.background, 0xff112233);
+      expect(
+        (await store.read(scan.projects.single.id)).design!.background,
+        0xff112233,
+      );
       expect(scan.editing, hasLength(1));
       await saver.end();
       scan = await store.loadAll();
@@ -165,8 +169,12 @@ void main() {
     release.complete(Uint8List.fromList([1]));
     await one;
     await two;
-    final scan = await ProjectStore(env.projectsRoot).loadAll();
-    expect(scan.projects.single.design!.background, 0xff445566);
+    final store = ProjectStore(env.projectsRoot);
+    final scan = await store.loadAll();
+    expect(
+      (await store.read(scan.projects.single.id)).design!.background,
+      0xff445566,
+    );
   });
 
   test(
@@ -176,7 +184,13 @@ void main() {
       addTearDown(() => temp.deleteSync(recursive: true));
       final copy = await File('test/fixtures/media/product_alpha.png')
           .copy('${temp.path}/cutout.png');
-      final doc = await designFromImage(copy);
+      final vault = AssetVault(Directory('${temp.path}/design'));
+      final doc = (await designFromImage(copy, vault))!;
+      // The design owns the original bytes, not a re-encoded copy.
+      expect(
+        vault.file(doc.layers.single.asset!).readAsBytesSync(),
+        copy.readAsBytesSync(),
+      );
       await copy.delete();
       final image = await DesignRenderer(
         doc.copyWith(transparent: true),

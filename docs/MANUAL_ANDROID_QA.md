@@ -93,3 +93,21 @@ Gunakan [APK ARM64 08b](../build/manual-08b/Lumora-08b-arm64.apk). Desain yang m
 | 08b.13 | Cubit untuk memperbesar lapisan, angkat satu jari, lalu geser | Lapisan tidak melompat |
 | 08b.14 | Tekan Kembali dua kali cepat saat desain belum tersimpan | Hanya editor yang tertutup |
 | 08b.15 | Buat 20+ desain berisi foto, tutup paksa, buka lagi | Catat lama buka daftar proyek dan crash bila ada |
+
+### Phase 08C · Penyimpanan dan memori
+
+Pakai APK 08C (`build/manual-08c/Lumora-08c-arm64.apk`). Untuk 08c.1, pasang 08C di atas APK 08b tanpa uninstall agar desain lama ikut. Semua kasus PENDING_MANUAL_QA.
+
+| ID | Langkah | Hasil yang diharapkan |
+| --- | --- | --- |
+| 08c.1 | Buka desain yang dibuat dengan APK 08b | Desain tampil sama; setelah ditutup dan dibuka lagi tetap sama; ukuran "Data editan" di Penyimpanan turun |
+| 08c.2 | Tambah foto kamera resolusi penuh (mis. 12 MP) sebagai lapisan, ekspor 2048 px | Tidak ada pesan pengecilan; hasil ekspor tajam; lembar ekspor tidak memperingatkan pembesaran |
+| 08c.3 | Tambah foto potret dari kamera (orientasi EXIF) | Foto tampil tegak di editor dan hasil ekspor |
+| 08c.4 | Tambah PNG transparan, ekspor PNG | Transparansi terjaga |
+| 08c.5 | Duplikat desain berfoto, hapus yang asli, buka duplikat | Duplikat utuh |
+| 08c.6 | Ekspor dari Foto → "Pakai di desain Social", hapus proyek Foto | Desain Social tetap utuh |
+| 08c.7 | Penyimpanan → "Hapus pratinjau", lalu buka desain | Pratinjau dibuat ulang; gambar desain tidak berkurang |
+| 08c.8 | Isi penyimpanan HP hampir penuh, buka desain lama 08b | Muncul pesan bahwa desain dibuka seperti sebelumnya; desain tetap bisa diedit |
+| 08c.9 | Buat 30+ desain berfoto, tutup paksa, buka aplikasi | Daftar proyek cepat terbuka; catat waktu, panas, dan crash |
+| 08c.10 | Desain dengan 12 foto besar: geser, ekspor 2048 px lima kali | Catat tersendat, panas, crash, atau pesan memori |
+| 08c.11 | Tutup paksa tepat setelah menambah foto, buka lagi | Proyek bisa dipulihkan atau foto tidak ada; tidak ada kotak abu-abu tanpa penjelasan |

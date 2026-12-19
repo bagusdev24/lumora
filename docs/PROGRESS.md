@@ -521,3 +521,55 @@ Host memory, desktop test engine, not Android:
 | 50 | 3359 | 339 → 576 |
 
 RSS before and after includes collector noise, so read the trend, not single values.
+
+## Phase 08C · Asset storage and memory · 2026-12-19 (Claude Code)
+
+Started at f37281e with 456 passing tests. Not committed. Phase 09 not started.
+
+| Step | State |
+| --- | --- |
+| 08C-A storage and memory audit | Baseline reproduced on the host |
+| 08C-B file-backed assets, schema 5 | HOST_VERIFIED |
+| 08C-C lazy upgrade of schema 3 and 4, recovery | HOST_VERIFIED |
+| 08C-D outline-only project library | HOST_VERIFIED |
+| 08C-E original-quality import, preview cache | HOST_VERIFIED |
+| 08C-F export decoding at drawn size, preflight | HOST_VERIFIED |
+| 08C-G ownership, cleanup, storage screen | HOST_VERIFIED |
+| 08C-H benchmarks, 23 new tests | Host only |
+| 08C-I visual QA, security self-review, builds, docs | Android PENDING_MANUAL_QA |
+
+Host library benchmark, `tool/profile_design_library.dart`, one process per scenario, Apple Silicon macOS, test engine (not AOT, not Android). Each design holds five 1024 px PNG images (about 1.6 MiB each). "Before" ran the same fixture on f37281e. Times vary between runs: the second 50-project run is in parentheses.
+
+| Projects | Scenario | loadAll ms | RSS growth over load MiB | Peak RSS MiB | Open one design ms |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 10 | before | 877 | +92.9 | 372.6 | 145 |
+| 50 | before | 4,180 | +332.1 | 609.8 | 146 |
+| 100 | before | 11,799 | +226.0 | 606.5 | 151 |
+| 10 | after, schema 3/4 not yet opened | 456 | −9.8 | 328.4 | 277 first, 112 after upgrade |
+| 50 | after, schema 3/4 not yet opened | 2,413 (1,730) | +6.9 (−31.5) | 301.1 (312.2) | 279 first, 111 after |
+| 100 | after, schema 3/4 not yet opened | 5,131 | −105.6 | 339.6 | 296 first, 118 after |
+| 10 | after, schema 5 | 43 | +0.7 | 216.6 | 114 |
+| 50 | after, schema 5 | 79 (70) | +1.0 (+0.7) | 226.3 (235.1) | 114 |
+| 100 | after, schema 5 | 93 | +10.4 | 221.4 | 113 |
+| 200 | after, schema 5 | 165 | +3.3 | 234.4 | 114 |
+
+Twelve library thumbnails (1024 px test images) decoded in 246–309 ms in every scenario; thumbnails were not changed. Negative growth is collector noise. Targets for 50 projects: load below 1 s and at least 70% less memory growth are met for schema 5 (79 ms, about 99% less growth). Designs still on schema 3 or 4 take 1.7–2.4 s until opened once.
+
+Host editor benchmark, `tool/profile_design_memory.dart`, twelve 2400 px original PNG images, portrait 1080 × 1350, second run after the review fixes:
+
+| Layers | Images | Previews cold / cached ms | Preview MiB | Full decode MiB | Export decode MiB 1350 / 2700 px | Render ms | Export ms 1350 / 2700 px |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 5 | 299 / 14 | 20.0 | 109.9 | 2.0 / 8.1 | 33 | 66 / 124 |
+| 12 | 12 | 698 / 27 | 48.0 | 263.7 | 4.9 / 19.3 | 45 | 129 / 240 |
+| 50 | 12 | 694 / 25 | 48.0 | 263.7 | 4.9 / 19.3 | 132 | 142 / 240 |
+| 100 | 12 | 720 / 25 | 48.0 | 263.7 | 4.9 / 19.3 | 70 | 153 / 246 |
+
+Twenty image layers are not supported (the limit stays 12). 200 edit, thumbnail and export cycles on a 50-layer design: RSS 415.5 MiB at start, 311.8–375.5 MiB from cycle 20 on, peak 438.0 MiB; no growth. Export left no work files.
+
+Decoder memory on the host: decoding a 6000 × 6000 image to 500 px raised peak RSS by 223 MiB for PNG and by 41 MiB for JPEG. The export preflight counts a whole original only for PNG and WebP.
+
+Review (`code-review`, medium) found four issues, all fixed with tests watched failing first: a failed first save deleted the only copies of the images; an image picked during the first save went to the wrong folder; transfers of exports above the PNG limit failed (now a confirmed smaller copy); the preflight over-counted JPEG decoding. Also found and fixed: an empty pending folder after the first save, and repeated save failures while an image is missing.
+
+Visual QA: 16 Flutter renders (ignored `build/social-08c/`), Indonesian light and English dark, 393 × 851: project library, upgraded legacy design, upgrade-postponed notice, missing-image banner and blocked export, export sheet with the image-inclusive memory estimate, storage screen with design images and previews. The banners and dialogs read clearly in both themes. Not captured: the smaller-copy dialog and image import on a device.
+
+Verification with the pinned SDK: format check, analyzer, 479 tests (456 before, 23 added), debug and split release builds and `git diff --check` exited 0. All APKs verify with the Android Debug certificate; do not distribute. The release APKs request only the dynamic receiver permission (the debug APK also has Flutter's `INTERNET`). The only archive name matching the exclusion patterns is AndroidX `annotation-experimental.version`; no ONNX, U²-Net, Python, key or integration-test entries. ARM64 21,597,829 bytes (f37281e 21,532,293), ARMv7 19,627,473, x86_64 22,964,653, debug 194,971,119. Manual package: `build/manual-08c/Lumora-08c-arm64.apk`, SHA-256 starting `822dc17ba673`.

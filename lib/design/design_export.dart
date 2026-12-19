@@ -9,6 +9,7 @@ import '../export/export_job.dart';
 import '../export/export_platform.dart';
 import '../projects/project_store.dart';
 import 'design_asset.dart';
+import 'design_assets.dart';
 import 'design_document.dart';
 import 'design_renderer.dart';
 
@@ -92,10 +93,7 @@ int upscaledImages(
     return factor > _upscaleTolerance;
   }
 
-  ui.Size stored(String asset) {
-    final (w, h) = DesignAsset.dimensions(asset);
-    return ui.Size(w.toDouble(), h.toDouble());
-  }
+  ui.Size stored(String asset) => AssetVault.sizeOf(asset);
 
   if (page.image case final image? when !page.transparent) {
     if (stretched(
@@ -126,7 +124,76 @@ int upscaledImages(
   return count;
 }
 
+/// Long edge to decode each visible image at for a [width] × [height] export:
+/// the size it is drawn at, never more than stored. Drawing a picture smaller
+/// discards the extra pixels anyway, so decoding them would only cost memory.
+Map<String, int> exportDecodeEdges(DesignDocument page, int width, int height) {
+  final sx = width / page.size.width;
+  final edges = <String, int>{};
+  void need(String key, double boxW, double boxH, ui.Rect? crop, LayerFit fit) {
+    final (w, h) = assetSize(key);
+    final cw = w * (crop?.width ?? 1), ch = h * (crop?.height ?? 1);
+    final x = boxW / cw, y = boxH / ch;
+    final factor = math.min(1.0, switch (fit) {
+      LayerFit.cover || LayerFit.fill => math.max(x, y),
+      LayerFit.contain => math.min(x, y),
+    });
+    final long = math.max(w, h);
+    // A little headroom keeps resampling from ever enlarging.
+    final edge = math.min(long, (long * factor).ceil() + 2);
+    edges[key] = math.max(edges[key] ?? 0, edge);
+  }
+
+  if (page.image case final image? when !page.transparent) {
+    need(
+      image,
+      width * page.imageScale,
+      height * page.imageScale,
+      null,
+      LayerFit.cover,
+    );
+  }
+  for (final l in page.layers) {
+    if (l.asset == null || !l.visible || l.opacity == 0) continue;
+    need(
+      l.asset!,
+      page.size.width * l.width * sx,
+      page.size.height * l.height * sx,
+      l.crop,
+      l.fit ?? LayerFit.contain,
+    );
+  }
+  return edges;
+}
+
+/// Memory an export of [page] needs, excluding the project photo: output
+/// buffers, each image at its decode size, and the largest original that is
+/// decoded whole before scaling.
+int designExportBytes(DesignDocument page, DesignExportSpec spec) {
+  final (width, height) = spec.dimensions(page);
+  var estimate = spec.estimatedBytes(page), largest = 0;
+  for (final MapEntry(key: asset, value: edge) in exportDecodeEdges(
+    page,
+    width,
+    height,
+  ).entries) {
+    final (w, h) = assetSize(asset);
+    final f = edge / math.max(w, h);
+    estimate += (w * f).ceil() * (h * f).ceil() * 4;
+    // PNG and WebP are decoded whole before scaling (JPEG scales while it
+    // decodes; measured on the host), so one such original is held at once.
+    if (edge < math.max(w, h) && !asset.endsWith('.jpg')) {
+      largest = math.max(largest, w * h * 4);
+    }
+  }
+  return estimate + largest;
+}
+
 /// Reopen the owned original for final output. Never encode a viewport capture.
+///
+/// Images are read from [vault] one at a time, each at the size it is drawn
+/// at ([exportDecodeEdges]). The memory preflight counts those images, the
+/// largest full-size decode and the output buffers.
 Future<ExportResult> exportDesign(
   DesignRenderer renderer,
   File source,
@@ -135,6 +202,7 @@ Future<ExportResult> exportDesign(
   DesignExportSpec spec = const DesignExportSpec(),
   ExportCancel? cancel,
   ValueChanged<double>? onProgress,
+  AssetVault? vault,
 }) async {
   final page = renderer.page;
   final (width, height) = spec.dimensions(page);
@@ -161,18 +229,10 @@ Future<ExportResult> exportDesign(
   ui.Image? original;
   // The editor holds reduced previews; export decodes the stored pixels.
   final full = <String, ui.Image>{};
-  final needed = {
-    if (!page.transparent) ?page.image,
-    for (final l in page.layers)
-      if (l.visible && l.opacity > 0) ?l.asset,
-  };
+  final needed = exportDecodeEdges(page, width, height);
   try {
     cancel?.check();
-    var estimate = spec.estimatedBytes(page);
-    for (final asset in needed) {
-      final (w, h) = DesignAsset.dimensions(asset);
-      estimate += w * h * 4;
-    }
+    var estimate = designExportBytes(page, spec);
     if (needsSource) {
       buffer = await ui.ImmutableBuffer.fromFilePath(source.path);
       descriptor = await ui.ImageDescriptor.encoded(buffer);
@@ -186,9 +246,13 @@ Future<ExportResult> exportDesign(
       codec = await descriptor.instantiateCodec();
       original = (await codec.getNextFrame()).image;
     }
-    for (final asset in needed) {
+    for (final MapEntry(key: asset, value: edge) in needed.entries) {
       cancel?.check();
-      full[asset] = await DesignAsset.decode(asset);
+      full[asset] = vault != null
+          ? await vault.decode(asset, maxEdge: edge)
+          : isAssetRef(asset)
+          ? throw const ExportPlatformException('encodeFailed')
+          : await DesignAsset.decode(asset, maxEdge: edge);
     }
     onProgress?.call(.2);
     cancel?.check();

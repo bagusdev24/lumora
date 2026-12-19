@@ -38,4 +38,8 @@ Phase 07Q host stabilization is complete. Android remains PENDING_MANUAL_QA unde
 
 Deliver the Post and Story workflow through export before expanding formats. Keep the design engine independent of studio navigation.
 
+## Phase 08C · Asset storage and memory (2026-12-19)
+
+A milestone after the Phase 08 quality gate, separate from step 08C above. Host-complete: file-backed Social images (schema 5), lazy upgrade of schema 3 and 4 designs, an outline-only project library, original-quality import with bounded previews, export decoding at drawn size, ownership and cleanup, and storage categories. Android checks 08c.1–08c.11 in the [manual checklist](MANUAL_ANDROID_QA.md) remain PENDING_MANUAL_QA. Phase 09 has not started.
+
 The advanced pass of 2026-12-19 extends 08A–K on the host with layer management, typography, shapes, backgrounds, snapping, templates, autosave, studio transfer and JPEG. 08A–I first shipped as early access. 08J–K have focused host evidence for Post and Story. Remaining coverage includes the extra formats and Android runtime. 08L is PENDING_MANUAL_QA. See [progress](PROGRESS.md#phase-08--social-media-studio-early-access).

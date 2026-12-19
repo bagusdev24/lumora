@@ -102,11 +102,15 @@ void main() {
     design = manifest(projects)['design'] as Map;
     expect((design['layers'] as List).single['locked'], isTrue);
 
-    final scan = await tester.runAsync(
-      () => ProjectStore(projects.projectsRoot).loadAll(),
-    );
-    final project = scan!.projects.single;
-    expect(project.studio, ProjectStudio.social);
+    final project = await tester.runAsync(() async {
+      final store = ProjectStore(projects.projectsRoot);
+      // The library keeps an outline; the page is read when it opens.
+      final listed = (await store.loadAll()).projects.single;
+      expect(listed.design, isNull);
+      expect(listed.outline!.layers, 1);
+      return store.read(listed.id);
+    });
+    expect(project!.studio, ProjectStudio.social);
     expect(project.design!.layers.single.locked, isTrue);
     expect(tester.takeException(), isNull);
   });
@@ -185,15 +189,13 @@ void main() {
         Project.fromJson(jsonDecode(jsonEncode(json))).design!.layers.single.id,
         isNotEmpty,
       );
-      final copy = await store.duplicate(created, 'Copy');
+      final copy = await store.read(
+        (await store.duplicate(created, 'Copy')).id,
+      );
       await store.save(
         copy.copyWith(design: copy.design!.copyWith(transparent: true)),
       );
-      final scan = await store.loadAll();
-      expect(
-        scan.projects.firstWhere((p) => p.id == created.id).design!.transparent,
-        isFalse,
-      );
+      expect((await store.read(created.id)).design!.transparent, isFalse);
     },
   );
 }

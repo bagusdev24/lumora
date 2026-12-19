@@ -136,11 +136,12 @@ class ProjectLibrary extends ChangeNotifier {
     [...list]..sort((a, b) => b.updatedAt.compareTo(a.updatedAt)),
   );
 
+  /// Keeps only outlines of Social pages, so the library never holds images.
   void _put(Project project) {
     _projects = _sorted([
       for (final p in _projects)
         if (p.id != project.id) p,
-      project,
+      project.withoutDesign(),
     ]);
     notifyListeners();
   }
@@ -157,6 +158,7 @@ class ProjectLibrary extends ChangeNotifier {
     required String title,
     required EditState edit,
     DesignDocument? design,
+    Directory? assets,
   }) async {
     final project = await _required.create(
       sourceFile: sourceFile,
@@ -164,6 +166,7 @@ class ProjectLibrary extends ChangeNotifier {
       title: cleanProjectTitle(title),
       edit: edit,
       design: design,
+      assets: assets,
     );
     _put(project);
     return project;
@@ -202,6 +205,21 @@ class ProjectLibrary extends ChangeNotifier {
     _put(project);
     return project;
   }
+
+  /// The whole project, page included. Throws [FormatException] when the
+  /// manifest is damaged or newer.
+  Future<Project> openDesign(String id) => _required.read(id);
+
+  Directory pendingAssets() => _required.pendingDir();
+
+  Directory projectDir(String id) => _required.projectDir(id);
+
+  Future<void> removeUnreferencedAssets(
+    String id, {
+    required Set<String> keep,
+  }) => _required.removeUnreferencedAssets(id, keep: keep);
+
+  Future<void> clearPreviews() async => _store?.clearPreviews();
 
   Future<Project> rename(Project project, String title) =>
       save(project.copyWith(title: cleanProjectTitle(title)));

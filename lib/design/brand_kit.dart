@@ -72,7 +72,9 @@ class BrandKit {
 
   /// Recolors layers by role. Colors the person picked are left alone, and
   /// layers without a role keep the original text and shape rules.
-  DesignDocument apply(DesignDocument page) => page.copyWith(
+  /// [logo] names the image to place in the logo slot, normally a file the
+  /// design owns; it defaults to the brand's own embedded image.
+  DesignDocument apply(DesignDocument page, {String? logo}) => page.copyWith(
     background: color(DesignRole.background),
     gradient: null,
     layers: [
@@ -81,10 +83,10 @@ class BrandKit {
           layer
         else if (layer.name == logoSlot &&
             (layer.kind == LayerKind.shape || layer.kind == LayerKind.asset) &&
-            (mark ?? primary) != null)
+            (logo ?? primary ?? mark) != null)
           layer.copyWith(
             kind: LayerKind.asset,
-            asset: primary ?? mark,
+            asset: logo ?? primary ?? mark,
             shape: ShapeKind.rectangle,
           )
         else

@@ -11,7 +11,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../media/media_services.dart';
 import '../projects/project_services.dart';
 import '../projects/project_store.dart' show ProjectStore;
-import 'design_asset.dart';
+import 'design_assets.dart';
 import 'design_document.dart';
 import 'design_renderer.dart';
 import 'design_template_screen.dart';
@@ -36,54 +36,40 @@ Future<File> writePlaceholderSource(Directory directory) async {
   }
 }
 
-/// Copies an image made by another studio into a self-contained layer. The new
-/// design keeps no reference to the source project or file.
-Future<DesignDocument> designFromImage(
-  File image, {
-  void Function(int width, int height)? onReduced,
+/// Copies an image made by another studio into the new design's own files.
+/// The original bytes are kept, and the design keeps no reference to the
+/// source project or file.
+Future<DesignDocument?> designFromImage(
+  File image,
+  AssetVault vault, {
+  Future<bool> Function(int width, int height, int keptWidth, int keptHeight)?
+  confirmReduced,
 }) async {
-  final buffer = await ui.ImmutableBuffer.fromFilePath(image.path);
-  ui.ImageDescriptor? descriptor;
-  ui.Codec? codec;
-  ui.Image? decoded;
+  String asset;
   try {
-    descriptor = await ui.ImageDescriptor.encoded(buffer);
-    final wide = descriptor.width >= descriptor.height;
-    final edge = descriptor.width > descriptor.height
-        ? descriptor.width
-        : descriptor.height;
-    final limit = edge > 1600 ? 1600 : null;
-    codec = await descriptor.instantiateCodec(
-      targetWidth: wide ? limit : null,
-      targetHeight: wide ? null : limit,
-    );
-    decoded = (await codec.getNextFrame()).image;
-    final asset = await DesignAsset.fit(decoded);
-    final (w, h) = DesignAsset.dimensions(asset);
-    if (w < descriptor.width || h < descriptor.height) onReduced?.call(w, h);
-    return DesignDocument(
-      format: DesignFormat.post,
-      background: 0xffffffff,
-      layers: [
-        DesignLayer(
-          kind: LayerKind.asset,
-          asset: asset,
-          width: .86,
-          height: .86,
-        ),
-      ],
-    );
-  } finally {
-    decoded?.dispose();
-    codec?.dispose();
-    descriptor?.dispose();
-    buffer.dispose();
+    asset = await vault.adoptFile(image);
+  } on AssetRejected catch (e) {
+    // Exports can be larger than a design keeps. Never shrink silently.
+    if (e.reason != 'dimensions' && e.reason != 'size') rethrow;
+    final (w, h) = await AssetVault.measure(image);
+    final (kw, kh) = AssetVault.reducedSize(w, h);
+    if (confirmReduced == null || !await confirmReduced(w, h, kw, kh)) {
+      return null;
+    }
+    asset = await vault.adoptReduced(image, kw, kh);
   }
+  return DesignDocument(
+    format: DesignFormat.post,
+    background: 0xffffffff,
+    layers: [
+      DesignLayer(kind: LayerKind.asset, asset: asset, width: .86, height: .86),
+    ],
+  );
 }
 
 Future<void> startBlankDesign(BuildContext context) => startDesign(
   context,
-  () async => DesignDocument(
+  (_) async => DesignDocument(
     format: DesignFormat.post,
     background: 0xffffffff,
     layers: const [],
@@ -94,13 +80,15 @@ Future<void> startTemplateDesign(BuildContext context) async {
   final language = Localizations.localeOf(context).languageCode;
   final template = await chooseTemplate(context);
   if (template == null || !context.mounted) return;
-  await startDesign(context, () async => template.build(language));
+  await startDesign(context, (_) async => template.build(language));
 }
 
 /// Opens the editor on [page]. Nothing is saved until the first edit or Save.
 Future<void> startDesign(
   BuildContext context,
-  Future<DesignDocument> Function() page,
+
+  /// Null cancels quietly, for example when a person declines a smaller copy.
+  Future<DesignDocument?> Function(AssetVault vault) page,
 ) async {
   final library = ProjectServices.read(context)?.notifier;
   final env = library?.environment;
@@ -113,8 +101,15 @@ Future<void> startDesign(
     return;
   }
   File? file;
+  AssetVault? vault;
   try {
-    final document = await page();
+    // Images live here until the first save moves them into the project.
+    vault = AssetVault(library!.pendingAssets());
+    final document = await page(vault);
+    if (document == null) {
+      if (await vault.home.exists()) await vault.home.delete(recursive: true);
+      return;
+    }
     file = await writePlaceholderSource(env.exportsDir);
     final media = await importer.openOwned(file.path, displayName: 'Lumora');
     if (!navigator.mounted) {
@@ -125,7 +120,7 @@ Future<void> startDesign(
     await navigator.push(
       exportRoute<void>(
         navigator.context,
-        (_) => SocialWorkspace(media: media, initial: document),
+        (_) => SocialWorkspace(media: media, initial: document, vault: vault),
       ),
     );
     // A saved project moved the file away; otherwise it is ours to remove.
@@ -134,5 +129,9 @@ Future<void> startDesign(
     debugPrint('Lumora: design start failed: ${error.runtimeType}');
     messenger.showSnackBar(SnackBar(content: Text(copy.designFailure)));
     if (file != null && await file.exists()) await file.delete();
+    final pending = vault?.home;
+    if (pending != null && await pending.exists()) {
+      await pending.delete(recursive: true);
+    }
   }
 }

@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumora/design/design_asset.dart';
+import 'package:lumora/design/design_assets.dart';
 import 'package:lumora/design/design_document.dart';
 import 'package:lumora/design/design_export.dart';
 import 'package:lumora/design/design_renderer.dart';
@@ -119,7 +120,7 @@ void main() {
           manifest(p).writeAsStringSync(jsonEncode(json));
         }
 
-        rewrite(newer, (j) => j['schemaVersion'] = 5);
+        rewrite(newer, (j) => j['schemaVersion'] = projectSchemaVersion + 1);
         rewrite(damaged, (j) => (j['design'] as Map)['format'] = 'hologram');
         final before = {
           for (final p in [legacy, current, newer, damaged])
@@ -148,16 +149,18 @@ void main() {
   });
 
   group('resolution and memory', () {
-    test('a photo keeps as many pixels as the byte limit allows', () async {
-      final codec = await ui.instantiateImageCodec(
-        File('assets/images/studio_table.webp').readAsBytesSync(),
-        targetWidth: 3000,
-      );
-      final image = (await codec.getNextFrame()).image;
-      final data = await DesignAsset.fit(image);
+    test('a photo is stored as its original file', () async {
+      final temp = Directory.systemTemp.createTempSync();
+      addTearDown(() => temp.deleteSync(recursive: true));
+      final photo = File('${temp.path}/photo.png')
+        ..writeAsBytesSync(base64Decode(await stripes(2400, 1600)));
+      final vault = AssetVault(temp);
+      final ref = await vault.adoptFile(photo);
+      expect(vault.file(ref).readAsBytesSync(), photo.readAsBytesSync());
+      final image = await vault.decode(ref);
+      expect(assetSize(ref), (image.width, image.height));
+      expect((image.width, image.height), (2400, 1600));
       image.dispose();
-      expect(DesignAsset.dimensions(data).$1, greaterThan(1400));
-      expect(DesignAsset.bytes(data).length, lessThanOrEqualTo(2 << 20));
     });
 
     test('export decodes full layer pixels, not the editor preview', () async {
@@ -180,17 +183,23 @@ void main() {
 
     test('decoded layer images count against the memory budget', () async {
       final projects = TempProjects();
-      // 4096 x 2048 is rejected by the layer limits, so use many 2048 squares.
+      // Twelve full-page images, each decoded at about 1080 px for export.
       final page = DesignDocument(
         format: DesignFormat.post,
         background: 0xffffffff,
         layers: [
-          DesignLayer(kind: LayerKind.asset, asset: await stripes(2048, 2048)),
-          DesignLayer(kind: LayerKind.asset, asset: await stripes(2048, 2040)),
-          DesignLayer(kind: LayerKind.asset, asset: await stripes(2048, 2032)),
-          DesignLayer(kind: LayerKind.asset, asset: await stripes(2048, 2024)),
-          DesignLayer(kind: LayerKind.asset, asset: await stripes(2048, 2016)),
+          for (var i = 0; i < 12; i++)
+            DesignLayer(
+              kind: LayerKind.asset,
+              asset: await stripes(2048, 2048 - i * 8),
+              width: 1,
+              height: 1,
+            ),
         ],
+      );
+      expect(
+        exportDecodeEdges(page, 1080, 1080).values,
+        everyElement(lessThanOrEqualTo(1082)),
       );
       // Half of this budget is 64 MiB: the canvas fits, the images do not.
       await expectLater(

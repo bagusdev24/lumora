@@ -165,7 +165,7 @@ class _ExportSheetState extends State<_ExportSheet> {
             c.designOutput(
               width,
               height,
-              (spec.estimatedBytes(page) / (1024 * 1024)).ceil(),
+              (designExportBytes(page, spec) / (1024 * 1024)).ceil(),
             ),
           ),
           if (soft > 0)

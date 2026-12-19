@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Phase 08C · Asset storage
+
+- Social images are now stored as the original files inside the project (schema 5) instead of embedded text, so imported photos keep their full resolution, orientation and transparency.
+- Designs from earlier builds move their images into files the first time they open. If that fails, the design opens as before and the upgrade is retried.
+- The project library no longer keeps design pages or images in memory. Pages load when a design opens.
+- Export reads each image from its original at the size it is drawn, and the export sheet's memory estimate includes images.
+- A missing or damaged image is shown as a gray box with an explanation, and saving and export wait until it is replaced or deleted.
+- Storage shows design images and previews separately, and previews can be cleared.
+
 ### Phase 08 · Advanced Social Media Studio
 
 - Added layer names, opacity, lock, hide, flip, multi-select, groups, front/back ordering, alignment, spacing and snapping guides.

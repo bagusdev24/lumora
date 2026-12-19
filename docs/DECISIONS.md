@@ -182,7 +182,7 @@ A design stays schema 3 while the first release could read all of it, and become
 
 ## Phase 08 · One painter, embedded images
 
-`DesignRenderer` paints preview, thumbnails, template previews and export in page pixels. Layer images are PNG copies inside the manifest (2 MiB and 2048 px each, 12 per page, 12 MiB encoded together), so deleting a brand or source project never breaks a design. Photos are downscaled to at most 1600 px to fit, in 10% steps, and the app states the stored size; the project's own photo layer still exports from the original. The editor decodes previews at 1024 px. Export decodes the full stored pixels once, inside the memory preflight, and frees them. Keeping originals for full-resolution layers was rejected for now: it needs asset files and a new schema. Project-owned asset files are the next step if this limits quality.
+`DesignRenderer` paints preview, thumbnails, template previews and export in page pixels. Layer images are PNG copies inside the manifest (2 MiB and 2048 px each, 12 per page, 12 MiB encoded together), so deleting a brand or source project never breaks a design. Photos are downscaled to at most 1600 px to fit, in 10% steps, and the app states the stored size; the project's own photo layer still exports from the original. The editor decodes previews at 1024 px. Export decodes the full stored pixels once, inside the memory preflight, and frees them. Superseded by Phase 08C below.
 
 ## Phase 08 · Color roles
 
@@ -191,3 +191,27 @@ A Brand Kit recolors layers by role. Picking a color by hand marks the layer `cu
 ## Phase 08 · Templates are code
 
 Templates are typed definitions built from ordinary layers. The composed document is the project's snapshot. Designs without a photo get a neutral placeholder as their project source, which keeps the existing project layout.
+
+## Phase 08C · File-backed Social images (schema 5)
+
+Layer and background images are stored as the original encoded bytes in `projects/<id>/assets/`, named `<32 hex>-<width>x<height>.<png|jpg|webp>`. The manifest names the file. The name carries the stored size, so export planning and the upscale warning need no IO, and a file whose header no longer matches its name is rejected. The limits are the photo import limits (64 MiB, 16,384 px edge, 50 MP, 24 MP for PNG), so anything the importer accepts is kept at full resolution and nothing is silently reduced. Nothing is re-encoded: JPEG keeps its EXIF orientation (the engine applies it), PNG keeps alpha.
+
+Alternatives rejected: a global content-addressed store (deduplication makes deletion need reference counting across projects), and embedding with a larger budget (the library would still hold every image). Each project owns independent copies: duplicates copy files, transfers and brand logos are copied in.
+
+A design with any image file is schema 5; designs that still embed images keep schema 3 or 4 so earlier builds can open them. Schema 3 and 4 manifests that name files are rejected.
+
+## Phase 08C · Lazy upgrade, outline-only library
+
+The library parses manifests but keeps only an outline of each Social page (size, layer count, whether images are still embedded) and does not decode embedded images. The page is read when a design opens. Saving a project whose page is not loaded (rename, export record) rewrites only title, dates and exports and leaves the stored page and schema exactly as they are; `Project.toJson` refuses to write an unloaded page.
+
+Opening a schema 3 or 4 design moves its embedded images into files, then publishes a schema 5 manifest. Files first, manifest last: the old manifest stays the only truth until the atomic rename, so an interruption leaves a readable project, a failed attempt removes its own files and a retry starts over. The bytes are the same PNGs that were embedded; resolution lost before 08C is not recovered. If the upgrade fails (for example no free storage) the design opens as before with a notice. Startup never upgrades projects.
+
+## Phase 08C · Previews and export decoding
+
+The editor shows 1024 px previews cached in `previews/` (derived, deleted by "Clear previews" and rebuilt on open). Images up to 1024 px are decoded directly. Export decodes each image from its original, one at a time, at the size it is drawn in the output (`exportDecodeEdges`), never above the stored size. The memory preflight counts those images, the largest original (a decoder may hold it while scaling) and the output buffers. Tiled rendering was not needed.
+
+The preflight adds one whole original only for PNG and WebP images that are decoded smaller than stored: on the host, a 6000 × 6000 PNG decoded to 500 px raised peak RSS by 223 MiB, the same JPEG by 41 MiB (about its file size), so JPEG is decoded at scale. Device decoders may differ; this is PENDING_MANUAL_QA.
+
+Images added before a design is first saved go to `projects/.pending-<id>/` and move into the project with the first save. Files that only the closed session's undo history used are removed when the design closes. Pending folders of designs never saved are removed at close or swept at the next launch. The first save checks every named file before moving anything and moves the folders back if publishing fails. A vault runs its file work one task at a time, so an image picked while the first save moves the folders is written to the project afterwards.
+
+A transfer from another studio larger than the limits is stored as a smaller PNG only after the person confirms a dialog that shows both sizes; the stored size is in the file name. Imports through the picker never need this because the asset limits equal the import limits.

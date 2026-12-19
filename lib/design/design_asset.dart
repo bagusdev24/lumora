@@ -3,6 +3,22 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+final _ref = RegExp(
+  r'^[0-9a-f]{32}-([1-9][0-9]{0,4})x([1-9][0-9]{0,4})\.(png|jpg|webp)$',
+);
+
+/// True for a file-backed asset name (schema 5), false for an embedded image.
+/// Names carry the stored pixel size: `<32 hex>-<width>x<height>.<ext>`.
+bool isAssetRef(String key) => _ref.hasMatch(key);
+
+/// Stored pixel size of a file-backed or embedded image, without IO.
+(int, int) assetSize(String key) {
+  if (_ref.firstMatch(key) case final m?) {
+    return (int.parse(m[1]!), int.parse(m[2]!));
+  }
+  return DesignAsset.dimensions(key);
+}
+
 /// Small embedded PNG snapshots keep projects independent of brand deletion.
 class DesignAsset {
   /// Photo layers and transfers from other studios.
@@ -69,40 +85,6 @@ class DesignAsset {
       return (await codec.getNextFrame()).image;
     } finally {
       codec.dispose();
-    }
-  }
-
-  /// Downscales a photo until it fits the layer limits. Alpha is kept.
-  static Future<String> fit(ui.Image image) async {
-    var edge = math.min(math.max(image.width, image.height), 1600);
-    while (true) {
-      final factor = math.min(1.0, edge / math.max(image.width, image.height));
-      final w = math.max(1, (image.width * factor).round()),
-          h = math.max(1, (image.height * factor).round());
-      final recorder = ui.PictureRecorder();
-      ui.Canvas(recorder).drawImageRect(
-        image,
-        ui.Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
-        ui.Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble()),
-        ui.Paint()..filterQuality = ui.FilterQuality.medium,
-      );
-      final picture = recorder.endRecording();
-      final ui.Image scaled;
-      try {
-        scaled = await picture.toImage(w, h);
-      } finally {
-        picture.dispose();
-      }
-      try {
-        final data = await scaled.toByteData(format: ui.ImageByteFormat.png);
-        if (data != null && data.lengthInBytes <= maxBytes) {
-          return base64Encode(Uint8List.sublistView(data));
-        }
-      } finally {
-        scaled.dispose();
-      }
-      if (edge <= 256) throw const FormatException('Image cannot be embedded');
-      edge = (edge * .9).floor();
     }
   }
 

@@ -5212,6 +5212,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 image is enlarged beyond its stored pixels at this size and may look soft.} other{{count} images are enlarged beyond their stored pixels at this size and may look soft.}}'**
   String designUpscaled(int count);
+
+  /// No description provided for @designUpgradeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'This design opened as before. Lumora will try again to move its images into separate files next time. Check that the device has free storage.'**
+  String get designUpgradeLater;
+
+  /// No description provided for @storageDesignImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Design images'**
+  String get storageDesignImages;
+
+  /// No description provided for @storageDesignImagesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Original images in Social designs. Removed only with their project.'**
+  String get storageDesignImagesNote;
+
+  /// No description provided for @storageDesignPreviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Design previews'**
+  String get storageDesignPreviews;
+
+  /// No description provided for @storageDesignPreviewsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller copies for editing. Rebuilt when a design opens.'**
+  String get storageDesignPreviewsNote;
+
+  /// No description provided for @clearPreviewsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear previews'**
+  String get clearPreviewsAction;
+
+  /// No description provided for @previewsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Previews cleared. Originals were not changed.'**
+  String get previewsCleared;
+
+  /// No description provided for @designImagesMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'An image in this design is missing or damaged. It shows as a gray box. Replace or delete it to save changes and export.'**
+  String get designImagesMissing;
+
+  /// No description provided for @designReduceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a smaller copy?'**
+  String get designReduceTitle;
+
+  /// No description provided for @designReduceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This image is {width} × {height} px, more than a Social design can keep. Lumora can keep a copy at {keptWidth} × {keptHeight} px. The exported file is not changed.'**
+  String designReduceBody(int width, int height, int keptWidth, int keptHeight);
+
+  /// No description provided for @designReduceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep smaller copy'**
+  String get designReduceAction;
 }
 
 class _AppLocalizationsDelegate

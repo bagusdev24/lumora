@@ -1250,5 +1250,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "designUpgradeLater": "This design opened as before. Lumora will try again to move its images into separate files next time. Check that the device has free storage.",
+  "storageDesignImages": "Design images",
+  "storageDesignImagesNote": "Original images in Social designs. Removed only with their project.",
+  "storageDesignPreviews": "Design previews",
+  "storageDesignPreviewsNote": "Smaller copies for editing. Rebuilt when a design opens.",
+  "clearPreviewsAction": "Clear previews",
+  "previewsCleared": "Previews cleared. Originals were not changed.",
+  "designImagesMissing": "An image in this design is missing or damaged. It shows as a gray box. Replace or delete it to save changes and export.",
+  "designReduceTitle": "Keep a smaller copy?",
+  "designReduceBody": "This image is {width} × {height} px, more than a Social design can keep. Lumora can keep a copy at {keptWidth} × {keptHeight} px. The exported file is not changed.",
+  "@designReduceBody": {"placeholders": {"width": {"type": "int"}, "height": {"type": "int"}, "keptWidth": {"type": "int"}, "keptHeight": {"type": "int"}}},
+  "designReduceAction": "Keep smaller copy"
 }

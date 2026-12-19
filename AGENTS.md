@@ -5,6 +5,7 @@ Start with [project context](docs/PROJECT_CONTEXT.md), [progress](docs/PROGRESS.
 - Preserve the exact Glacier Blue palette. Read the [design system](docs/DESIGN_SYSTEM.md) for accessible foregrounds and layout rules.
 - Use the pinned Flutter SDK and existing Material package. Centralize design roles in `lib/design_system`.
 - Keep processing local, non-destructive, and independent from widgets. Keep guest access free of account, backend, and network requirements.
+- Store Social layer images as project-owned files referenced by validated names, never as bytes in project manifests or preferences. Brand Kit logos remain small embedded snapshots.
 - Enable studios when their real workflows can be reached and verified. Protect source media and report actual native outcomes.
 - Use English for code and technical docs and Indonesian for developer-facing communication by default.
 - Run formatting, analysis, and relevant tests. Record actual build and rendered-screen verification in progress.

@@ -2863,4 +2863,48 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get designUpgradeLater =>
+      'This design opened as before. Lumora will try again to move its images into separate files next time. Check that the device has free storage.';
+
+  @override
+  String get storageDesignImages => 'Design images';
+
+  @override
+  String get storageDesignImagesNote =>
+      'Original images in Social designs. Removed only with their project.';
+
+  @override
+  String get storageDesignPreviews => 'Design previews';
+
+  @override
+  String get storageDesignPreviewsNote =>
+      'Smaller copies for editing. Rebuilt when a design opens.';
+
+  @override
+  String get clearPreviewsAction => 'Clear previews';
+
+  @override
+  String get previewsCleared => 'Previews cleared. Originals were not changed.';
+
+  @override
+  String get designImagesMissing =>
+      'An image in this design is missing or damaged. It shows as a gray box. Replace or delete it to save changes and export.';
+
+  @override
+  String get designReduceTitle => 'Keep a smaller copy?';
+
+  @override
+  String designReduceBody(
+    int width,
+    int height,
+    int keptWidth,
+    int keptHeight,
+  ) {
+    return 'This image is $width × $height px, more than a Social design can keep. Lumora can keep a copy at $keptWidth × $keptHeight px. The exported file is not changed.';
+  }
+
+  @override
+  String get designReduceAction => 'Keep smaller copy';
 }

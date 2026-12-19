@@ -12,7 +12,7 @@ import '../projects/project_model.dart';
 import '../projects/project_services.dart';
 import '../text_cleaning.dart';
 import 'brand_panel.dart';
-import 'design_asset.dart';
+import 'design_assets.dart';
 import 'design_autosave.dart';
 import 'design_canvas.dart';
 import 'design_document.dart';
@@ -24,8 +24,6 @@ import 'design_template_screen.dart';
 import 'design_tools.dart';
 
 /// Long side of the decoded layer images held by the editor.
-const previewImageEdge = 1024;
-
 class SocialWorkspace extends StatefulWidget {
   const SocialWorkspace({
     super.key,
@@ -33,9 +31,13 @@ class SocialWorkspace extends StatefulWidget {
     this.project,
     this.initial,
     this.exportOnOpen = false,
+    this.vault,
   });
   final ImportedMedia media;
   final Project? project;
+
+  /// Where images of [initial] were stored before the editor opened.
+  final AssetVault? vault;
 
   /// Starting page for a new design.
   final DesignDocument? initial;
@@ -51,9 +53,16 @@ class _SocialWorkspaceState extends State<SocialWorkspace> {
     widget.project?.design ?? widget.initial ?? DesignDocument.post(),
   );
   DesignAutosaver? saver;
+  late final AssetVault vault;
   DesignDocument get page => editor.page;
-  DesignRenderer get renderer =>
-      DesignRenderer(page, widget.media.preview, {...images});
+
+  /// Images whose file is missing or damaged. They paint as gray boxes and
+  /// block saving and export until replaced or deleted.
+  final missing = <String>{};
+  bool get incomplete => page.assets.any(missing.contains);
+  DesignRenderer get renderer => DesignRenderer(page, widget.media.preview, {
+    ...images,
+  }, placeholders: incomplete);
   AppLocalizations get copy => AppLocalizations.of(context)!;
   bool pan = false, snapping = true, busy = true, broken = false;
 
@@ -63,10 +72,21 @@ class _SocialWorkspaceState extends State<SocialWorkspace> {
     // A composed layout opens unselected so it can be seen whole.
     if (page.template != null) editor.clearSelection();
     final library = ProjectServices.read(context)?.notifier;
-    if (library?.environment != null) {
+    final ready = library?.environment != null && library?.store != null;
+    vault =
+        widget.vault ??
+        AssetVault(
+          !ready
+              ? Directory.systemTemp.createTempSync('lumora_design')
+              : widget.project != null
+              ? library!.projectDir(widget.project!.id)
+              : library!.pendingAssets(),
+        );
+    if (ready) {
       saver = DesignAutosaver(
         library: library!,
         media: widget.media,
+        vault: vault,
         initial: page,
         project: widget.project,
         thumbnail: _thumbnail,
@@ -83,14 +103,30 @@ class _SocialWorkspaceState extends State<SocialWorkspace> {
 
   Future<Uint8List> _thumbnail(DesignDocument saved) async {
     await _decodeAll(saved);
-    return designThumbnail(DesignRenderer(saved, widget.media.preview, images));
+    return designThumbnail(
+      DesignRenderer(
+        saved,
+        widget.media.preview,
+        images,
+        placeholders: saved.assets.any(missing.contains),
+      ),
+    );
   }
 
   /// Decodes what [document] paints. False when an embedded image is damaged.
   Future<void> _decodeAll(DesignDocument document) async {
     for (final data in document.assets) {
-      if (images.containsKey(data)) continue;
-      final image = await DesignAsset.decode(data, maxEdge: previewImageEdge);
+      if (images.containsKey(data) || missing.contains(data)) continue;
+      final ui.Image image;
+      try {
+        image = await vault.preview(data);
+      } on AssetRejected {
+        missing.add(data);
+        continue;
+      } on FormatException {
+        missing.add(data);
+        continue;
+      }
       if (!mounted || images.containsKey(data)) {
         image.dispose();
       } else {
@@ -150,11 +186,12 @@ class _SocialWorkspaceState extends State<SocialWorkspace> {
         in images.keys.where((key) => !keep.contains(key)).toList()) {
       images.remove(key)?.dispose();
     }
-    if (keep.any((key) => !images.containsKey(key))) {
+    if (keep.any((key) => !images.containsKey(key) && !missing.contains(key))) {
       setState(() => busy = true);
       _load();
     }
-    saver?.schedule(after);
+    // A page naming a missing image cannot be saved; the banner says why.
+    if (!incomplete) saver?.schedule(after);
   }
 
   /// Applies a whole-page change, reporting limits instead of throwing.
@@ -172,6 +209,10 @@ class _SocialWorkspaceState extends State<SocialWorkspace> {
   });
 
   Future<void> _save() async {
+    if (incomplete) {
+      message(copy.designImagesMissing);
+      return;
+    }
     final current = saver;
     if (current == null) {
       message(copy.designFailure);
@@ -186,6 +227,10 @@ class _SocialWorkspaceState extends State<SocialWorkspace> {
 
   Future<void> _export() async {
     if (busy || broken) return;
+    if (incomplete) {
+      message(copy.designImagesMissing);
+      return;
+    }
     final services = ProjectServices.read(context)!;
     final library = services.notifier!;
     final env = library.environment;
@@ -213,6 +258,7 @@ class _SocialWorkspaceState extends State<SocialWorkspace> {
         spec: spec,
         cancel: cancel,
         onProgress: progress,
+        vault: vault,
       ),
     );
     if (result == null || !mounted) return;
@@ -293,7 +339,7 @@ class _SocialWorkspaceState extends State<SocialWorkspace> {
     );
   }
 
-  Future<String?> _pickImage() => pickLayerImage(context);
+  Future<String?> _pickImage() => pickLayerImage(context, vault);
 
   Future<void> _addImage() async {
     final data = await _pickImage();
@@ -327,8 +373,25 @@ class _SocialWorkspaceState extends State<SocialWorkspace> {
     await showBrands(
       context,
       Directory('${root.path}/brands'),
-      (kit) => commit(() => kit.apply(page)),
-      _insert,
+      (kit) async {
+        // The page gets its own copy, so deleting the brand never breaks it.
+        final logo = kit.primary ?? kit.mark;
+        final String? file;
+        try {
+          file = logo == null ? null : await vault.adopt(logo);
+        } on Object {
+          if (mounted) message(copy.designFailure);
+          return;
+        }
+        if (mounted) commit(() => kit.apply(page, logo: file));
+      },
+      (image) async {
+        try {
+          await _insert(await vault.adopt(image));
+        } on Object {
+          if (mounted) message(copy.designFailure);
+        }
+      },
     );
   }
 
@@ -586,6 +649,36 @@ class _SocialWorkspaceState extends State<SocialWorkspace> {
                     Expanded(
                       child: Column(
                         children: [
+                          if (incomplete)
+                            Material(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .errorContainer,
+                              child: Padding(
+                                padding: const EdgeInsets.all(12),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.broken_image_outlined,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onErrorContainer,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Text(
+                                        copy.designImagesMissing,
+                                        style: TextStyle(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onErrorContainer,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
                           Expanded(child: canvas),
                           if (MediaQuery.viewInsetsOf(context).bottom == 0) ...[
                             if (selected.isNotEmpty) ...[

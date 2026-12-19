@@ -138,9 +138,11 @@ void main() {
           expect((design['layers'] as List).last['color'], 0xffeaf6ff);
           await tester.runAsync(() async {
             final store = ProjectStore(projects.projectsRoot);
-            final original = (await store.loadAll()).projects.single;
+            final listed = (await store.loadAll()).projects.single;
+            final original = await store.read(listed.id);
             expect(original.design!.layers.last.text, 'Winter');
-            final duplicate = await store.duplicate(original, 'Independent');
+            final copy = await store.duplicate(listed, 'Independent');
+            final duplicate = await store.read(copy.id);
             expect(duplicate.design!.toJson(), original.design!.toJson());
             expect((await store.loadAll()).projects, hasLength(2));
           });

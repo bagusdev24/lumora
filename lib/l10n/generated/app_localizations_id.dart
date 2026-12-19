@@ -2866,4 +2866,48 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get designUpgradeLater =>
+      'Desain dibuka seperti sebelumnya. Lumora akan mencoba lagi memindahkan gambarnya ke file terpisah lain kali. Pastikan penyimpanan perangkat masih cukup.';
+
+  @override
+  String get storageDesignImages => 'Gambar desain';
+
+  @override
+  String get storageDesignImagesNote =>
+      'Gambar asli dalam desain Social. Hanya terhapus bersama proyeknya.';
+
+  @override
+  String get storageDesignPreviews => 'Pratinjau desain';
+
+  @override
+  String get storageDesignPreviewsNote =>
+      'Salinan kecil untuk mengedit. Dibuat ulang saat desain dibuka.';
+
+  @override
+  String get clearPreviewsAction => 'Hapus pratinjau';
+
+  @override
+  String get previewsCleared => 'Pratinjau dihapus. Gambar asli tidak berubah.';
+
+  @override
+  String get designImagesMissing =>
+      'Ada gambar di desain ini yang hilang atau rusak, ditampilkan sebagai kotak abu-abu. Ganti atau hapus gambar itu untuk menyimpan perubahan dan mengekspor.';
+
+  @override
+  String get designReduceTitle => 'Simpan salinan lebih kecil?';
+
+  @override
+  String designReduceBody(
+    int width,
+    int height,
+    int keptWidth,
+    int keptHeight,
+  ) {
+    return 'Gambar ini $width × $height px, melebihi batas desain Social. Lumora dapat menyimpan salinan $keptWidth × $keptHeight px. File hasil ekspor tidak berubah.';
+  }
+
+  @override
+  String get designReduceAction => 'Simpan lebih kecil';
 }

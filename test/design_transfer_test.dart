@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lumora/design/design_asset.dart';
+import 'package:lumora/design/design_assets.dart';
 import 'package:lumora/design/design_canvas.dart';
 import 'package:lumora/design/design_export.dart';
 import 'package:lumora/design/design_renderer.dart';
@@ -89,14 +89,23 @@ void main() {
 
       await tester.runAsync(() async {
         final store = ProjectStore(projects.projectsRoot);
+        final exported = projects.exportsDir
+            .listSync()
+            .whereType<File>()
+            .single
+            .readAsBytesSync();
         await store.delete(sourceId);
         for (final file in projects.exportsDir.listSync().whereType<File>()) {
           file.deleteSync();
         }
-        final social = (await store.loadAll()).projects.single;
+        final id = (await store.loadAll()).projects.single.id;
+        final social = await store.read(id);
         expect(social.studio, ProjectStudio.social);
         final asset = social.design!.layers.single.asset!;
-        final image = await DesignAsset.decode(asset);
+        final vault = AssetVault(store.projectDir(id));
+        // The design owns a byte-identical copy of the exported image.
+        expect(vault.file(asset).readAsBytesSync(), exported);
+        final image = await vault.decode(asset);
         expect(image.width, greaterThan(0));
         image.dispose();
         final result = await exportDesign(
@@ -104,6 +113,7 @@ void main() {
           store.sourceFile(social.id),
           projects.exportsDir,
           const HostExportPlatform(),
+          vault: vault,
         );
         expect((result.width, result.height), (1080, 1080));
       });

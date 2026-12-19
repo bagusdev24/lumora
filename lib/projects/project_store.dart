@@ -7,7 +7,10 @@
 /// <32-hex id>/source.media   project-owned copy of the imported source
 /// <32-hex id>/thumbnail.png  processed thumbnail, optional
 /// <32-hex id>/editing        marker while a workspace has the project open
+/// <32-hex id>/assets/        Social layer images, original bytes (schema 5)
+/// <32-hex id>/previews/      1024 px copies of those images, regenerable
 /// .staging-<id>/             a project being created; swept on load
+/// .pending-<id>/             images of a Social design not saved yet; swept
 /// ```
 ///
 /// Creation assembles a project in a staging directory and publishes it with
@@ -22,6 +25,9 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:meta/meta.dart' show visibleForTesting;
+
+import '../design/design_asset.dart' show isAssetRef;
 import '../design/design_document.dart';
 import '../product/product_edit.dart';
 import '../product/product_mask.dart';
@@ -61,13 +67,21 @@ class ProjectStorageUsage {
     this.sources = 0,
     this.thumbnails = 0,
     this.manifests = 0,
+    this.assets = 0,
+    this.previews = 0,
   });
 
   final int sources;
   final int thumbnails;
   final int manifests;
 
-  int get total => sources + thumbnails + manifests;
+  /// Social layer images. Originals: never removed by cleanup.
+  final int assets;
+
+  /// Derived Social previews. Safe to clear; rebuilt when needed.
+  final int previews;
+
+  int get total => sources + thumbnails + manifests + assets + previews;
 }
 
 class ProjectStore {
@@ -79,6 +93,29 @@ class ProjectStore {
   static const thumbnailName = 'thumbnail.png';
   static const _editingName = 'editing';
   static const _stagingPrefix = '.staging-';
+  static const _pendingPrefix = '.pending-';
+  static const _assets = 'assets', _previews = 'previews';
+
+  /// Test seam: the next publish fails after its files were moved in.
+  @visibleForTesting
+  static bool failNextPublish = false;
+
+  /// One manifest writer per project at a time.
+  final _queues = <String, Future<void>>{};
+
+  Future<T> _serial<T>(String id, Future<T> Function() task) {
+    final previous = _queues[id] ?? Future.value();
+    final result = previous.then((_) => task());
+    final done = result.then<void>((_) {}, onError: (_) {});
+    _queues[id] = done;
+    done.whenComplete(() {
+      if (identical(_queues[id], done)) _queues.remove(id);
+    });
+    return result;
+  }
+
+  /// A fresh directory for images of a design that has no project yet.
+  Directory pendingDir() => Directory('${root.path}/$_pendingPrefix${newId()}');
 
   Directory projectDir(String id) {
     if (!isProjectId(id)) {
@@ -111,6 +148,7 @@ class ProjectStore {
     required String title,
     required EditState edit,
     DesignDocument? design,
+    Directory? assets,
     DateTime? now,
   }) async {
     final time = (now ?? DateTime.now()).toUtc();
@@ -123,10 +161,56 @@ class ProjectStore {
       edit: edit,
       design: design,
     );
-    await _publish(project, (staging) async {
-      await sourceFile.rename('${staging.path}/$projectSourceFile');
-    });
+    // Checked before anything moves, so a refusal leaves every file in place.
+    if (design != null) await _requireAssets(assets ?? root, design);
+    final moved = <String>[];
+    await _publish(
+      project,
+      (staging) async {
+        await sourceFile.rename('${staging.path}/$projectSourceFile');
+        // Pending images move with the design, including ones only undo uses.
+        if (assets != null) {
+          for (final folder in [_assets, _previews]) {
+            final from = Directory('${assets.path}/$folder');
+            if (await FileSystemEntity.type(from.path, followLinks: false) ==
+                FileSystemEntityType.directory) {
+              await from.rename('${staging.path}/$folder');
+              moved.add(folder);
+            }
+          }
+        }
+      },
+      // A failed publish must not take the only copies of the images with it.
+      restore: (staging) async {
+        if (assets == null) return;
+        for (final folder in moved) {
+          await assets.create(recursive: true);
+          await Directory('${staging.path}/$folder')
+              .rename('${assets.path}/$folder');
+        }
+        final source = File('${staging.path}/$projectSourceFile');
+        if (await source.exists()) await source.rename(sourceFile.path);
+      },
+    );
+    if (assets != null) {
+      try {
+        await assets.delete();
+      } on FileSystemException {
+        // Not empty or already gone: swept at the next launch.
+      }
+    }
     return project;
+  }
+
+  /// A manifest is never published naming an image file that is not there.
+  static Future<void> _requireAssets(Directory dir, DesignDocument page) async {
+    for (final ref in page.assets.where(isAssetRef)) {
+      final file = '${dir.path}/$_assets/$ref';
+      if (await FileSystemEntity.type(file, followLinks: false) !=
+          FileSystemEntityType.file) {
+        throw const FileSystemException('Missing design asset');
+      }
+    }
   }
 
   /// Creates a Product Studio project. The mask document is written inside
@@ -203,6 +287,9 @@ class ProjectStore {
   /// project. Each copy owns separate files, so editing one never changes the
   /// other.
   Future<Project> duplicate(Project original, String title) async {
+    if (original.studio == ProjectStudio.social && original.design == null) {
+      return duplicate(await read(original.id), title);
+    }
     final time = DateTime.now().toUtc();
     final project = Project(
       id: newId(),
@@ -227,35 +314,133 @@ class ProjectStore {
       if (await thumb.exists()) {
         await thumb.copy('${staging.path}/$thumbnailName');
       }
+      // Each copy owns its images; previews are rebuilt on open.
+      final refs = original.design?.assets.where(isAssetRef) ?? const [];
+      if (refs.isNotEmpty) {
+        await Directory('${staging.path}/$_assets').create();
+      }
+      for (final ref in refs.toSet()) {
+        final file = File('${projectDir(original.id).path}/$_assets/$ref');
+        if (await FileSystemEntity.type(file.path, followLinks: false) !=
+            FileSystemEntityType.file) {
+          throw const FileSystemException('Missing design asset');
+        }
+        await file.copy('${staging.path}/$_assets/$ref');
+      }
     });
-    return project;
+    return project.withoutDesign();
   }
 
   Future<void> _publish(
     Project project,
-    Future<void> Function(Directory staging) fill,
-  ) async {
+    Future<void> Function(Directory staging) fill, {
+    Future<void> Function(Directory staging)? restore,
+  }) async {
     await root.create(recursive: true);
     final staging = Directory('${root.path}/$_stagingPrefix${project.id}');
     await staging.create();
     try {
       await fill(staging);
+      if (failNextPublish) {
+        failNextPublish = false;
+        throw const FileSystemException('Simulated publish failure');
+      }
       await _writeAtomic(
         File('${staging.path}/$manifestName'),
         utf8.encode(jsonEncode(project.toJson())),
       );
       await staging.rename(projectDir(project.id).path);
     } catch (_) {
+      if (restore != null) {
+        try {
+          await restore(staging);
+        } on Object {
+          // Keep the staging folder: it still holds the images.
+          rethrow;
+        }
+      }
       if (await staging.exists()) await staging.delete(recursive: true);
       rethrow;
     }
   }
 
-  /// Replaces the manifest atomically.
-  Future<void> save(Project project) => _writeAtomic(
-    manifestFile(project.id),
-    utf8.encode(jsonEncode(project.toJson())),
-  );
+  /// Replaces the manifest atomically. For a Social project whose page is not
+  /// loaded, only title, dates and export records change on disk; the stored
+  /// page, images and schema stay exactly as they are.
+  Future<void> save(Project project) => _serial(project.id, () async {
+    if (project.studio == ProjectStudio.social && project.design == null) {
+      final file = manifestFile(project.id);
+      final json = jsonDecode(await file.readAsString());
+      if (json is! Map<String, Object?> || json['id'] != project.id) {
+        throw const FormatException('Manifest changed');
+      }
+      final light = project.toJsonWithoutDesign();
+      for (final key in ['title', 'updatedAt', 'exports']) {
+        json[key] = light[key];
+      }
+      await _writeAtomic(file, utf8.encode(jsonEncode(json)));
+      return;
+    }
+    if (project.design case final page?) {
+      await _requireAssets(projectDir(project.id), page);
+    }
+    await _writeAtomic(
+      manifestFile(project.id),
+      utf8.encode(jsonEncode(project.toJson())),
+    );
+  });
+
+  /// Reads one whole project, embedded images included. Throws
+  /// [FormatException] for damaged or newer manifests.
+  Future<Project> read(String id) async {
+    final data = jsonDecode(await manifestFile(id).readAsString());
+    if (data is Map &&
+        data['schemaVersion'] is int &&
+        (data['schemaVersion'] as int) > projectSchemaVersion) {
+      throw const FormatException('Newer project');
+    }
+    final project = Project.fromJson(data);
+    if (project.id != id) throw const FormatException('ID mismatch');
+    return project;
+  }
+
+  /// Removes asset and preview files of [id] that [keep] does not name.
+  Future<void> removeUnreferencedAssets(
+    String id, {
+    required Set<String> keep,
+  }) async {
+    for (final folder in [_assets, _previews]) {
+      final dir = Directory('${projectDir(id).path}/$folder');
+      if (await FileSystemEntity.type(dir.path, followLinks: false) !=
+          FileSystemEntityType.directory) {
+        continue;
+      }
+      final ids = {for (final k in keep) k.substring(0, 32)};
+      await for (final entity in dir.list(followLinks: false)) {
+        final name = entity.uri.pathSegments.last;
+        final kept = folder == _assets
+            ? keep.contains(name)
+            : name.length == 36 &&
+                  name.endsWith('.png') &&
+                  ids.contains(name.substring(0, 32));
+        if (!kept && entity is File) await entity.delete();
+      }
+    }
+  }
+
+  /// Deletes every derived preview. Original images are untouched.
+  Future<void> clearPreviews() async {
+    if (!await root.exists()) return;
+    await for (final entity in root.list(followLinks: false)) {
+      final name = entity.uri.pathSegments.where((s) => s.isNotEmpty).last;
+      if (entity is! Directory || !isProjectId(name)) continue;
+      final dir = Directory('${entity.path}/$_previews');
+      if (await FileSystemEntity.type(dir.path, followLinks: false) ==
+          FileSystemEntityType.directory) {
+        await dir.delete(recursive: true);
+      }
+    }
+  }
 
   Future<void> writeThumbnail(String id, Uint8List png) =>
       _writeAtomic(thumbnailFile(id), png);
@@ -289,7 +474,9 @@ class ProjectStore {
     final editing = <String>{};
     await for (final entity in root.list(followLinks: false)) {
       final name = entity.uri.pathSegments.where((s) => s.isNotEmpty).last;
-      if (entity is Directory && name.startsWith(_stagingPrefix)) {
+      if (entity is Directory &&
+          (name.startsWith(_stagingPrefix) ||
+              name.startsWith(_pendingPrefix))) {
         await entity.delete(recursive: true);
         continue;
       }
@@ -310,7 +497,8 @@ class ProjectStore {
         continue;
       }
       try {
-        final project = Project.fromJson(data);
+        // The library keeps outlines only; pages load when a project opens.
+        final project = Project.fromJson(data, outlineOnly: true);
         if (project.id != name) throw const FormatException('ID mismatch');
         projects.add(project);
       } on FormatException {
@@ -351,11 +539,24 @@ class ProjectStore {
   }
 
   Future<ProjectStorageUsage> usage() async {
-    var sources = 0, thumbnails = 0, manifests = 0;
+    var sources = 0, thumbnails = 0, manifests = 0, assets = 0, previews = 0;
     if (!await root.exists()) return const ProjectStorageUsage();
     await for (final entity in root.list(followLinks: false)) {
       if (entity is! Directory) continue;
       await for (final file in entity.list(followLinks: false)) {
+        if (file is Directory) {
+          final name = file.uri.pathSegments.where((s) => s.isNotEmpty).last;
+          if (name != _assets && name != _previews) continue;
+          await for (final f in file.list(followLinks: false)) {
+            if (f is! File) continue;
+            if (name == _assets) {
+              assets += await f.length();
+            } else {
+              previews += await f.length();
+            }
+          }
+          continue;
+        }
         if (file is! File) continue;
         final size = await file.length();
         final name = file.uri.pathSegments.last;
@@ -372,6 +573,8 @@ class ProjectStore {
       sources: sources,
       thumbnails: thumbnails,
       manifests: manifests,
+      assets: assets,
+      previews: previews,
     );
   }
 }

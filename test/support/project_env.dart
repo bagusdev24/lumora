@@ -24,7 +24,11 @@ class TempProjects {
   List<String> get projectIds => projectsRoot.existsSync()
       ? [
           for (final e in projectsRoot.listSync())
-            if (e is Directory && !e.path.contains('.staging'))
+            if (e is Directory &&
+                !e.uri.pathSegments
+                    .where((s) => s.isNotEmpty)
+                    .last
+                    .startsWith('.'))
               e.uri.pathSegments.where((s) => s.isNotEmpty).last,
         ]
       : const [];

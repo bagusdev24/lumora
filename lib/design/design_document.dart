@@ -376,7 +376,9 @@ class DesignLayer {
       text.contains('\n') ||
       width < .02 ||
       height < .02 ||
-      (asset != null && !DesignAsset.readableByFirstRelease(asset!));
+      (asset != null &&
+          !isAssetRef(asset!) &&
+          !DesignAsset.readableByFirstRelease(asset!));
 
   Map<String, Object?> toJson() => {
     'kind': kind.name,
@@ -413,7 +415,9 @@ class DesignLayer {
       }
 
       final asset = read<String?>('asset', null);
-      if (asset != null) DesignAsset.bytes(asset);
+      if (asset != null && !isAssetRef(asset) && _checkImages) {
+        DesignAsset.bytes(asset);
+      }
       Rect? crop;
       if (read<List?>('crop', null) case final values?) {
         if (values.length != 4 || values.any((v) => v is! num)) {
@@ -477,11 +481,26 @@ List<DesignLayer> _identified(List<DesignLayer> layers) {
   ]);
 }
 
+/// Off while the project library reads pages only for their outline: embedded
+/// images are then checked when the project opens.
+bool _checkImages = true;
+
+/// Parses [json] without decoding embedded images.
+DesignDocument readOutline(Object? json) {
+  _checkImages = false;
+  try {
+    return DesignDocument.fromJson(json);
+  } finally {
+    _checkImages = true;
+  }
+}
+
 class DesignDocument {
   static const limit = 100;
   static const assetLimit = 12;
 
-  /// Encoded characters of every embedded image together.
+  /// Encoded characters of every embedded image together. Files are limited
+  /// one by one instead.
   static const assetBudget = 12 * 1024 * 1024;
 
   DesignDocument({
@@ -499,11 +518,13 @@ class DesignDocument {
     this.template,
   }) : layers = _identified(layers) {
     final s = size;
-    var assets = 0, encoded = image?.length ?? 0;
+    int embedded(String? key) =>
+        key == null || isAssetRef(key) ? 0 : key.length;
+    var assets = 0, encoded = embedded(image);
     for (final l in layers) {
       if (l.asset != null) {
         assets++;
-        encoded += l.asset!.length;
+        encoded += embedded(l.asset);
       }
     }
     if (layers.length > limit ||
@@ -616,6 +637,9 @@ class DesignDocument {
     'template': ?template,
   };
 
+  /// True when any image is a file (schema 5). Older builds cannot read it.
+  bool get usesFiles => assets.any(isAssetRef);
+
   /// True when an older Social Studio would drop or reject part of this page.
   bool get extended =>
       !format.legacy ||
@@ -646,7 +670,9 @@ class DesignDocument {
         }
 
         final image = read<String?>('image', null);
-        if (image != null) DesignAsset.bytes(image);
+        if (image != null && !isAssetRef(image) && _checkImages) {
+          DesignAsset.bytes(image);
+        }
         final width = read<num?>('width', null),
             height = read<num?>('height', null);
         return DesignDocument(

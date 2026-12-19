@@ -21,6 +21,7 @@ import '../product/product_mask.dart';
 import '../product/product_mask_store.dart';
 import '../product/product_segmentation.dart';
 import '../product/product_workspace_screen.dart';
+import '../design/design_project.dart' show upgradeDesign;
 import '../design/social_workspace.dart';
 import '../workspace/workspace_screen.dart';
 import 'project_library.dart';
@@ -52,6 +53,23 @@ Future<bool> openProject(
         source.pixelHeight != project.source.height) {
       await media.release();
       throw const FormatException('source dimensions changed');
+    }
+    var opened = project;
+    var postponed = false;
+    if (project.studio == ProjectStudio.social) {
+      try {
+        opened = await library.openDesign(project.id);
+      } on Object {
+        await media.release();
+        rethrow;
+      }
+      try {
+        opened = await upgradeDesign(library, opened);
+      } on Object catch (error) {
+        // The old manifest is untouched and still opens; retried next time.
+        debugPrint('Lumora: design upgrade postponed: ${error.runtimeType}');
+        postponed = true;
+      }
     }
     MaskDocument? mask;
     if (project.product case final product?) {
@@ -99,13 +117,16 @@ Future<bool> openProject(
       await media.release();
       return false;
     }
+    if (postponed) {
+      messenger.showSnackBar(SnackBar(content: Text(copy.designUpgradeLater)));
+    }
     navigator.push(
       exportRoute<void>(
         navigator.context,
-        (_) => project.design != null
+        (_) => project.studio == ProjectStudio.social
             ? SocialWorkspace(
                 media: media,
-                project: project,
+                project: opened,
                 exportOnOpen: exportDesign,
               )
             : project.studio == ProjectStudio.product
@@ -122,7 +143,7 @@ Future<bool> openProject(
 }
 
 void openProjectExport(BuildContext context, Project project) {
-  if (project.design != null) {
+  if (project.studio == ProjectStudio.social) {
     openProject(context, project, exportDesign: true);
     return;
   }
@@ -222,7 +243,7 @@ class _ProjectCard extends StatelessWidget {
     final status = missing
         ? copy.projectSourceMissing
         : _editedLabel(project, context);
-    final subtitle = project.design != null
+    final subtitle = project.studio == ProjectStudio.social
         ? '${copy.socialShortcut} · $status'
         : project.studio == ProjectStudio.product
         ? '${copy.studioProductBadge} · $status'
@@ -1028,6 +1049,26 @@ class _ProjectStorageScreenState extends State<ProjectStorageScreen> {
     );
   }
 
+  /// Previews are derived from the originals, so no confirmation is needed.
+  Future<void> _clearPreviews() async {
+    final copy = AppLocalizations.of(context)!;
+    final library = ProjectServices.read(context)!.notifier!;
+    setState(() => _clearing = true);
+    try {
+      await library.clearPreviews();
+      if (mounted) LumoraSnackbar.show(context, message: copy.previewsCleared);
+    } on FileSystemException {
+      if (mounted) {
+        LumoraSnackbar.show(context, message: copy.projectActionFailed);
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _clearing = false;
+      _usage = _measure();
+    });
+  }
+
   Future<void> _clearExports() async {
     final copy = AppLocalizations.of(context)!;
     final library = ProjectServices.read(context)!.notifier!;
@@ -1134,8 +1175,29 @@ class _ProjectStorageScreenState extends State<ProjectStorageScreen> {
                 projects.sources,
                 note: copy.storageOriginalsNote,
               ),
+              row(
+                copy.storageDesignImages,
+                projects.assets,
+                note: copy.storageDesignImagesNote,
+              ),
               row(copy.storageThumbnails, projects.thumbnails),
               row(copy.storageProjectData, projects.manifests),
+              row(
+                copy.storageDesignPreviews,
+                projects.previews,
+                note: copy.storageDesignPreviewsNote,
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: LumoraButton(
+                  label: copy.clearPreviewsAction,
+                  outlined: true,
+                  onPressed: projects.previews == 0 || _clearing
+                      ? null
+                      : _clearPreviews,
+                ),
+              ),
+              const SizedBox(height: LumoraSpacing.md),
               const Divider(),
               const SizedBox(height: LumoraSpacing.sm),
               row(
