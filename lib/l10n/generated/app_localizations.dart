@@ -5278,6 +5278,1512 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep smaller copy'**
   String get designReduceAction;
+
+  /// No description provided for @cmpStorageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage is not ready yet. Try again in a moment.'**
+  String get cmpStorageUnavailable;
+
+  /// No description provided for @cmpOpenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open campaigns'**
+  String get cmpOpenAction;
+
+  /// No description provided for @cmpStudioIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn one product or a whole catalog into posts, stories and banners in several sizes. Everything is made on this device from layouts, not generative AI.'**
+  String get cmpStudioIntro;
+
+  /// No description provided for @cmpNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New campaign'**
+  String get cmpNewTitle;
+
+  /// No description provided for @cmpNewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New campaign'**
+  String get cmpNewAction;
+
+  /// No description provided for @cmpNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign name'**
+  String get cmpNameLabel;
+
+  /// No description provided for @cmpCreateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get cmpCreateAction;
+
+  /// No description provided for @cmpSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save. Check free storage and try again.'**
+  String get cmpSaveFailed;
+
+  /// No description provided for @cmpRenameAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get cmpRenameAction;
+
+  /// No description provided for @cmpDuplicateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get cmpDuplicateAction;
+
+  /// No description provided for @cmpDuplicateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies the brief, products and choices, not generated designs'**
+  String get cmpDuplicateNote;
+
+  /// No description provided for @cmpDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get cmpDeleteAction;
+
+  /// No description provided for @cmpSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get cmpSaveAction;
+
+  /// No description provided for @cmpCopyName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} copy'**
+  String cmpCopyName(String name);
+
+  /// No description provided for @cmpDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String cmpDeleteTitle(String name);
+
+  /// No description provided for @cmpDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The brief, catalog and campaign photos are deleted. Generated designs stay in Projects.'**
+  String get cmpDeleteBody;
+
+  /// No description provided for @cmpLoadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns couldn’t be read'**
+  String get cmpLoadFailedTitle;
+
+  /// No description provided for @cmpLoadFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your files were not changed. Try again.'**
+  String get cmpLoadFailedBody;
+
+  /// No description provided for @cmpRetryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get cmpRetryAction;
+
+  /// No description provided for @cmpEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No campaigns yet'**
+  String get cmpEmptyTitle;
+
+  /// No description provided for @cmpEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a campaign, add your products, pick layouts and sizes, and Lumora makes every design for you to review.'**
+  String get cmpEmptyBody;
+
+  /// No description provided for @cmpSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search campaigns'**
+  String get cmpSearchHint;
+
+  /// No description provided for @cmpSortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get cmpSortRecent;
+
+  /// No description provided for @cmpSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get cmpSortName;
+
+  /// No description provided for @cmpNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches these filters.'**
+  String get cmpNoMatch;
+
+  /// No description provided for @cmpTooNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with a newer version'**
+  String get cmpTooNewTitle;
+
+  /// No description provided for @cmpTooNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Lumora to open this campaign. It was left unchanged.'**
+  String get cmpTooNewBody;
+
+  /// No description provided for @cmpDamagedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A campaign couldn’t be read'**
+  String get cmpDamagedTitle;
+
+  /// No description provided for @cmpDamagedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its files were left as they are. Other campaigns are not affected.'**
+  String get cmpDamagedBody;
+
+  /// No description provided for @cmpStatusInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation stopped when the app closed. Resume when ready.'**
+  String get cmpStatusInterrupted;
+
+  /// No description provided for @cmpStatusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get cmpStatusPaused;
+
+  /// No description provided for @cmpStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 design failed} other{{count} designs failed}}'**
+  String cmpStatusFailed(int count);
+
+  /// No description provided for @cmpLibraryCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{products, plural, =1{1 product} other{{products} products}}, {designs, plural, =1{1 design} other{{designs} designs}}'**
+  String cmpLibraryCounts(int products, int designs);
+
+  /// No description provided for @cmpUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String cmpUpdated(String date);
+
+  /// No description provided for @cmpExportsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Exported once} other{Exported {count} times}}'**
+  String cmpExportsCount(int count);
+
+  /// No description provided for @cmpMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get cmpMoreActions;
+
+  /// No description provided for @cmpCancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cmpCancelAction;
+
+  /// No description provided for @cmpSetupTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup'**
+  String get cmpSetupTab;
+
+  /// No description provided for @cmpResultsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Results ({count})'**
+  String cmpResultsTab(int count);
+
+  /// No description provided for @cmpBriefStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign brief'**
+  String get cmpBriefStep;
+
+  /// No description provided for @cmpBriefEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Business name, call to action and dates'**
+  String get cmpBriefEmpty;
+
+  /// No description provided for @cmpProductsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get cmpProductsStep;
+
+  /// No description provided for @cmpProductsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add products by hand or from a CSV'**
+  String get cmpProductsEmpty;
+
+  /// No description provided for @cmpProductsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 product} other{{count} products}}, {photos} with a photo'**
+  String cmpProductsSummary(int count, int photos);
+
+  /// No description provided for @cmpBrandStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get cmpBrandStep;
+
+  /// No description provided for @cmpBrandNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack colors, no brand'**
+  String get cmpBrandNone;
+
+  /// No description provided for @cmpPacksStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout packs'**
+  String get cmpPacksStep;
+
+  /// No description provided for @cmpPacksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one or more'**
+  String get cmpPacksEmpty;
+
+  /// No description provided for @cmpFormatsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sizes'**
+  String get cmpFormatsStep;
+
+  /// No description provided for @cmpFormatsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Square, story, banner and more'**
+  String get cmpFormatsEmpty;
+
+  /// No description provided for @cmpInterruptedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Generation stopped with {done} of {total} designs finished. Finished designs are kept; resume from Results.'**
+  String cmpInterruptedNotice(int done, int total);
+
+  /// No description provided for @cmpSetupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Work through the steps in order. You can come back and change anything before generating.'**
+  String get cmpSetupIntro;
+
+  /// No description provided for @cmpReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review designs'**
+  String get cmpReviewAction;
+
+  /// No description provided for @cmpNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product with a photo, a layout pack and a size first.'**
+  String get cmpNotReady;
+
+  /// No description provided for @cmpObjectiveLaunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Product launch'**
+  String get cmpObjectiveLaunch;
+
+  /// No description provided for @cmpObjectiveFlashSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash sale'**
+  String get cmpObjectiveFlashSale;
+
+  /// No description provided for @cmpObjectiveSeasonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal promotion'**
+  String get cmpObjectiveSeasonal;
+
+  /// No description provided for @cmpObjectiveNewArrival.
+  ///
+  /// In en, this message translates to:
+  /// **'New arrival'**
+  String get cmpObjectiveNewArrival;
+
+  /// No description provided for @cmpObjectiveAwareness.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand awareness'**
+  String get cmpObjectiveAwareness;
+
+  /// No description provided for @cmpObjectiveCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Product catalog'**
+  String get cmpObjectiveCatalog;
+
+  /// No description provided for @cmpObjectiveService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service promotion'**
+  String get cmpObjectiveService;
+
+  /// No description provided for @cmpObjectiveEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event promotion'**
+  String get cmpObjectiveEvent;
+
+  /// No description provided for @cmpNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get cmpNameRequired;
+
+  /// No description provided for @cmpDatesInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date is before the start date.'**
+  String get cmpDatesInvalid;
+
+  /// No description provided for @cmpTextTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'A field is longer than allowed. Shorten it and save again.'**
+  String get cmpTextTooLong;
+
+  /// No description provided for @cmpObjectiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Objective'**
+  String get cmpObjectiveLabel;
+
+  /// No description provided for @cmpBusinessLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Business name'**
+  String get cmpBusinessLabel;
+
+  /// No description provided for @cmpCtaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Call to action'**
+  String get cmpCtaLabel;
+
+  /// No description provided for @cmpCtaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on the button, for example “Order on WhatsApp”'**
+  String get cmpCtaHelp;
+
+  /// No description provided for @cmpContactLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get cmpContactLabel;
+
+  /// No description provided for @cmpPromoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotional text'**
+  String get cmpPromoLabel;
+
+  /// No description provided for @cmpPromoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown as written in the badge, instead of a discount calculated from prices'**
+  String get cmpPromoHelp;
+
+  /// No description provided for @cmpDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get cmpDescriptionLabel;
+
+  /// No description provided for @cmpCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get cmpCurrencyLabel;
+
+  /// No description provided for @cmpCurrencyLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Products already have prices in this currency. Remove their prices to change it.'**
+  String get cmpCurrencyLocked;
+
+  /// No description provided for @cmpPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign dates'**
+  String get cmpPeriodLabel;
+
+  /// No description provided for @cmpStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get cmpStartDate;
+
+  /// No description provided for @cmpEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get cmpEndDate;
+
+  /// No description provided for @cmpClearDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear dates'**
+  String get cmpClearDates;
+
+  /// No description provided for @cmpTermsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and conditions'**
+  String get cmpTermsLabel;
+
+  /// No description provided for @cmpUsePacks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Use no packs} =1{Use 1 pack} other{Use {count} packs}}'**
+  String cmpUsePacks(int count);
+
+  /// No description provided for @cmpPacksIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each pack has its own layout for every size. Previews use your first product; the gray area is where its photo goes.'**
+  String get cmpPacksIntro;
+
+  /// No description provided for @cmpSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suits your objective'**
+  String get cmpSuggested;
+
+  /// No description provided for @cmpNeedsSalePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a promotional price or text'**
+  String get cmpNeedsSalePrice;
+
+  /// No description provided for @cmpCustomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom size'**
+  String get cmpCustomTitle;
+
+  /// No description provided for @cmpWidthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Width (px)'**
+  String get cmpWidthLabel;
+
+  /// No description provided for @cmpHeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (px)'**
+  String get cmpHeightLabel;
+
+  /// No description provided for @cmpCustomInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use whole pixels from {min} to {max} on each side, up to 12 megapixels.'**
+  String cmpCustomInvalid(int min, int max);
+
+  /// No description provided for @cmpAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get cmpAddAction;
+
+  /// No description provided for @cmpUseFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Use no sizes} =1{Use 1 size} other{Use {count} sizes}}'**
+  String cmpUseFormats(int count);
+
+  /// No description provided for @cmpFormatsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where the designs will be used. Each size gets its own layout instead of a stretched copy.'**
+  String get cmpFormatsIntro;
+
+  /// No description provided for @cmpCustomLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom size'**
+  String get cmpCustomLabel;
+
+  /// No description provided for @cmpFormatsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Sizes are common starting points, not requirements of any platform.'**
+  String get cmpFormatsNote;
+
+  /// No description provided for @cmpBrandPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a Brand Kit'**
+  String get cmpBrandPick;
+
+  /// No description provided for @cmpBrandPickNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors and logo are copied into this campaign'**
+  String get cmpBrandPickNote;
+
+  /// No description provided for @cmpBrandNoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each pack keeps its own colors'**
+  String get cmpBrandNoneNote;
+
+  /// No description provided for @cmpDeleteProductsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete 1 product?} other{Delete {count} products?}}'**
+  String cmpDeleteProductsTitle(int count);
+
+  /// No description provided for @cmpDeleteProductsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Their photos are removed from this campaign.'**
+  String get cmpDeleteProductsBody;
+
+  /// No description provided for @cmpDeleteProductsUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Their photos are removed from this campaign, and their designs are removed from Results. Designs you edited stay in Projects.'**
+  String get cmpDeleteProductsUsed;
+
+  /// No description provided for @cmpImported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Added 1 product} other{Added {count} products}}'**
+  String cmpImported(int count);
+
+  /// No description provided for @cmpSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String cmpSelected(int count);
+
+  /// No description provided for @cmpImportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV'**
+  String get cmpImportCsv;
+
+  /// No description provided for @cmpAddProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product'**
+  String get cmpAddProduct;
+
+  /// No description provided for @cmpCatalogEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No products yet'**
+  String get cmpCatalogEmptyTitle;
+
+  /// No description provided for @cmpCatalogEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product with its photo and price, or paste a CSV from a spreadsheet.'**
+  String get cmpCatalogEmptyBody;
+
+  /// No description provided for @cmpSearchProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name or SKU'**
+  String get cmpSearchProducts;
+
+  /// No description provided for @cmpSortAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get cmpSortAdded;
+
+  /// No description provided for @cmpSortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get cmpSortPrice;
+
+  /// No description provided for @cmpAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get cmpAllCategories;
+
+  /// No description provided for @cmpCatalogFull.
+  ///
+  /// In en, this message translates to:
+  /// **'A campaign holds up to {max} products.'**
+  String cmpCatalogFull(int max);
+
+  /// No description provided for @cmpNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo'**
+  String get cmpNoPhoto;
+
+  /// No description provided for @cmpPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter digits only, for example 25000 or 25.000.'**
+  String get cmpPriceInvalid;
+
+  /// No description provided for @cmpSaleAbovePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'The promotional price is higher than the regular price.'**
+  String get cmpSaleAbovePrice;
+
+  /// No description provided for @cmpAddProductTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product'**
+  String get cmpAddProductTitle;
+
+  /// No description provided for @cmpEditProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit product'**
+  String get cmpEditProduct;
+
+  /// No description provided for @cmpProductPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Product photo'**
+  String get cmpProductPhoto;
+
+  /// No description provided for @cmpPhotoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The original file is kept at full quality. A transparent PNG cutout from Product Studio works best.'**
+  String get cmpPhotoNote;
+
+  /// No description provided for @cmpChoosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photo'**
+  String get cmpChoosePhoto;
+
+  /// No description provided for @cmpReplacePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace photo'**
+  String get cmpReplacePhoto;
+
+  /// No description provided for @cmpProductNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name'**
+  String get cmpProductNameLabel;
+
+  /// No description provided for @cmpSkuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SKU'**
+  String get cmpSkuLabel;
+
+  /// No description provided for @cmpCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get cmpCategoryLabel;
+
+  /// No description provided for @cmpPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular price ({currency})'**
+  String cmpPriceLabel(String currency);
+
+  /// No description provided for @cmpSalePriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotional price ({currency})'**
+  String cmpSalePriceLabel(String currency);
+
+  /// No description provided for @cmpDiscountNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty when there is no promotion'**
+  String get cmpDiscountNone;
+
+  /// No description provided for @cmpDiscountDerived.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown as {percent}% off, calculated from the two prices'**
+  String cmpDiscountDerived(int percent);
+
+  /// No description provided for @cmpProductCtaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional; replaces the campaign’s call to action for this product'**
+  String get cmpProductCtaHelp;
+
+  /// No description provided for @cmpAvailabilityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability'**
+  String get cmpAvailabilityLabel;
+
+  /// No description provided for @cmpCsvMissingName.
+  ///
+  /// In en, this message translates to:
+  /// **'name is empty'**
+  String get cmpCsvMissingName;
+
+  /// No description provided for @cmpCsvPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'price is not a number'**
+  String get cmpCsvPrice;
+
+  /// No description provided for @cmpCsvSalePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'sale_price is not a number'**
+  String get cmpCsvSalePrice;
+
+  /// No description provided for @cmpCsvCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'currency is not {code}'**
+  String cmpCsvCurrency(String code);
+
+  /// No description provided for @cmpCsvDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'SKU appears earlier in the file'**
+  String get cmpCsvDuplicate;
+
+  /// No description provided for @cmpCsvTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This text is larger than 512 KB. Split it into smaller files.'**
+  String get cmpCsvTooLarge;
+
+  /// No description provided for @cmpCsvTooManyRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Import up to {max} rows at a time.'**
+  String cmpCsvTooManyRows(int max);
+
+  /// No description provided for @cmpCsvQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'A quoted value is not closed near line {line}.'**
+  String cmpCsvQuote(int line);
+
+  /// No description provided for @cmpCsvNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'The first row needs a name column.'**
+  String get cmpCsvNoName;
+
+  /// No description provided for @cmpCsvColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'A column name appears twice in the first row.'**
+  String get cmpCsvColumns;
+
+  /// No description provided for @cmpCsvEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no rows to import.'**
+  String get cmpCsvEmpty;
+
+  /// No description provided for @cmpCsvIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste CSV text from a spreadsheet. The first row names the columns: {columns}. Only name is required.'**
+  String cmpCsvIntro(String columns);
+
+  /// No description provided for @cmpPasteCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste from clipboard'**
+  String get cmpPasteCsv;
+
+  /// No description provided for @cmpCopyExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy example CSV'**
+  String get cmpCopyExample;
+
+  /// No description provided for @cmpExampleCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Example copied. Paste it into a spreadsheet to start.'**
+  String get cmpExampleCopied;
+
+  /// No description provided for @cmpCsvTextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV text'**
+  String get cmpCsvTextLabel;
+
+  /// No description provided for @cmpCsvSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Values are read as plain text. Formulas are not calculated and links are not opened.'**
+  String get cmpCsvSafety;
+
+  /// No description provided for @cmpCsvSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{valid} ready, {invalid} with problems'**
+  String cmpCsvSummary(int valid, int invalid);
+
+  /// No description provided for @cmpCsvIgnored.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignored columns: {columns}'**
+  String cmpCsvIgnored(String columns);
+
+  /// No description provided for @cmpCsvUpdateExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Update 1 product with the same SKU} other{Update {count} products with the same SKU}}'**
+  String cmpCsvUpdateExisting(int count);
+
+  /// No description provided for @cmpCsvUpdateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: rows with an SKU already in the catalog are skipped. Photos are kept either way.'**
+  String get cmpCsvUpdateNote;
+
+  /// No description provided for @cmpCsvRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line}'**
+  String cmpCsvRow(int line);
+
+  /// No description provided for @cmpCsvExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line}, SKU already in the catalog'**
+  String cmpCsvExisting(int line);
+
+  /// No description provided for @cmpCsvAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to add} =1{Add 1 product} other{Add {count} products}}'**
+  String cmpCsvAdd(int count);
+
+  /// No description provided for @cmpCsvPhotosLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos afterwards from each product. Image links in the file are never downloaded.'**
+  String get cmpCsvPhotosLater;
+
+  /// No description provided for @cmpMissingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'a photo'**
+  String get cmpMissingPhoto;
+
+  /// No description provided for @cmpMissingPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'a price'**
+  String get cmpMissingPrice;
+
+  /// No description provided for @cmpMissingDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'a promotional price or text'**
+  String get cmpMissingDiscount;
+
+  /// No description provided for @cmpPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review before generating'**
+  String get cmpPlanTitle;
+
+  /// No description provided for @cmpPlanCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{products, plural, =1{1 product} other{{products} products}} with photos, {packs, plural, =1{1 pack} other{{packs} packs}}, {sizes, plural, =1{1 size} other{{sizes} sizes}}'**
+  String cmpPlanCounts(int products, int packs, int sizes);
+
+  /// No description provided for @cmpPlanNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No new designs} =1{1 design to make} other{{count} designs to make}}'**
+  String cmpPlanNew(int count);
+
+  /// No description provided for @cmpPlanExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 design already exists and is kept} other{{count} designs already exist and are kept}}'**
+  String cmpPlanExisting(int count);
+
+  /// No description provided for @cmpPlanStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'About {size} of storage'**
+  String cmpPlanStorage(String size);
+
+  /// No description provided for @cmpPlanFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} free on this device'**
+  String cmpPlanFree(String size);
+
+  /// No description provided for @cmpPlanOneAtATime.
+  ///
+  /// In en, this message translates to:
+  /// **'Designs are made one at a time while this screen is open. If the app closes, finished designs are kept and you can resume.'**
+  String get cmpPlanOneAtATime;
+
+  /// No description provided for @cmpPlanLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than {count} designs, so you’ll be asked to confirm.'**
+  String cmpPlanLarge(int count);
+
+  /// No description provided for @cmpPlanOverLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'A campaign holds up to {max} designs. Choose fewer products, packs or sizes.'**
+  String cmpPlanOverLimit(int max);
+
+  /// No description provided for @cmpPlanNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'There isn’t enough free storage. Free some space, then review again.'**
+  String get cmpPlanNoSpace;
+
+  /// No description provided for @cmpPlanBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 combination is skipped} other{{count} combinations are skipped}}'**
+  String cmpPlanBlocked(int count);
+
+  /// No description provided for @cmpPlanNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs {fields}'**
+  String cmpPlanNeeds(String fields);
+
+  /// No description provided for @cmpGenerateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to generate} =1{Generate 1 design} other{Generate {count} designs}}'**
+  String cmpGenerateAction(int count);
+
+  /// No description provided for @cmpLargeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate {count} designs?'**
+  String cmpLargeTitle(int count);
+
+  /// No description provided for @cmpLargeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take several minutes and uses storage for each design. Keep the screen open; you can pause between designs.'**
+  String get cmpLargeBody;
+
+  /// No description provided for @cmpProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating designs'**
+  String get cmpProgressTitle;
+
+  /// No description provided for @cmpProgressCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String cmpProgressCount(int done, int total);
+
+  /// No description provided for @cmpProgressNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {product}, {format}, {pack}'**
+  String cmpProgressNow(String product, String format, String pack);
+
+  /// No description provided for @cmpProgressFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 design failed} other{{count} designs failed}}'**
+  String cmpProgressFailed(int count);
+
+  /// No description provided for @cmpProgressStayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this screen open. Pausing or leaving stops after the current design.'**
+  String get cmpProgressStayNote;
+
+  /// No description provided for @cmpProgressPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused. Finished designs are saved.'**
+  String get cmpProgressPaused;
+
+  /// No description provided for @cmpProgressCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Finished designs are saved; the rest are still queued.'**
+  String get cmpProgressCancelled;
+
+  /// No description provided for @cmpProgressStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped because the campaign couldn’t be saved. Free some storage, then resume.'**
+  String get cmpProgressStorage;
+
+  /// No description provided for @cmpProgressDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 design is ready to review} other{{count} designs are ready to review}}'**
+  String cmpProgressDone(int count);
+
+  /// No description provided for @cmpPauseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get cmpPauseAction;
+
+  /// No description provided for @cmpCancelRunAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get cmpCancelRunAction;
+
+  /// No description provided for @cmpResumeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get cmpResumeAction;
+
+  /// No description provided for @cmpRetryFailedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry {count} failed'**
+  String cmpRetryFailedAction(int count);
+
+  /// No description provided for @cmpSkipFailedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip failed'**
+  String get cmpSkipFailedAction;
+
+  /// No description provided for @cmpSeeResults.
+  ///
+  /// In en, this message translates to:
+  /// **'See results'**
+  String get cmpSeeResults;
+
+  /// No description provided for @cmpStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued'**
+  String get cmpStatusDraft;
+
+  /// No description provided for @cmpStatusGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get cmpStatusGenerated;
+
+  /// No description provided for @cmpStatusEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get cmpStatusEdited;
+
+  /// No description provided for @cmpStatusExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported'**
+  String get cmpStatusExported;
+
+  /// No description provided for @cmpStatusFailedItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get cmpStatusFailedItem;
+
+  /// No description provided for @cmpReplaceEditedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Replace 1 edited design?} other{Replace {count} edited designs?}}'**
+  String cmpReplaceEditedTitle(int count);
+
+  /// No description provided for @cmpReplaceEditedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes to these designs will be lost. To keep them, make a copy first from the design preview.'**
+  String get cmpReplaceEditedBody;
+
+  /// No description provided for @cmpReplaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get cmpReplaceAction;
+
+  /// No description provided for @cmpRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Remove 1 design?} other{Remove {count} designs?}}'**
+  String cmpRemoveTitle(int count);
+
+  /// No description provided for @cmpRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Designs you haven’t edited are deleted. Edited designs stay in Projects.'**
+  String get cmpRemoveBody;
+
+  /// No description provided for @cmpRemoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get cmpRemoveAction;
+
+  /// No description provided for @cmpRemoveKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 edited design was kept in Projects} other{{count} edited designs were kept in Projects}}'**
+  String cmpRemoveKept(int count);
+
+  /// No description provided for @cmpResultsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No designs yet'**
+  String get cmpResultsEmptyTitle;
+
+  /// No description provided for @cmpResultsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the setup steps, then review and generate.'**
+  String get cmpResultsEmptyBody;
+
+  /// No description provided for @cmpQueuedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 design is waiting to be generated} other{{count} designs are waiting to be generated}}'**
+  String cmpQueuedNotice(int count);
+
+  /// No description provided for @cmpFilterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get cmpFilterStatus;
+
+  /// No description provided for @cmpFilterFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get cmpFilterFormat;
+
+  /// No description provided for @cmpFilterPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack'**
+  String get cmpFilterPack;
+
+  /// No description provided for @cmpFilterProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get cmpFilterProduct;
+
+  /// No description provided for @cmpListView.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as list'**
+  String get cmpListView;
+
+  /// No description provided for @cmpGridView.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as grid'**
+  String get cmpGridView;
+
+  /// No description provided for @cmpClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get cmpClearSelection;
+
+  /// No description provided for @cmpRegenerateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get cmpRegenerateAction;
+
+  /// No description provided for @cmpExportSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Export 1 design} other{Export {count} designs}}'**
+  String cmpExportSelected(int count);
+
+  /// No description provided for @cmpExportAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to export yet} =1{Export 1 design} other{Export all {count} designs}}'**
+  String cmpExportAll(int count);
+
+  /// No description provided for @cmpTextFit.
+  ///
+  /// In en, this message translates to:
+  /// **'text reduced'**
+  String get cmpTextFit;
+
+  /// No description provided for @cmpTextFitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Some text is long for its space. It was made smaller and may still need a check in the editor.'**
+  String get cmpTextFitNote;
+
+  /// No description provided for @cmpFailedCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Last attempt failed ({code}).'**
+  String cmpFailedCode(String code);
+
+  /// No description provided for @cmpEditDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit in Social Studio'**
+  String get cmpEditDesign;
+
+  /// No description provided for @cmpMakeCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Make an independent copy'**
+  String get cmpMakeCopy;
+
+  /// No description provided for @cmpCopyMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy saved in Projects'**
+  String get cmpCopyMade;
+
+  /// No description provided for @cmpEditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Edits are saved to this design. Regenerating asks first before replacing an edited design.'**
+  String get cmpEditNote;
+
+  /// No description provided for @cmpExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Export 1 design} other{Export {count} designs}}'**
+  String cmpExportTitle(int count);
+
+  /// No description provided for @cmpPngNote.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG keeps transparency and full detail.'**
+  String get cmpPngNote;
+
+  /// No description provided for @cmpJpegNote.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG files are smaller. Transparent areas get the background below.'**
+  String get cmpJpegNote;
+
+  /// No description provided for @cmpJpegBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background for transparent areas'**
+  String get cmpJpegBackground;
+
+  /// No description provided for @cmpWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get cmpWhite;
+
+  /// No description provided for @cmpBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get cmpBlack;
+
+  /// No description provided for @cmpBrandColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand color'**
+  String get cmpBrandColor;
+
+  /// No description provided for @cmpQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality {value}'**
+  String cmpQuality(int value);
+
+  /// No description provided for @cmpZipToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also make a ZIP'**
+  String get cmpZipToggle;
+
+  /// No description provided for @cmpZipNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One file with a folder per size, for sharing'**
+  String get cmpZipNote;
+
+  /// No description provided for @cmpExportSizeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each design exports at its own size from the original photos, one at a time.'**
+  String get cmpExportSizeNote;
+
+  /// No description provided for @cmpExportStart.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Export 1 design} other{Export {count} designs}}'**
+  String cmpExportStart(int count);
+
+  /// No description provided for @cmpErrorMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough memory for a design at this size'**
+  String get cmpErrorMemory;
+
+  /// No description provided for @cmpErrorStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough free storage'**
+  String get cmpErrorStorage;
+
+  /// No description provided for @cmpErrorUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This format isn’t available on this device'**
+  String get cmpErrorUnsupported;
+
+  /// No description provided for @cmpErrorMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'A design or its photo is missing'**
+  String get cmpErrorMissing;
+
+  /// No description provided for @cmpErrorExport.
+  ///
+  /// In en, this message translates to:
+  /// **'The file couldn’t be written'**
+  String get cmpErrorExport;
+
+  /// No description provided for @cmpShareUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing isn’t available here.'**
+  String get cmpShareUnavailable;
+
+  /// No description provided for @cmpExportingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting'**
+  String get cmpExportingTitle;
+
+  /// No description provided for @cmpExportSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Export summary'**
+  String get cmpExportSummary;
+
+  /// No description provided for @cmpZipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the ZIP…'**
+  String get cmpZipping;
+
+  /// No description provided for @cmpExportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} exported'**
+  String cmpExportDone(int done, int total);
+
+  /// No description provided for @cmpExportBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} in total'**
+  String cmpExportBytes(String size);
+
+  /// No description provided for @cmpExportCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Files finished before stopping are kept.'**
+  String get cmpExportCancelled;
+
+  /// No description provided for @cmpExportFailures.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 design wasn’t exported:} other{{count} designs weren’t exported:}}'**
+  String cmpExportFailures(int count);
+
+  /// No description provided for @cmpZipReady.
+  ///
+  /// In en, this message translates to:
+  /// **'ZIP ready, {size}'**
+  String cmpZipReady(String size);
+
+  /// No description provided for @cmpZipFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The ZIP couldn’t be made. The separate files are ready.'**
+  String get cmpZipFailed;
+
+  /// No description provided for @cmpSaveGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Save 1 image to gallery} other{Save {count} images to gallery}}'**
+  String cmpSaveGallery(int count);
+
+  /// No description provided for @cmpGallerySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Saved 1 image to Pictures/Lumora} other{Saved {count} images to Pictures/Lumora}}'**
+  String cmpGallerySaved(int count);
+
+  /// No description provided for @cmpGalleryPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved}; {failed} couldn’t be saved. Try again for the rest.'**
+  String cmpGalleryPartial(int saved, int failed);
+
+  /// No description provided for @cmpShareZip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share ZIP'**
+  String get cmpShareZip;
+
+  /// No description provided for @cmpShareOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get cmpShareOne;
+
+  /// No description provided for @cmpShareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumora opens the share sheet; it doesn’t post anything for you.'**
+  String get cmpShareNote;
 }
 
 class _AppLocalizationsDelegate

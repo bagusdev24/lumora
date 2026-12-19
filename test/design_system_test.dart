@@ -120,6 +120,15 @@ void main() {
           StudioCapability.export,
           StudioCapability.socialSharing,
         });
+      } else if (studio.id == StudioId.campaign) {
+        // Phase 09: batch generation from layouts, never generative AI.
+        // Android runtime checks are still pending.
+        expect(studio.availability, StudioAvailability.earlyAccess);
+        expect(studio.capabilities, {
+          StudioCapability.batchDesign,
+          StudioCapability.projectPersistence,
+          StudioCapability.export,
+        });
       } else {
         expect(studio.availability, StudioAvailability.inDevelopment);
         expect(studio.capabilities, isEmpty);

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Phase 09 · Campaign Studio (early access)
+
+- Added Campaign Studio: a campaign brief, a product catalog, a brand snapshot, 12 layout packs and sizes produce many editable Social designs in one run. Layouts are filled from your data on the device; this is not generative AI.
+- Products can be added by hand or pasted as CSV. Values are read as plain text: formulas are not calculated and links are not opened. Rows with problems are listed with the reason before anything is added.
+- A plan shows how many designs will be made, which product and pack combinations are missing a photo or price, and the storage needed. Large runs ask for confirmation.
+- Designs are generated one at a time with real progress, pause and stop. If the app closes, finished designs are kept and the campaign offers to resume.
+- Every design is an ordinary Social project: edit it in Social Studio, make an independent copy, or keep it after deleting the campaign. Regenerating or removing an edited design asks first.
+- Export saves PNG or JPEG files into one folder per run with readable names, never overwriting, and can also make a ZIP. Save to gallery and Share ZIP use the existing flows; Lumora opens the share sheet and does not post anything.
+- Android runtime checks are PENDING_MANUAL_QA.
+
 ### Phase 08C · Asset storage
 
 - Social images are now stored as the original files inside the project (schema 5) instead of embedded text, so imported photos keep their full resolution, orientation and transparency.

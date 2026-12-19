@@ -215,3 +215,21 @@ The preflight adds one whole original only for PNG and WebP images that are deco
 Images added before a design is first saved go to `projects/.pending-<id>/` and move into the project with the first save. Files that only the closed session's undo history used are removed when the design closes. Pending folders of designs never saved are removed at close or swept at the next launch. The first save checks every named file before moving anything and moves the folders back if publishing fails. A vault runs its file work one task at a time, so an image picked while the first save moves the folders is written to the project afterwards.
 
 A transfer from another studio larger than the limits is stored as a smaller PNG only after the person confirms a dialog that shows both sizes; the stored size is in the file name. Imports through the picker never need this because the asset limits equal the import limits.
+
+## Phase 09 · Campaign storage and generation
+
+A campaign is a folder beside projects with its own manifest and asset vault, not a project type. Generated designs are plain Social schema 5 projects with copied images, so they open in the existing editor, appear in Projects and survive campaign deletion. Social schema 5 is unchanged. Copies cost storage; sharing image files between projects was rejected because deleting one project could break another.
+
+Each output's id is product, pack and size. Its project id is reserved and saved before work starts, and `ProjectStore.create` accepts it, so a retry after an interruption adopts the published project instead of making a second one. Generation runs one design at a time while the screen is open. On reopen, a running design returns to the queue and the job is marked interrupted; nothing resumes on its own. Background generation was rejected for now: it needs a foreground service and device verification.
+
+Edits are detected by a fingerprint of the generated page. Regenerating an edited design asks first; removing it from the campaign keeps the project.
+
+## Phase 09 · Binding, copy and packs
+
+Packs are code (`TemplatePage` with named slots), never loaded from input. Text that does not fit shrinks to at most 70% of its size and the design is marked "text fitted"; it is never cut. The discount is floored and shown only from 1%. A product's own badge text or call to action wins over computed values and the brief. Template filling is described as layout automation, never as AI.
+
+## Phase 09 · CSV, export and storage estimate
+
+CSV is pasted text with a preview, not a file: a document picker for CSV needs a native change that cannot be verified on a device in this phase. Cells are data only; nothing is evaluated or fetched. Export reuses `exportDesign` sequentially into a new folder per run, then renames each file to a safe unique name; existing files are never overwritten. The ZIP is stored rather than deflated (PNG and JPEG barely compress) and streamed with CRC-32, so memory stays at one file. ZIP sharing reuses the native share method with `application/zip`. Multi-file share was deferred.
+
+The plan's storage estimate is an upper bound: each design counts its image and preview files plus 640 KiB, the size of an incompressible 384 px RGBA thumbnail plus 64 KiB for manifest and placeholder source. The first estimate (160 KiB) was unverified; the host benchmark measured 52–62 KiB for photo designs and a test measured 181 KiB for random pixels.

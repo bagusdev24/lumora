@@ -89,10 +89,10 @@ void main() {
     await _tap(tester, 'Mulai berkarya');
     await _tap(tester, 'Jelajahi studio');
     expect(find.text('Studio Foto'), findsOneWidget);
-    expect(find.text('Dalam pengembangan'), findsWidgets);
     await tester.enterText(find.byType(TextField), 'otomotif');
     await tester.pumpAndSettle();
     expect(find.text('Studio Otomotif'), findsOneWidget);
+    expect(find.text('Dalam pengembangan'), findsWidgets);
     expect(find.text('Studio Foto'), findsNothing);
   });
 

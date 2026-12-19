@@ -2907,4 +2907,1121 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get designReduceAction => 'Keep smaller copy';
+
+  @override
+  String get cmpStorageUnavailable =>
+      'Storage is not ready yet. Try again in a moment.';
+
+  @override
+  String get cmpOpenAction => 'Open campaigns';
+
+  @override
+  String get cmpStudioIntro =>
+      'Turn one product or a whole catalog into posts, stories and banners in several sizes. Everything is made on this device from layouts, not generative AI.';
+
+  @override
+  String get cmpNewTitle => 'New campaign';
+
+  @override
+  String get cmpNewAction => 'New campaign';
+
+  @override
+  String get cmpNameLabel => 'Campaign name';
+
+  @override
+  String get cmpCreateAction => 'Create';
+
+  @override
+  String get cmpSaveFailed =>
+      'Couldn’t save. Check free storage and try again.';
+
+  @override
+  String get cmpRenameAction => 'Rename';
+
+  @override
+  String get cmpDuplicateAction => 'Duplicate';
+
+  @override
+  String get cmpDuplicateNote =>
+      'Copies the brief, products and choices, not generated designs';
+
+  @override
+  String get cmpDeleteAction => 'Delete';
+
+  @override
+  String get cmpSaveAction => 'Save';
+
+  @override
+  String cmpCopyName(String name) {
+    return '$name copy';
+  }
+
+  @override
+  String cmpDeleteTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get cmpDeleteBody =>
+      'The brief, catalog and campaign photos are deleted. Generated designs stay in Projects.';
+
+  @override
+  String get cmpLoadFailedTitle => 'Campaigns couldn’t be read';
+
+  @override
+  String get cmpLoadFailedBody => 'Your files were not changed. Try again.';
+
+  @override
+  String get cmpRetryAction => 'Try again';
+
+  @override
+  String get cmpEmptyTitle => 'No campaigns yet';
+
+  @override
+  String get cmpEmptyBody =>
+      'Create a campaign, add your products, pick layouts and sizes, and Lumora makes every design for you to review.';
+
+  @override
+  String get cmpSearchHint => 'Search campaigns';
+
+  @override
+  String get cmpSortRecent => 'Recent';
+
+  @override
+  String get cmpSortName => 'Name';
+
+  @override
+  String get cmpNoMatch => 'Nothing matches these filters.';
+
+  @override
+  String get cmpTooNewTitle => 'Made with a newer version';
+
+  @override
+  String get cmpTooNewBody =>
+      'Update Lumora to open this campaign. It was left unchanged.';
+
+  @override
+  String get cmpDamagedTitle => 'A campaign couldn’t be read';
+
+  @override
+  String get cmpDamagedBody =>
+      'Its files were left as they are. Other campaigns are not affected.';
+
+  @override
+  String get cmpStatusInterrupted =>
+      'Generation stopped when the app closed. Resume when ready.';
+
+  @override
+  String get cmpStatusPaused => 'Paused';
+
+  @override
+  String cmpStatusFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count designs failed',
+      one: '1 design failed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cmpLibraryCounts(int products, int designs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      products,
+      locale: localeName,
+      other: '$products products',
+      one: '1 product',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      designs,
+      locale: localeName,
+      other: '$designs designs',
+      one: '1 design',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String cmpUpdated(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String cmpExportsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exported $count times',
+      one: 'Exported once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpMoreActions => 'More actions';
+
+  @override
+  String get cmpCancelAction => 'Cancel';
+
+  @override
+  String get cmpSetupTab => 'Setup';
+
+  @override
+  String cmpResultsTab(int count) {
+    return 'Results ($count)';
+  }
+
+  @override
+  String get cmpBriefStep => 'Campaign brief';
+
+  @override
+  String get cmpBriefEmpty => 'Business name, call to action and dates';
+
+  @override
+  String get cmpProductsStep => 'Products';
+
+  @override
+  String get cmpProductsEmpty => 'Add products by hand or from a CSV';
+
+  @override
+  String cmpProductsSummary(int count, int photos) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count products',
+      one: '1 product',
+    );
+    return '$_temp0, $photos with a photo';
+  }
+
+  @override
+  String get cmpBrandStep => 'Brand';
+
+  @override
+  String get cmpBrandNone => 'Pack colors, no brand';
+
+  @override
+  String get cmpPacksStep => 'Layout packs';
+
+  @override
+  String get cmpPacksEmpty => 'Choose one or more';
+
+  @override
+  String get cmpFormatsStep => 'Sizes';
+
+  @override
+  String get cmpFormatsEmpty => 'Square, story, banner and more';
+
+  @override
+  String cmpInterruptedNotice(int done, int total) {
+    return 'Generation stopped with $done of $total designs finished. Finished designs are kept; resume from Results.';
+  }
+
+  @override
+  String get cmpSetupIntro =>
+      'Work through the steps in order. You can come back and change anything before generating.';
+
+  @override
+  String get cmpReviewAction => 'Review designs';
+
+  @override
+  String get cmpNotReady =>
+      'Add a product with a photo, a layout pack and a size first.';
+
+  @override
+  String get cmpObjectiveLaunch => 'Product launch';
+
+  @override
+  String get cmpObjectiveFlashSale => 'Flash sale';
+
+  @override
+  String get cmpObjectiveSeasonal => 'Seasonal promotion';
+
+  @override
+  String get cmpObjectiveNewArrival => 'New arrival';
+
+  @override
+  String get cmpObjectiveAwareness => 'Brand awareness';
+
+  @override
+  String get cmpObjectiveCatalog => 'Product catalog';
+
+  @override
+  String get cmpObjectiveService => 'Service promotion';
+
+  @override
+  String get cmpObjectiveEvent => 'Event promotion';
+
+  @override
+  String get cmpNameRequired => 'Enter a name.';
+
+  @override
+  String get cmpDatesInvalid => 'The end date is before the start date.';
+
+  @override
+  String get cmpTextTooLong =>
+      'A field is longer than allowed. Shorten it and save again.';
+
+  @override
+  String get cmpObjectiveLabel => 'Objective';
+
+  @override
+  String get cmpBusinessLabel => 'Business name';
+
+  @override
+  String get cmpCtaLabel => 'Call to action';
+
+  @override
+  String get cmpCtaHelp =>
+      'Shown on the button, for example “Order on WhatsApp”';
+
+  @override
+  String get cmpContactLabel => 'Contact';
+
+  @override
+  String get cmpPromoLabel => 'Promotional text';
+
+  @override
+  String get cmpPromoHelp =>
+      'Shown as written in the badge, instead of a discount calculated from prices';
+
+  @override
+  String get cmpDescriptionLabel => 'Description';
+
+  @override
+  String get cmpCurrencyLabel => 'Currency';
+
+  @override
+  String get cmpCurrencyLocked =>
+      'Products already have prices in this currency. Remove their prices to change it.';
+
+  @override
+  String get cmpPeriodLabel => 'Campaign dates';
+
+  @override
+  String get cmpStartDate => 'Start date';
+
+  @override
+  String get cmpEndDate => 'End date';
+
+  @override
+  String get cmpClearDates => 'Clear dates';
+
+  @override
+  String get cmpTermsLabel => 'Terms and conditions';
+
+  @override
+  String cmpUsePacks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Use $count packs',
+      one: 'Use 1 pack',
+      zero: 'Use no packs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpPacksIntro =>
+      'Each pack has its own layout for every size. Previews use your first product; the gray area is where its photo goes.';
+
+  @override
+  String get cmpSuggested => 'Suits your objective';
+
+  @override
+  String get cmpNeedsSalePrice => 'Needs a promotional price or text';
+
+  @override
+  String get cmpCustomTitle => 'Custom size';
+
+  @override
+  String get cmpWidthLabel => 'Width (px)';
+
+  @override
+  String get cmpHeightLabel => 'Height (px)';
+
+  @override
+  String cmpCustomInvalid(int min, int max) {
+    return 'Use whole pixels from $min to $max on each side, up to 12 megapixels.';
+  }
+
+  @override
+  String get cmpAddAction => 'Add';
+
+  @override
+  String cmpUseFormats(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Use $count sizes',
+      one: 'Use 1 size',
+      zero: 'Use no sizes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpFormatsIntro =>
+      'Choose where the designs will be used. Each size gets its own layout instead of a stretched copy.';
+
+  @override
+  String get cmpCustomLabel => 'Custom size';
+
+  @override
+  String get cmpFormatsNote =>
+      'Sizes are common starting points, not requirements of any platform.';
+
+  @override
+  String get cmpBrandPick => 'Choose a Brand Kit';
+
+  @override
+  String get cmpBrandPickNote =>
+      'Colors and logo are copied into this campaign';
+
+  @override
+  String get cmpBrandNoneNote => 'Each pack keeps its own colors';
+
+  @override
+  String cmpDeleteProductsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count products?',
+      one: 'Delete 1 product?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpDeleteProductsBody =>
+      'Their photos are removed from this campaign.';
+
+  @override
+  String get cmpDeleteProductsUsed =>
+      'Their photos are removed from this campaign, and their designs are removed from Results. Designs you edited stay in Projects.';
+
+  @override
+  String cmpImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added $count products',
+      one: 'Added 1 product',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cmpSelected(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get cmpImportCsv => 'Import CSV';
+
+  @override
+  String get cmpAddProduct => 'Add product';
+
+  @override
+  String get cmpCatalogEmptyTitle => 'No products yet';
+
+  @override
+  String get cmpCatalogEmptyBody =>
+      'Add a product with its photo and price, or paste a CSV from a spreadsheet.';
+
+  @override
+  String get cmpSearchProducts => 'Search name or SKU';
+
+  @override
+  String get cmpSortAdded => 'Added';
+
+  @override
+  String get cmpSortPrice => 'Price';
+
+  @override
+  String get cmpAllCategories => 'All categories';
+
+  @override
+  String cmpCatalogFull(int max) {
+    return 'A campaign holds up to $max products.';
+  }
+
+  @override
+  String get cmpNoPhoto => 'No photo';
+
+  @override
+  String get cmpPriceInvalid =>
+      'Enter digits only, for example 25000 or 25.000.';
+
+  @override
+  String get cmpSaleAbovePrice =>
+      'The promotional price is higher than the regular price.';
+
+  @override
+  String get cmpAddProductTitle => 'Add product';
+
+  @override
+  String get cmpEditProduct => 'Edit product';
+
+  @override
+  String get cmpProductPhoto => 'Product photo';
+
+  @override
+  String get cmpPhotoNote =>
+      'The original file is kept at full quality. A transparent PNG cutout from Product Studio works best.';
+
+  @override
+  String get cmpChoosePhoto => 'Choose photo';
+
+  @override
+  String get cmpReplacePhoto => 'Replace photo';
+
+  @override
+  String get cmpProductNameLabel => 'Product name';
+
+  @override
+  String get cmpSkuLabel => 'SKU';
+
+  @override
+  String get cmpCategoryLabel => 'Category';
+
+  @override
+  String cmpPriceLabel(String currency) {
+    return 'Regular price ($currency)';
+  }
+
+  @override
+  String cmpSalePriceLabel(String currency) {
+    return 'Promotional price ($currency)';
+  }
+
+  @override
+  String get cmpDiscountNone => 'Leave empty when there is no promotion';
+
+  @override
+  String cmpDiscountDerived(int percent) {
+    return 'Shown as $percent% off, calculated from the two prices';
+  }
+
+  @override
+  String get cmpProductCtaHelp =>
+      'Optional; replaces the campaign’s call to action for this product';
+
+  @override
+  String get cmpAvailabilityLabel => 'Availability';
+
+  @override
+  String get cmpCsvMissingName => 'name is empty';
+
+  @override
+  String get cmpCsvPrice => 'price is not a number';
+
+  @override
+  String get cmpCsvSalePrice => 'sale_price is not a number';
+
+  @override
+  String cmpCsvCurrency(String code) {
+    return 'currency is not $code';
+  }
+
+  @override
+  String get cmpCsvDuplicate => 'SKU appears earlier in the file';
+
+  @override
+  String get cmpCsvTooLarge =>
+      'This text is larger than 512 KB. Split it into smaller files.';
+
+  @override
+  String cmpCsvTooManyRows(int max) {
+    return 'Import up to $max rows at a time.';
+  }
+
+  @override
+  String cmpCsvQuote(int line) {
+    return 'A quoted value is not closed near line $line.';
+  }
+
+  @override
+  String get cmpCsvNoName => 'The first row needs a name column.';
+
+  @override
+  String get cmpCsvColumns => 'A column name appears twice in the first row.';
+
+  @override
+  String get cmpCsvEmpty => 'There are no rows to import.';
+
+  @override
+  String cmpCsvIntro(String columns) {
+    return 'Paste CSV text from a spreadsheet. The first row names the columns: $columns. Only name is required.';
+  }
+
+  @override
+  String get cmpPasteCsv => 'Paste from clipboard';
+
+  @override
+  String get cmpCopyExample => 'Copy example CSV';
+
+  @override
+  String get cmpExampleCopied =>
+      'Example copied. Paste it into a spreadsheet to start.';
+
+  @override
+  String get cmpCsvTextLabel => 'CSV text';
+
+  @override
+  String get cmpCsvSafety =>
+      'Values are read as plain text. Formulas are not calculated and links are not opened.';
+
+  @override
+  String cmpCsvSummary(int valid, int invalid) {
+    return '$valid ready, $invalid with problems';
+  }
+
+  @override
+  String cmpCsvIgnored(String columns) {
+    return 'Ignored columns: $columns';
+  }
+
+  @override
+  String cmpCsvUpdateExisting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Update $count products with the same SKU',
+      one: 'Update 1 product with the same SKU',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpCsvUpdateNote =>
+      'Off: rows with an SKU already in the catalog are skipped. Photos are kept either way.';
+
+  @override
+  String cmpCsvRow(int line) {
+    return 'Line $line';
+  }
+
+  @override
+  String cmpCsvExisting(int line) {
+    return 'Line $line, SKU already in the catalog';
+  }
+
+  @override
+  String cmpCsvAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count products',
+      one: 'Add 1 product',
+      zero: 'Nothing to add',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpCsvPhotosLater =>
+      'Add photos afterwards from each product. Image links in the file are never downloaded.';
+
+  @override
+  String get cmpMissingPhoto => 'a photo';
+
+  @override
+  String get cmpMissingPrice => 'a price';
+
+  @override
+  String get cmpMissingDiscount => 'a promotional price or text';
+
+  @override
+  String get cmpPlanTitle => 'Review before generating';
+
+  @override
+  String cmpPlanCounts(int products, int packs, int sizes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      products,
+      locale: localeName,
+      other: '$products products',
+      one: '1 product',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      packs,
+      locale: localeName,
+      other: '$packs packs',
+      one: '1 pack',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      sizes,
+      locale: localeName,
+      other: '$sizes sizes',
+      one: '1 size',
+    );
+    return '$_temp0 with photos, $_temp1, $_temp2';
+  }
+
+  @override
+  String cmpPlanNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count designs to make',
+      one: '1 design to make',
+      zero: 'No new designs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cmpPlanExisting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count designs already exist and are kept',
+      one: '1 design already exists and is kept',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cmpPlanStorage(String size) {
+    return 'About $size of storage';
+  }
+
+  @override
+  String cmpPlanFree(String size) {
+    return '$size free on this device';
+  }
+
+  @override
+  String get cmpPlanOneAtATime =>
+      'Designs are made one at a time while this screen is open. If the app closes, finished designs are kept and you can resume.';
+
+  @override
+  String cmpPlanLarge(int count) {
+    return 'This is more than $count designs, so you’ll be asked to confirm.';
+  }
+
+  @override
+  String cmpPlanOverLimit(int max) {
+    return 'A campaign holds up to $max designs. Choose fewer products, packs or sizes.';
+  }
+
+  @override
+  String get cmpPlanNoSpace =>
+      'There isn’t enough free storage. Free some space, then review again.';
+
+  @override
+  String cmpPlanBlocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count combinations are skipped',
+      one: '1 combination is skipped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cmpPlanNeeds(String fields) {
+    return 'Needs $fields';
+  }
+
+  @override
+  String cmpGenerateAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Generate $count designs',
+      one: 'Generate 1 design',
+      zero: 'Nothing to generate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cmpLargeTitle(int count) {
+    return 'Generate $count designs?';
+  }
+
+  @override
+  String get cmpLargeBody =>
+      'This can take several minutes and uses storage for each design. Keep the screen open; you can pause between designs.';
+
+  @override
+  String get cmpProgressTitle => 'Generating designs';
+
+  @override
+  String cmpProgressCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String cmpProgressNow(String product, String format, String pack) {
+    return 'Now: $product, $format, $pack';
+  }
+
+  @override
+  String cmpProgressFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count designs failed',
+      one: '1 design failed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpProgressStayNote =>
+      'Keep this screen open. Pausing or leaving stops after the current design.';
+
+  @override
+  String get cmpProgressPaused => 'Paused. Finished designs are saved.';
+
+  @override
+  String get cmpProgressCancelled =>
+      'Stopped. Finished designs are saved; the rest are still queued.';
+
+  @override
+  String get cmpProgressStorage =>
+      'Stopped because the campaign couldn’t be saved. Free some storage, then resume.';
+
+  @override
+  String cmpProgressDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count designs are ready to review',
+      one: '1 design is ready to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpPauseAction => 'Pause';
+
+  @override
+  String get cmpCancelRunAction => 'Stop';
+
+  @override
+  String get cmpResumeAction => 'Resume';
+
+  @override
+  String cmpRetryFailedAction(int count) {
+    return 'Retry $count failed';
+  }
+
+  @override
+  String get cmpSkipFailedAction => 'Skip failed';
+
+  @override
+  String get cmpSeeResults => 'See results';
+
+  @override
+  String get cmpStatusDraft => 'Queued';
+
+  @override
+  String get cmpStatusGenerated => 'Generated';
+
+  @override
+  String get cmpStatusEdited => 'Edited';
+
+  @override
+  String get cmpStatusExported => 'Exported';
+
+  @override
+  String get cmpStatusFailedItem => 'Failed';
+
+  @override
+  String cmpReplaceEditedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Replace $count edited designs?',
+      one: 'Replace 1 edited design?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpReplaceEditedBody =>
+      'Your changes to these designs will be lost. To keep them, make a copy first from the design preview.';
+
+  @override
+  String get cmpReplaceAction => 'Replace';
+
+  @override
+  String cmpRemoveTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Remove $count designs?',
+      one: 'Remove 1 design?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpRemoveBody =>
+      'Designs you haven’t edited are deleted. Edited designs stay in Projects.';
+
+  @override
+  String get cmpRemoveAction => 'Remove';
+
+  @override
+  String cmpRemoveKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count edited designs were kept in Projects',
+      one: '1 edited design was kept in Projects',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpResultsEmptyTitle => 'No designs yet';
+
+  @override
+  String get cmpResultsEmptyBody =>
+      'Finish the setup steps, then review and generate.';
+
+  @override
+  String cmpQueuedNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count designs are waiting to be generated',
+      one: '1 design is waiting to be generated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpFilterStatus => 'Status';
+
+  @override
+  String get cmpFilterFormat => 'Size';
+
+  @override
+  String get cmpFilterPack => 'Pack';
+
+  @override
+  String get cmpFilterProduct => 'Product';
+
+  @override
+  String get cmpListView => 'Show as list';
+
+  @override
+  String get cmpGridView => 'Show as grid';
+
+  @override
+  String get cmpClearSelection => 'Clear';
+
+  @override
+  String get cmpRegenerateAction => 'Regenerate';
+
+  @override
+  String cmpExportSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Export $count designs',
+      one: 'Export 1 design',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cmpExportAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Export all $count designs',
+      one: 'Export 1 design',
+      zero: 'Nothing to export yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpTextFit => 'text reduced';
+
+  @override
+  String get cmpTextFitNote =>
+      'Some text is long for its space. It was made smaller and may still need a check in the editor.';
+
+  @override
+  String cmpFailedCode(String code) {
+    return 'Last attempt failed ($code).';
+  }
+
+  @override
+  String get cmpEditDesign => 'Edit in Social Studio';
+
+  @override
+  String get cmpMakeCopy => 'Make an independent copy';
+
+  @override
+  String get cmpCopyMade => 'Copy saved in Projects';
+
+  @override
+  String get cmpEditNote =>
+      'Edits are saved to this design. Regenerating asks first before replacing an edited design.';
+
+  @override
+  String cmpExportTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Export $count designs',
+      one: 'Export 1 design',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpPngNote => 'PNG keeps transparency and full detail.';
+
+  @override
+  String get cmpJpegNote =>
+      'JPEG files are smaller. Transparent areas get the background below.';
+
+  @override
+  String get cmpJpegBackground => 'Background for transparent areas';
+
+  @override
+  String get cmpWhite => 'White';
+
+  @override
+  String get cmpBlack => 'Black';
+
+  @override
+  String get cmpBrandColor => 'Brand color';
+
+  @override
+  String cmpQuality(int value) {
+    return 'Quality $value';
+  }
+
+  @override
+  String get cmpZipToggle => 'Also make a ZIP';
+
+  @override
+  String get cmpZipNote => 'One file with a folder per size, for sharing';
+
+  @override
+  String get cmpExportSizeNote =>
+      'Each design exports at its own size from the original photos, one at a time.';
+
+  @override
+  String cmpExportStart(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Export $count designs',
+      one: 'Export 1 design',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cmpErrorMemory => 'Not enough memory for a design at this size';
+
+  @override
+  String get cmpErrorStorage => 'Not enough free storage';
+
+  @override
+  String get cmpErrorUnsupported =>
+      'This format isn’t available on this device';
+
+  @override
+  String get cmpErrorMissing => 'A design or its photo is missing';
+
+  @override
+  String get cmpErrorExport => 'The file couldn’t be written';
+
+  @override
+  String get cmpShareUnavailable => 'Sharing isn’t available here.';
+
+  @override
+  String get cmpExportingTitle => 'Exporting';
+
+  @override
+  String get cmpExportSummary => 'Export summary';
+
+  @override
+  String get cmpZipping => 'Making the ZIP…';
+
+  @override
+  String cmpExportDone(int done, int total) {
+    return '$done of $total exported';
+  }
+
+  @override
+  String cmpExportBytes(String size) {
+    return '$size in total';
+  }
+
+  @override
+  String get cmpExportCancelled =>
+      'Stopped. Files finished before stopping are kept.';
+
+  @override
+  String cmpExportFailures(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count designs weren’t exported:',
+      one: '1 design wasn’t exported:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cmpZipReady(String size) {
+    return 'ZIP ready, $size';
+  }
+
+  @override
+  String get cmpZipFailed =>
+      'The ZIP couldn’t be made. The separate files are ready.';
+
+  @override
+  String cmpSaveGallery(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $count images to gallery',
+      one: 'Save 1 image to gallery',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cmpGallerySaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saved $count images to Pictures/Lumora',
+      one: 'Saved 1 image to Pictures/Lumora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cmpGalleryPartial(int saved, int failed) {
+    return 'Saved $saved; $failed couldn’t be saved. Try again for the rest.';
+  }
+
+  @override
+  String get cmpShareZip => 'Share ZIP';
+
+  @override
+  String get cmpShareOne => 'Share';
+
+  @override
+  String get cmpShareNote =>
+      'Lumora opens the share sheet; it doesn’t post anything for you.';
 }

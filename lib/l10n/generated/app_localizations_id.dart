@@ -2910,4 +2910,928 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get designReduceAction => 'Simpan lebih kecil';
+
+  @override
+  String get cmpStorageUnavailable =>
+      'Penyimpanan belum siap. Coba lagi sebentar lagi.';
+
+  @override
+  String get cmpOpenAction => 'Buka kampanye';
+
+  @override
+  String get cmpStudioIntro =>
+      'Ubah satu produk atau seluruh katalog menjadi post, story, dan banner dalam beberapa ukuran. Semua dibuat di perangkat ini dari tata letak, bukan AI generatif.';
+
+  @override
+  String get cmpNewTitle => 'Kampanye baru';
+
+  @override
+  String get cmpNewAction => 'Kampanye baru';
+
+  @override
+  String get cmpNameLabel => 'Nama kampanye';
+
+  @override
+  String get cmpCreateAction => 'Buat';
+
+  @override
+  String get cmpSaveFailed =>
+      'Gagal menyimpan. Periksa ruang penyimpanan lalu coba lagi.';
+
+  @override
+  String get cmpRenameAction => 'Ganti nama';
+
+  @override
+  String get cmpDuplicateAction => 'Duplikat';
+
+  @override
+  String get cmpDuplicateNote =>
+      'Menyalin brief, produk, dan pilihan, tanpa desain yang sudah dibuat';
+
+  @override
+  String get cmpDeleteAction => 'Hapus';
+
+  @override
+  String get cmpSaveAction => 'Simpan';
+
+  @override
+  String cmpCopyName(String name) {
+    return 'Salinan $name';
+  }
+
+  @override
+  String cmpDeleteTitle(String name) {
+    return 'Hapus “$name”?';
+  }
+
+  @override
+  String get cmpDeleteBody =>
+      'Brief, katalog, dan foto kampanye akan dihapus. Desain yang sudah dibuat tetap ada di Proyek.';
+
+  @override
+  String get cmpLoadFailedTitle => 'Kampanye tidak dapat dibaca';
+
+  @override
+  String get cmpLoadFailedBody => 'File Anda tidak berubah. Coba lagi.';
+
+  @override
+  String get cmpRetryAction => 'Coba lagi';
+
+  @override
+  String get cmpEmptyTitle => 'Belum ada kampanye';
+
+  @override
+  String get cmpEmptyBody =>
+      'Buat kampanye, tambahkan produk, pilih tata letak dan ukuran, lalu Lumora membuat setiap desain untuk Anda tinjau.';
+
+  @override
+  String get cmpSearchHint => 'Cari kampanye';
+
+  @override
+  String get cmpSortRecent => 'Terbaru';
+
+  @override
+  String get cmpSortName => 'Nama';
+
+  @override
+  String get cmpNoMatch => 'Tidak ada yang cocok dengan filter ini.';
+
+  @override
+  String get cmpTooNewTitle => 'Dibuat dengan versi lebih baru';
+
+  @override
+  String get cmpTooNewBody =>
+      'Perbarui Lumora untuk membuka kampanye ini. Kampanye tidak diubah.';
+
+  @override
+  String get cmpDamagedTitle => 'Satu kampanye tidak dapat dibaca';
+
+  @override
+  String get cmpDamagedBody =>
+      'File-nya dibiarkan apa adanya. Kampanye lain tidak terpengaruh.';
+
+  @override
+  String get cmpStatusInterrupted =>
+      'Pembuatan berhenti saat aplikasi ditutup. Lanjutkan saat siap.';
+
+  @override
+  String get cmpStatusPaused => 'Dijeda';
+
+  @override
+  String cmpStatusFailed(int count) {
+    return '$count desain gagal';
+  }
+
+  @override
+  String cmpLibraryCounts(int products, int designs) {
+    return '$products produk, $designs desain';
+  }
+
+  @override
+  String cmpUpdated(String date) {
+    return 'Diperbarui $date';
+  }
+
+  @override
+  String cmpExportsCount(int count) {
+    return 'Diekspor $count kali';
+  }
+
+  @override
+  String get cmpMoreActions => 'Tindakan lain';
+
+  @override
+  String get cmpCancelAction => 'Batal';
+
+  @override
+  String get cmpSetupTab => 'Pengaturan';
+
+  @override
+  String cmpResultsTab(int count) {
+    return 'Hasil ($count)';
+  }
+
+  @override
+  String get cmpBriefStep => 'Brief kampanye';
+
+  @override
+  String get cmpBriefEmpty => 'Nama usaha, ajakan bertindak, dan tanggal';
+
+  @override
+  String get cmpProductsStep => 'Produk';
+
+  @override
+  String get cmpProductsEmpty => 'Tambahkan produk manual atau dari CSV';
+
+  @override
+  String cmpProductsSummary(int count, int photos) {
+    return '$count produk, $photos dengan foto';
+  }
+
+  @override
+  String get cmpBrandStep => 'Brand';
+
+  @override
+  String get cmpBrandNone => 'Warna pack, tanpa brand';
+
+  @override
+  String get cmpPacksStep => 'Paket tata letak';
+
+  @override
+  String get cmpPacksEmpty => 'Pilih satu atau lebih';
+
+  @override
+  String get cmpFormatsStep => 'Ukuran';
+
+  @override
+  String get cmpFormatsEmpty => 'Persegi, story, banner, dan lainnya';
+
+  @override
+  String cmpInterruptedNotice(int done, int total) {
+    return 'Pembuatan berhenti dengan $done dari $total desain selesai. Desain yang selesai tetap disimpan; lanjutkan dari Hasil.';
+  }
+
+  @override
+  String get cmpSetupIntro =>
+      'Ikuti langkah secara berurutan. Anda dapat kembali dan mengubah apa pun sebelum membuat desain.';
+
+  @override
+  String get cmpReviewAction => 'Tinjau desain';
+
+  @override
+  String get cmpNotReady =>
+      'Tambahkan produk berfoto, paket tata letak, dan ukuran terlebih dahulu.';
+
+  @override
+  String get cmpObjectiveLaunch => 'Peluncuran produk';
+
+  @override
+  String get cmpObjectiveFlashSale => 'Flash sale';
+
+  @override
+  String get cmpObjectiveSeasonal => 'Promosi musiman';
+
+  @override
+  String get cmpObjectiveNewArrival => 'Produk baru';
+
+  @override
+  String get cmpObjectiveAwareness => 'Kenalkan brand';
+
+  @override
+  String get cmpObjectiveCatalog => 'Katalog produk';
+
+  @override
+  String get cmpObjectiveService => 'Promosi layanan';
+
+  @override
+  String get cmpObjectiveEvent => 'Promosi acara';
+
+  @override
+  String get cmpNameRequired => 'Masukkan nama.';
+
+  @override
+  String get cmpDatesInvalid => 'Tanggal selesai sebelum tanggal mulai.';
+
+  @override
+  String get cmpTextTooLong =>
+      'Ada isian yang melebihi batas. Persingkat lalu simpan lagi.';
+
+  @override
+  String get cmpObjectiveLabel => 'Tujuan';
+
+  @override
+  String get cmpBusinessLabel => 'Nama usaha';
+
+  @override
+  String get cmpCtaLabel => 'Ajakan bertindak';
+
+  @override
+  String get cmpCtaHelp => 'Tampil di tombol, misalnya “Pesan via WhatsApp”';
+
+  @override
+  String get cmpContactLabel => 'Kontak';
+
+  @override
+  String get cmpPromoLabel => 'Teks promosi';
+
+  @override
+  String get cmpPromoHelp =>
+      'Tampil apa adanya di lencana, menggantikan diskon yang dihitung dari harga';
+
+  @override
+  String get cmpDescriptionLabel => 'Deskripsi';
+
+  @override
+  String get cmpCurrencyLabel => 'Mata uang';
+
+  @override
+  String get cmpCurrencyLocked =>
+      'Produk sudah memiliki harga dalam mata uang ini. Hapus harganya untuk mengganti.';
+
+  @override
+  String get cmpPeriodLabel => 'Tanggal kampanye';
+
+  @override
+  String get cmpStartDate => 'Tanggal mulai';
+
+  @override
+  String get cmpEndDate => 'Tanggal selesai';
+
+  @override
+  String get cmpClearDates => 'Hapus tanggal';
+
+  @override
+  String get cmpTermsLabel => 'Syarat dan ketentuan';
+
+  @override
+  String cmpUsePacks(int count) {
+    return 'Gunakan $count paket';
+  }
+
+  @override
+  String get cmpPacksIntro =>
+      'Setiap paket punya tata letak sendiri untuk tiap ukuran. Pratinjau memakai produk pertama Anda; area abu-abu adalah tempat fotonya.';
+
+  @override
+  String get cmpSuggested => 'Sesuai tujuan Anda';
+
+  @override
+  String get cmpNeedsSalePrice => 'Perlu harga promo atau teks promosi';
+
+  @override
+  String get cmpCustomTitle => 'Ukuran khusus';
+
+  @override
+  String get cmpWidthLabel => 'Lebar (px)';
+
+  @override
+  String get cmpHeightLabel => 'Tinggi (px)';
+
+  @override
+  String cmpCustomInvalid(int min, int max) {
+    return 'Gunakan piksel bulat dari $min sampai $max per sisi, maksimal 12 megapiksel.';
+  }
+
+  @override
+  String get cmpAddAction => 'Tambah';
+
+  @override
+  String cmpUseFormats(int count) {
+    return 'Gunakan $count ukuran';
+  }
+
+  @override
+  String get cmpFormatsIntro =>
+      'Pilih di mana desain akan dipakai. Setiap ukuran mendapat tata letak sendiri, bukan salinan yang ditarik.';
+
+  @override
+  String get cmpCustomLabel => 'Ukuran khusus';
+
+  @override
+  String get cmpFormatsNote =>
+      'Ukuran ini titik awal yang umum, bukan ketentuan platform mana pun.';
+
+  @override
+  String get cmpBrandPick => 'Pilih Brand Kit';
+
+  @override
+  String get cmpBrandPickNote => 'Warna dan logo disalin ke kampanye ini';
+
+  @override
+  String get cmpBrandNoneNote => 'Setiap paket memakai warnanya sendiri';
+
+  @override
+  String cmpDeleteProductsTitle(int count) {
+    return 'Hapus $count produk?';
+  }
+
+  @override
+  String get cmpDeleteProductsBody => 'Fotonya dihapus dari kampanye ini.';
+
+  @override
+  String get cmpDeleteProductsUsed =>
+      'Fotonya dihapus dari kampanye ini dan desainnya dihapus dari Hasil. Desain yang sudah Anda edit tetap ada di Proyek.';
+
+  @override
+  String cmpImported(int count) {
+    return '$count produk ditambahkan';
+  }
+
+  @override
+  String cmpSelected(int count) {
+    return '$count dipilih';
+  }
+
+  @override
+  String get cmpImportCsv => 'Impor CSV';
+
+  @override
+  String get cmpAddProduct => 'Tambah produk';
+
+  @override
+  String get cmpCatalogEmptyTitle => 'Belum ada produk';
+
+  @override
+  String get cmpCatalogEmptyBody =>
+      'Tambahkan produk dengan foto dan harganya, atau tempel CSV dari spreadsheet.';
+
+  @override
+  String get cmpSearchProducts => 'Cari nama atau SKU';
+
+  @override
+  String get cmpSortAdded => 'Ditambahkan';
+
+  @override
+  String get cmpSortPrice => 'Harga';
+
+  @override
+  String get cmpAllCategories => 'Semua kategori';
+
+  @override
+  String cmpCatalogFull(int max) {
+    return 'Satu kampanye memuat maksimal $max produk.';
+  }
+
+  @override
+  String get cmpNoPhoto => 'Belum ada foto';
+
+  @override
+  String get cmpPriceInvalid =>
+      'Masukkan angka saja, misalnya 25000 atau 25.000.';
+
+  @override
+  String get cmpSaleAbovePrice => 'Harga promo lebih tinggi dari harga normal.';
+
+  @override
+  String get cmpAddProductTitle => 'Tambah produk';
+
+  @override
+  String get cmpEditProduct => 'Edit produk';
+
+  @override
+  String get cmpProductPhoto => 'Foto produk';
+
+  @override
+  String get cmpPhotoNote =>
+      'File asli disimpan dengan kualitas penuh. Potongan PNG transparan dari Product Studio paling cocok.';
+
+  @override
+  String get cmpChoosePhoto => 'Pilih foto';
+
+  @override
+  String get cmpReplacePhoto => 'Ganti foto';
+
+  @override
+  String get cmpProductNameLabel => 'Nama produk';
+
+  @override
+  String get cmpSkuLabel => 'SKU';
+
+  @override
+  String get cmpCategoryLabel => 'Kategori';
+
+  @override
+  String cmpPriceLabel(String currency) {
+    return 'Harga normal ($currency)';
+  }
+
+  @override
+  String cmpSalePriceLabel(String currency) {
+    return 'Harga promo ($currency)';
+  }
+
+  @override
+  String get cmpDiscountNone => 'Kosongkan jika tidak ada promo';
+
+  @override
+  String cmpDiscountDerived(int percent) {
+    return 'Tampil sebagai hemat $percent%, dihitung dari kedua harga';
+  }
+
+  @override
+  String get cmpProductCtaHelp =>
+      'Opsional; menggantikan ajakan bertindak kampanye untuk produk ini';
+
+  @override
+  String get cmpAvailabilityLabel => 'Ketersediaan';
+
+  @override
+  String get cmpCsvMissingName => 'nama kosong';
+
+  @override
+  String get cmpCsvPrice => 'harga bukan angka';
+
+  @override
+  String get cmpCsvSalePrice => 'sale_price bukan angka';
+
+  @override
+  String cmpCsvCurrency(String code) {
+    return 'mata uang bukan $code';
+  }
+
+  @override
+  String get cmpCsvDuplicate => 'SKU sudah muncul sebelumnya di file';
+
+  @override
+  String get cmpCsvTooLarge =>
+      'Teks ini lebih dari 512 KB. Bagi menjadi file yang lebih kecil.';
+
+  @override
+  String cmpCsvTooManyRows(int max) {
+    return 'Impor maksimal $max baris sekaligus.';
+  }
+
+  @override
+  String cmpCsvQuote(int line) {
+    return 'Ada nilai berkutip yang tidak ditutup di sekitar baris $line.';
+  }
+
+  @override
+  String get cmpCsvNoName => 'Baris pertama perlu kolom name.';
+
+  @override
+  String get cmpCsvColumns =>
+      'Ada nama kolom yang muncul dua kali di baris pertama.';
+
+  @override
+  String get cmpCsvEmpty => 'Tidak ada baris untuk diimpor.';
+
+  @override
+  String cmpCsvIntro(String columns) {
+    return 'Tempel teks CSV dari spreadsheet. Baris pertama berisi nama kolom: $columns. Hanya name yang wajib.';
+  }
+
+  @override
+  String get cmpPasteCsv => 'Tempel dari papan klip';
+
+  @override
+  String get cmpCopyExample => 'Salin contoh CSV';
+
+  @override
+  String get cmpExampleCopied =>
+      'Contoh disalin. Tempel ke spreadsheet untuk mulai.';
+
+  @override
+  String get cmpCsvTextLabel => 'Teks CSV';
+
+  @override
+  String get cmpCsvSafety =>
+      'Nilai dibaca sebagai teks biasa. Rumus tidak dihitung dan tautan tidak dibuka.';
+
+  @override
+  String cmpCsvSummary(int valid, int invalid) {
+    return '$valid siap, $invalid bermasalah';
+  }
+
+  @override
+  String cmpCsvIgnored(String columns) {
+    return 'Kolom diabaikan: $columns';
+  }
+
+  @override
+  String cmpCsvUpdateExisting(int count) {
+    return 'Perbarui $count produk dengan SKU yang sama';
+  }
+
+  @override
+  String get cmpCsvUpdateNote =>
+      'Mati: baris dengan SKU yang sudah ada di katalog dilewati. Foto tetap disimpan.';
+
+  @override
+  String cmpCsvRow(int line) {
+    return 'Baris $line';
+  }
+
+  @override
+  String cmpCsvExisting(int line) {
+    return 'Baris $line, SKU sudah ada di katalog';
+  }
+
+  @override
+  String cmpCsvAdd(int count) {
+    return 'Tambahkan $count produk';
+  }
+
+  @override
+  String get cmpCsvPhotosLater =>
+      'Tambahkan foto setelahnya dari tiap produk. Tautan gambar di file tidak pernah diunduh.';
+
+  @override
+  String get cmpMissingPhoto => 'foto';
+
+  @override
+  String get cmpMissingPrice => 'harga';
+
+  @override
+  String get cmpMissingDiscount => 'harga promo atau teks promosi';
+
+  @override
+  String get cmpPlanTitle => 'Tinjau sebelum membuat';
+
+  @override
+  String cmpPlanCounts(int products, int packs, int sizes) {
+    return '$products produk berfoto, $packs paket, $sizes ukuran';
+  }
+
+  @override
+  String cmpPlanNew(int count) {
+    return '$count desain akan dibuat';
+  }
+
+  @override
+  String cmpPlanExisting(int count) {
+    return '$count desain sudah ada dan tetap disimpan';
+  }
+
+  @override
+  String cmpPlanStorage(String size) {
+    return 'Sekitar $size ruang penyimpanan';
+  }
+
+  @override
+  String cmpPlanFree(String size) {
+    return '$size tersedia di perangkat ini';
+  }
+
+  @override
+  String get cmpPlanOneAtATime =>
+      'Desain dibuat satu per satu selama layar ini terbuka. Jika aplikasi tertutup, desain yang selesai tetap disimpan dan Anda dapat melanjutkan.';
+
+  @override
+  String cmpPlanLarge(int count) {
+    return 'Ini lebih dari $count desain, jadi Anda akan diminta konfirmasi.';
+  }
+
+  @override
+  String cmpPlanOverLimit(int max) {
+    return 'Satu kampanye memuat maksimal $max desain. Kurangi produk, paket, atau ukuran.';
+  }
+
+  @override
+  String get cmpPlanNoSpace =>
+      'Ruang penyimpanan tidak cukup. Kosongkan ruang, lalu tinjau lagi.';
+
+  @override
+  String cmpPlanBlocked(int count) {
+    return '$count kombinasi dilewati';
+  }
+
+  @override
+  String cmpPlanNeeds(String fields) {
+    return 'Perlu $fields';
+  }
+
+  @override
+  String cmpGenerateAction(int count) {
+    return 'Buat $count desain';
+  }
+
+  @override
+  String cmpLargeTitle(int count) {
+    return 'Buat $count desain?';
+  }
+
+  @override
+  String get cmpLargeBody =>
+      'Ini dapat memakan beberapa menit dan memakai ruang untuk tiap desain. Biarkan layar terbuka; Anda dapat menjeda di antara desain.';
+
+  @override
+  String get cmpProgressTitle => 'Membuat desain';
+
+  @override
+  String cmpProgressCount(int done, int total) {
+    return '$done dari $total';
+  }
+
+  @override
+  String cmpProgressNow(String product, String format, String pack) {
+    return 'Sekarang: $product, $format, $pack';
+  }
+
+  @override
+  String cmpProgressFailed(int count) {
+    return '$count desain gagal';
+  }
+
+  @override
+  String get cmpProgressStayNote =>
+      'Biarkan layar ini terbuka. Menjeda atau keluar akan berhenti setelah desain saat ini.';
+
+  @override
+  String get cmpProgressPaused => 'Dijeda. Desain yang selesai sudah disimpan.';
+
+  @override
+  String get cmpProgressCancelled =>
+      'Dihentikan. Desain yang selesai tersimpan; sisanya masih dalam antrean.';
+
+  @override
+  String get cmpProgressStorage =>
+      'Berhenti karena kampanye tidak dapat disimpan. Kosongkan ruang, lalu lanjutkan.';
+
+  @override
+  String cmpProgressDone(int count) {
+    return '$count desain siap ditinjau';
+  }
+
+  @override
+  String get cmpPauseAction => 'Jeda';
+
+  @override
+  String get cmpCancelRunAction => 'Hentikan';
+
+  @override
+  String get cmpResumeAction => 'Lanjutkan';
+
+  @override
+  String cmpRetryFailedAction(int count) {
+    return 'Coba lagi $count yang gagal';
+  }
+
+  @override
+  String get cmpSkipFailedAction => 'Lewati yang gagal';
+
+  @override
+  String get cmpSeeResults => 'Lihat hasil';
+
+  @override
+  String get cmpStatusDraft => 'Dalam antrean';
+
+  @override
+  String get cmpStatusGenerated => 'Dibuat';
+
+  @override
+  String get cmpStatusEdited => 'Diedit';
+
+  @override
+  String get cmpStatusExported => 'Diekspor';
+
+  @override
+  String get cmpStatusFailedItem => 'Gagal';
+
+  @override
+  String cmpReplaceEditedTitle(int count) {
+    return 'Ganti $count desain yang sudah diedit?';
+  }
+
+  @override
+  String get cmpReplaceEditedBody =>
+      'Perubahan Anda pada desain ini akan hilang. Untuk menyimpannya, buat salinan dulu dari pratinjau desain.';
+
+  @override
+  String get cmpReplaceAction => 'Ganti';
+
+  @override
+  String cmpRemoveTitle(int count) {
+    return 'Hapus $count desain?';
+  }
+
+  @override
+  String get cmpRemoveBody =>
+      'Desain yang belum diedit akan dihapus. Desain yang sudah diedit tetap ada di Proyek.';
+
+  @override
+  String get cmpRemoveAction => 'Hapus';
+
+  @override
+  String cmpRemoveKept(int count) {
+    return '$count desain yang diedit tetap ada di Proyek';
+  }
+
+  @override
+  String get cmpResultsEmptyTitle => 'Belum ada desain';
+
+  @override
+  String get cmpResultsEmptyBody =>
+      'Selesaikan langkah pengaturan, lalu tinjau dan buat desain.';
+
+  @override
+  String cmpQueuedNotice(int count) {
+    return '$count desain menunggu dibuat';
+  }
+
+  @override
+  String get cmpFilterStatus => 'Status';
+
+  @override
+  String get cmpFilterFormat => 'Ukuran';
+
+  @override
+  String get cmpFilterPack => 'Paket';
+
+  @override
+  String get cmpFilterProduct => 'Produk';
+
+  @override
+  String get cmpListView => 'Tampilkan sebagai daftar';
+
+  @override
+  String get cmpGridView => 'Tampilkan sebagai grid';
+
+  @override
+  String get cmpClearSelection => 'Batal pilih';
+
+  @override
+  String get cmpRegenerateAction => 'Buat ulang';
+
+  @override
+  String cmpExportSelected(int count) {
+    return 'Ekspor $count desain';
+  }
+
+  @override
+  String cmpExportAll(int count) {
+    return 'Ekspor semua $count desain';
+  }
+
+  @override
+  String get cmpTextFit => 'teks diperkecil';
+
+  @override
+  String get cmpTextFitNote =>
+      'Ada teks yang panjang untuk ruangnya. Teks diperkecil dan mungkin perlu dicek di editor.';
+
+  @override
+  String cmpFailedCode(String code) {
+    return 'Percobaan terakhir gagal ($code).';
+  }
+
+  @override
+  String get cmpEditDesign => 'Edit di Social Studio';
+
+  @override
+  String get cmpMakeCopy => 'Buat salinan terpisah';
+
+  @override
+  String get cmpCopyMade => 'Salinan disimpan di Proyek';
+
+  @override
+  String get cmpEditNote =>
+      'Perubahan disimpan ke desain ini. Membuat ulang akan bertanya dulu sebelum mengganti desain yang diedit.';
+
+  @override
+  String cmpExportTitle(int count) {
+    return 'Ekspor $count desain';
+  }
+
+  @override
+  String get cmpPngNote => 'PNG mempertahankan transparansi dan detail penuh.';
+
+  @override
+  String get cmpJpegNote =>
+      'File JPEG lebih kecil. Area transparan diberi latar di bawah ini.';
+
+  @override
+  String get cmpJpegBackground => 'Latar untuk area transparan';
+
+  @override
+  String get cmpWhite => 'Putih';
+
+  @override
+  String get cmpBlack => 'Hitam';
+
+  @override
+  String get cmpBrandColor => 'Warna brand';
+
+  @override
+  String cmpQuality(int value) {
+    return 'Kualitas $value';
+  }
+
+  @override
+  String get cmpZipToggle => 'Buat ZIP juga';
+
+  @override
+  String get cmpZipNote =>
+      'Satu file dengan folder per ukuran, untuk dibagikan';
+
+  @override
+  String get cmpExportSizeNote =>
+      'Setiap desain diekspor pada ukurannya sendiri dari foto asli, satu per satu.';
+
+  @override
+  String cmpExportStart(int count) {
+    return 'Ekspor $count desain';
+  }
+
+  @override
+  String get cmpErrorMemory =>
+      'Memori tidak cukup untuk desain pada ukuran ini';
+
+  @override
+  String get cmpErrorStorage => 'Ruang penyimpanan tidak cukup';
+
+  @override
+  String get cmpErrorUnsupported =>
+      'Format ini tidak tersedia di perangkat ini';
+
+  @override
+  String get cmpErrorMissing => 'Desain atau fotonya tidak ada';
+
+  @override
+  String get cmpErrorExport => 'File tidak dapat ditulis';
+
+  @override
+  String get cmpShareUnavailable => 'Berbagi tidak tersedia di sini.';
+
+  @override
+  String get cmpExportingTitle => 'Mengekspor';
+
+  @override
+  String get cmpExportSummary => 'Ringkasan ekspor';
+
+  @override
+  String get cmpZipping => 'Membuat ZIP…';
+
+  @override
+  String cmpExportDone(int done, int total) {
+    return '$done dari $total diekspor';
+  }
+
+  @override
+  String cmpExportBytes(String size) {
+    return 'Total $size';
+  }
+
+  @override
+  String get cmpExportCancelled =>
+      'Dihentikan. File yang selesai sebelumnya tetap disimpan.';
+
+  @override
+  String cmpExportFailures(int count) {
+    return '$count desain tidak diekspor:';
+  }
+
+  @override
+  String cmpZipReady(String size) {
+    return 'ZIP siap, $size';
+  }
+
+  @override
+  String get cmpZipFailed =>
+      'ZIP tidak dapat dibuat. File terpisah sudah siap.';
+
+  @override
+  String cmpSaveGallery(int count) {
+    return 'Simpan $count gambar ke galeri';
+  }
+
+  @override
+  String cmpGallerySaved(int count) {
+    return '$count gambar disimpan ke Pictures/Lumora';
+  }
+
+  @override
+  String cmpGalleryPartial(int saved, int failed) {
+    return '$saved tersimpan; $failed gagal disimpan. Coba lagi untuk sisanya.';
+  }
+
+  @override
+  String get cmpShareZip => 'Bagikan ZIP';
+
+  @override
+  String get cmpShareOne => 'Bagikan';
+
+  @override
+  String get cmpShareNote =>
+      'Lumora membuka lembar berbagi; Lumora tidak memposting apa pun untuk Anda.';
 }

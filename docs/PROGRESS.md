@@ -573,3 +573,68 @@ Review (`code-review`, medium) found four issues, all fixed with tests watched f
 Visual QA: 16 Flutter renders (ignored `build/social-08c/`), Indonesian light and English dark, 393 × 851: project library, upgraded legacy design, upgrade-postponed notice, missing-image banner and blocked export, export sheet with the image-inclusive memory estimate, storage screen with design images and previews. The banners and dialogs read clearly in both themes. Not captured: the smaller-copy dialog and image import on a device.
 
 Verification with the pinned SDK: format check, analyzer, 479 tests (456 before, 23 added), debug and split release builds and `git diff --check` exited 0. All APKs verify with the Android Debug certificate; do not distribute. The release APKs request only the dynamic receiver permission (the debug APK also has Flutter's `INTERNET`). The only archive name matching the exclusion patterns is AndroidX `annotation-experimental.version`; no ONNX, U²-Net, Python, key or integration-test entries. ARM64 21,597,829 bytes (f37281e 21,532,293), ARMv7 19,627,473, x86_64 22,964,653, debug 194,971,119. Manual package: `build/manual-08c/Lumora-08c-arm64.apk`, SHA-256 starting `822dc17ba673`.
+
+## Phase 09 · Campaign Studio · plan · 2026-12-19 (Claude Code)
+
+Started at 509997e (equal to origin/main) with 479 passing tests, verified. Campaign Studio is `StudioId.campaign`, already registered (in development); the studio count stays 13.
+
+Research (official help pages, 2026-12-19): Canva Bulk Create and Adobe Express Bulk create both build the template first, map one column per field and one row per design, and offer a CSV with the headers filled in. Both cap a batch (Adobe: 99 variations; Canva Sheets: 300 rows). Both treat image URLs as text, so images are assigned separately. Lumora follows the same shape offline: typed fields, a header-only example, bounded rows, and images picked through media import.
+
+Architecture, reusing the Social engine:
+
+- A campaign is a folder `campaigns/<id>/` beside `projects/`, holding `campaign.json` (campaign schema 1, atomic writes) and an `AssetVault` (`assets/`, `previews/`) for product photos and brand logos. No images in JSON.
+- Generation binds a pack layout to one product and one format, then publishes an ordinary Social project (schema 5) with its own copies of the images. Generated designs are edited in the existing Social editor, and stay valid when the campaign is deleted. Social schema 5 is unchanged.
+- Each job item has a stable id (product, pack, format) and reserves its project id before work starts. `ProjectStore.create` gains an optional id, so a retry after an interruption finds the published project instead of creating a second one.
+- One render at a time. The queue persists each transition. On reopen, a running item becomes interrupted and nothing resumes without the person.
+- Edits are detected by a fingerprint of the generated page. Regenerating an edited design needs confirmation.
+- Export calls `exportDesign` sequentially, then renames to safe unique names inside a per-run folder. The ZIP is stored (no compression), streamed file by file, published only when complete, and shared through the existing single-file share contract.
+
+Milestones: 09A model, 09B brief and catalog, 09C CSV, 09D binding and brand, 09E packs and formats, 09F review and editing, 09G queue and recovery, 09H storage, 09I export and ZIP, 09J UI, 09K benchmarks, security and visual QA, 09L verification and docs. The first slice: one product, three formats, editable designs, persistence, sequential export.
+
+### 09 checkpoint · Campaign Studio · 2026-12-19 (Claude Code)
+
+Status: HOST_COMPLETE, Android PENDING_MANUAL_QA. Not committed.
+
+Implemented in `lib/campaign/` (17 files) with small, additive engine changes:
+
+- Model and storage (09A, 09H): `campaign_model.dart` (campaign schema 1, limits: 200 products, 12 packs, 8 sizes, 240 designs, confirmation above 24), `campaign_store.dart` (staging then rename, atomic manifest writes, 4 MiB manifest cap, per-campaign serial saves, sweep of abandoned staging folders, damaged and newer-version reporting, duplicate, delete, unreferenced-asset cleanup). Photo schema 1, Product 2 and Social 3, 4 and 5 are unchanged.
+- Brief and catalog (09B): objective, business, call to action, contact, promotional text, description, terms, currency (IDR, USD, SGD, MYR, EUR) and dates. Products: name, SKU, category, description, price and promotional price in minor units, photo, availability, badge text and call to action. Search, category filter, sort, multi-select delete, duplicate. Currency is locked once products have prices.
+- CSV (09C): `campaign_csv.dart`, RFC 4180 with BOM, quoted line breaks, record line numbers, 512 KiB and 500 rows. Values are text only: formulas are not evaluated and URLs are not fetched. Paste from clipboard, copy the example, row-by-row preview with reasons, merge by SKU when asked. A file picker is DEFERRED (needs a native change that cannot be device-verified now).
+- Binding and brand (09D): `campaign_binding.dart` fills named template slots, applies a brand snapshot (colors and a logo copied into the campaign), shrinks overflowing text to at most 70% and marks the design "text fitted"; text is never cut. Badge precedence: product promo text, then "Save N%" (floored, at least 1%), then the pack default.
+- Packs and sizes (09E): `campaign_packs.dart`, 12 original procedural packs with per-family rectangles (square, portrait, story with safe zones, wide). Presets for every Social format plus custom sizes within the Social canvas limits.
+- Generation and recovery (09F, 09G): `campaign_queue.dart` runs one design at a time, reserves and persists each project id before work, pauses or cancels between designs, maps failures to codes, and stops as interrupted when the campaign cannot be saved. On load, a running design returns to the queue and the job is marked interrupted; nothing resumes without the person. `campaign_generator.dart` publishes an ordinary Social schema 5 project with its own image copies and a thumbnail; a retry adopts an already published project. Edits are detected by page fingerprint; regenerating or removing an edited design asks first, and removing keeps the edited project in Projects.
+- Export (09I): `campaign_export.dart` exports sequentially through `exportDesign` into `exports/campaign-<name>-<time>[-n]/<size>/`, with safe unique names and no overwrite. Optional stored ZIP (`zip_writer.dart`, CRC-32, no ZIP64, written to `.part` and published only when complete). Save to gallery and ZIP share use the existing channel; Lumora says it opens the share sheet and does not post.
+- UI (09J): campaign library (search, sort, rename, duplicate, delete, damaged list), the campaign hub (Setup steps, Results with filters, grid or list, selection, regenerate, remove), plan review with blocked combinations and storage, progress with real counts, design preview with Edit in Social Studio and an independent copy, export settings and summary. Entry from Studios → Campaign Studio (early access, `StudioCapability.batchDesign`). 251 new strings in English and Indonesian.
+
+Engine changes: `TemplatePage` is public with optional slot names; `DesignRenderer.textHeight`; `AssetVault.copyFrom`; `ProjectStore.create` and `ProjectLibrary.create` take an optional reserved id; `ExportPlatform.shareArchive` (Android passes `application/zip` to the existing share method; no Kotlin change).
+
+Verification (host): `dart format` clean, `flutter analyze` no issues, `flutter test` 570 passed (479 before the phase). New tests (91): model 14, binding 14, store 8, generation 12, export and ZIP 11, CSV 18, plan 5, UI 9. The UI tests drive Studios → Campaign Studio → new campaign, and plan → generate → results → export with real files, and check every campaign screen for overflow at 320 dp and 1024 dp with 200% text, plus contrast and tap-target guidelines on setup.
+
+Defects found by the new tests and fixed: the library refresh passed a Future to `setState`, so the list never refreshed and showed a save error; the progress bar's semantics value was text and asserted; an export folder that could not be made left the export screen unclosable; two dialogs disposed their text controllers while still animating; the brief overflowed at 320 dp; pack tiles overflowed at 200% text; the storage estimate's 160 KiB per-design reserve was unverified and too small (now an upper bound of 640 KiB, see decisions).
+
+Benchmarks (host, `flutter test tool/profile_campaign.dart`, macOS desktop test engine, not Android). Inputs: 2400 × 3000 JPEG (0.6 MB, via `sips`), 2400 × 3000 PNG (0.7 MB), 4000 × 5000 transparent PNG (2.6 MB). Previews are made on adoption as the photo picker does.
+
+| Workload | Generate | Per design | Export PNG | ZIP | Peak RSS |
+| --- | --- | --- | --- | --- | --- |
+| 1 × 3 JPEG | 349 ms | 116 ms | 3 files, 456 ms | 22 ms | 377 MB |
+| 5 × 3 PNG | 1,111 ms | 74 ms | 15 files, 2.7 s | 48 ms | 374 MB |
+| 10 × 5 JPEG + PNG | 3.8 s | 75 ms | 50 files, 8.7 s | 171 ms | 401 MB |
+| 20 × 3 mixed with 20 MP PNG | 4.6 s | 76 ms | 60 files, 11.6 s | not run | 427 MB (setup) |
+| 3 × 3 transparent 20 MP PNG | 690 ms | 76 ms | 9 files, 2.6 s | 32 ms | 294 MB |
+
+Disk per design beyond image and preview copies: 52–62 KiB measured. A full-bleed design of random pixels measured 181 KiB (test). Cancel stopped 1 ms after the request with 2 of 18 done. Loading 6 campaigns: 15 ms. Three generate, export and delete cycles of 5 × 3 ended at 193, 205 and 189 MB RSS; no growth trend across three cycles, which does not prove the absence of leaks. Process max RSS 428 MB. Baseline engine RSS was 304 MB.
+
+Visual QA: three capture runs of 60 Flutter renders each (12 screens × 5 configurations) with Plus Jakarta Sans and Material Icons, under ignored `build/campaign-09/`: English light 393 × 851, Indonesian dark 393 × 851, Indonesian light 320 × 568 at 200% text, English dark landscape 852 × 393, Indonesian light tablet 1180 × 820. Reviewed as contact sheets: all five configurations (60 screens) in the second run, the 200% sheet and one tablet screen again after fixes. Fixes from review: floating buttons outside the design system replaced by bottom action buttons; bottom actions capped at 640 dp on tablets; tabs scroll at large text instead of truncating; prices no longer break across lines. Open: results thumbnails are small at 200% text in 320 dp; filter rows scroll horizontally.
+
+Cross-studio: product photos come from the shared photo picker, which also reaches Photo and Product exports saved to the gallery. Direct import from a project is DEFERRED. Generated designs open in the Social editor and appear in Projects.
+
+Builds and APK: see the 09L entry below.
+
+### 09L · Builds and APK · 2026-12-19
+
+- `flutter build apk --debug --no-pub`: built, 195,266,421 bytes.
+- `flutter build apk --release --split-per-abi` (with pub, so `integration_test` is left out; no `IntegrationTestPlugin` in the dex): arm64-v8a 22,516,377 bytes, armeabi-v7a 20,644,325, x86_64 23,948,737.
+- ARM64 against the 08C APK (21,597,829): +918,548 bytes (+4.3%). `libapp.so` +917,504 (Campaign Studio code and 502 strings), Material Icons +1,045. No new assets, native libraries or models.
+- Signatures verify (APK Signature Scheme v2) with the Android Debug certificate: not for distribution. Release permissions: only the AndroidX `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; `INTERNET` appears only in the debug APK (Flutter tooling). Manifest, Kotlin, pubspec and lockfile unchanged.
+- Manual QA copy: `build/manual-09/Lumora-09-arm64.apk`, SHA-256 `8f79d31117a948c5f88c6503a000b5b1a266bfa1d90303c424ad6740da3d8fd3`.
+- `git diff --check` clean. Android runtime: PENDING_MANUAL_QA (no device or emulator used).

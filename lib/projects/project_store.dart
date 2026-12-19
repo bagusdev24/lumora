@@ -150,10 +150,17 @@ class ProjectStore {
     DesignDocument? design,
     Directory? assets,
     DateTime? now,
+
+    /// A reserved id, so an interrupted caller can later find the project.
+    /// Refused when a project directory with this id already exists.
+    String? id,
   }) async {
     final time = (now ?? DateTime.now()).toUtc();
+    if (id != null && await projectDir(id).exists()) {
+      throw StateError('Project id in use');
+    }
     final project = Project(
-      id: newId(),
+      id: id ?? newId(),
       title: title,
       createdAt: time,
       updatedAt: time,

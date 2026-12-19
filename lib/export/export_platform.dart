@@ -77,6 +77,10 @@ abstract interface class ExportPlatform {
   /// Opens the system share sheet for [path]. Completes when the sheet opened;
   /// what the user does next is not observable.
   Future<void> share({required String path, required ExportFormat format});
+
+  /// Opens the system share sheet for a finished ZIP archive in the exports
+  /// directory. Like [share], completing means only that the sheet opened.
+  Future<void> shareArchive({required String path});
 }
 
 class AndroidExportPlatform implements ExportPlatform {
@@ -137,6 +141,10 @@ class AndroidExportPlatform implements ExportPlatform {
   @override
   Future<void> share({required String path, required ExportFormat format}) =>
       _call<void>('share', {'path': path, 'mimeType': format.mimeType});
+
+  @override
+  Future<void> shareArchive({required String path}) =>
+      _call<void>('share', {'path': path, 'mimeType': 'application/zip'});
 }
 
 /// Engine-backed PNG encoding for non-Android hosts and tests. JPEG encoding,
@@ -200,4 +208,8 @@ class HostExportPlatform implements ExportPlatform {
     required String path,
     required ExportFormat format,
   }) async => throw const ExportPlatformException('unsupported');
+
+  @override
+  Future<void> shareArchive({required String path}) async =>
+      throw const ExportPlatformException('unsupported');
 }

@@ -69,3 +69,20 @@ The Social shortcut and studio detail use the existing local photo import. `lib/
 Since the 2026-12-19 pass: `design_editor` and `design_geometry` hold selection, layer operations and snapping; `design_templates` the layouts; `design_autosave` serialized saving; `design_start` blank, template and studio-transfer entry. Social autosaves, so leaving no longer prompts unless saving fails. Designs write schema 3 or 4.
 
 Since Phase 08C: `design_assets.dart` (`AssetVault`) stores Social images as original files under `projects/<id>/assets/` with 1024 px previews in `previews/`, and designs that use them write schema 5. The library keeps only `DesignOutline`s; `ProjectLibrary.openDesign` reads a whole page and `upgradeDesign` moves embedded images of schema 3 and 4 into files when a design opens. Export decodes each image from its original at the drawn size. See [decisions](DECISIONS.md).
+
+## Phase 09 · Campaign Studio
+
+`lib/campaign` turns a brief, a product catalog, a brand snapshot, layout packs and sizes into ordinary Social projects. Campaigns live in private `campaigns/<id>/` beside `projects/`: `campaign.json` (campaign schema 1, no image bytes) and an `AssetVault` with the product photos and logo. The domain (`campaign_model`, `campaign_csv`, `campaign_packs`, `campaign_binding`, `campaign_plan`) has no widget state. `campaign_queue` runs one design at a time and persists every transition; `campaign_generator` publishes each design as a Social schema 5 project that owns copies of its images, so deleting a campaign never affects its designs. `campaign_export` and `zip_writer` export sequentially through the Social `exportDesign`. `campaign_session` connects them for the screens (`campaign_screens`, `campaign_choices`, `campaign_catalog`, `campaign_results`). The studio is early access through `StudioCapability.batchDesign`.
+
+```mermaid
+flowchart LR
+    Brief[Brief and products] --> Plan[Plan: designs, blocked, storage]
+    Packs[Layout packs and sizes] --> Plan
+    Brand[Brand snapshot] --> Plan
+    Plan --> Queue[Queue: one design at a time]
+    Queue --> Project[Social schema 5 project with own images]
+    Project --> Results[Results and Social editor]
+    Results --> Export[Sequential export folder]
+    Export --> Zip[Optional stored ZIP]
+    Export --> Gallery[Gallery and share]
+```

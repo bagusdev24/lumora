@@ -199,6 +199,46 @@ class AssetVault {
     return adoptBytes(await source.readAsBytes(), preview: preview);
   }
 
+  /// Copies asset [ref] of [other] into this vault under the same name,
+  /// byte for byte and without decoding. Both vaults then own a copy, so
+  /// deleting one never breaks the other.
+  Future<void> copyFrom(AssetVault other, String ref) => _serial(() async {
+    final from = other.file(ref), to = file(ref);
+    if (await FileSystemEntity.type(from.path, followLinks: false) !=
+        FileSystemEntityType.file) {
+      throw const AssetRejected('missing');
+    }
+    if (await from.length() > assetLimits.maxBytes) {
+      throw const AssetRejected('size');
+    }
+    if (!await to.exists()) {
+      await _guard(assets);
+      await _copy(from, to);
+    }
+    // The preview is derived data; copying it spares a full decode later.
+    final preview = other.previewFile(ref), mine = previewFile(ref);
+    try {
+      if (await FileSystemEntity.type(preview.path, followLinks: false) ==
+              FileSystemEntityType.file &&
+          !await mine.exists()) {
+        await _guard(previews);
+        await _copy(preview, mine);
+      }
+    } on Object {
+      // Rebuilt from the original when needed.
+    }
+  });
+
+  static Future<void> _copy(File from, File to) async {
+    final temp = File('${to.path}.${ProjectStore.newId()}.tmp');
+    try {
+      await from.copy(temp.path);
+      await temp.rename(to.path);
+    } finally {
+      if (await temp.exists()) await temp.delete();
+    }
+  }
+
   /// Pixel size of an encoded image file, read from its header.
   static Future<(int, int)> measure(File source) async {
     final buffer = await ui.ImmutableBuffer.fromFilePath(source.path);

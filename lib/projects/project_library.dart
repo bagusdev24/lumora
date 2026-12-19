@@ -159,6 +159,7 @@ class ProjectLibrary extends ChangeNotifier {
     required EditState edit,
     DesignDocument? design,
     Directory? assets,
+    String? id,
   }) async {
     final project = await _required.create(
       sourceFile: sourceFile,
@@ -167,6 +168,7 @@ class ProjectLibrary extends ChangeNotifier {
       edit: edit,
       design: design,
       assets: assets,
+      id: id,
     );
     _put(project);
     return project;

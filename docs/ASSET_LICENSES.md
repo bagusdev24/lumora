@@ -29,3 +29,7 @@ The generated files can be bundled in the commercial app subject to the applicab
 ## Phase 08 templates
 
 The 26 Social templates, shapes and the photo placeholder are original procedural artwork drawn by Lumora's own code. Sample names, prices, addresses and phone numbers are placeholders. No asset, font or icon pack was added.
+
+## Phase 09 campaign packs
+
+The 12 Campaign Studio layout packs are original procedural layouts written in Lumora's code on the existing `TemplatePage` builder. Sample copy and prices in previews are placeholders. No template, image, font or icon was copied or added. The benchmark and visual QA images are drawn in code at run time and are not stored in the repository.

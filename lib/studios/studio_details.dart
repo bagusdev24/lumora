@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../campaign/campaign_screens.dart';
 import '../design/design_start.dart';
 import '../design_system/lumora_theme.dart';
 import '../discovery/discovery_widgets.dart';
@@ -54,7 +55,9 @@ class StudioDetails extends StatelessWidget {
                       DiscoveryHeading(studioStatusTitle(studio, copy)),
                       const SizedBox(height: LumoraSpacing.xs),
                       DiscoveryText(
-                        !studio.supports(StudioCapability.mediaImport)
+                        studio.supports(StudioCapability.batchDesign)
+                            ? copy.cmpStudioIntro
+                            : !studio.supports(StudioCapability.mediaImport)
                             ? copy.studioDisabled
                             : switch (studio.id) {
                                 StudioId.photo => copy.photoEarlyAccessBody,
@@ -63,6 +66,14 @@ class StudioDetails extends StatelessWidget {
                                 _ => copy.studioDisabled,
                               },
                       ),
+                      if (studio.supports(StudioCapability.batchDesign)) ...[
+                        const SizedBox(height: LumoraSpacing.sm),
+                        LumoraButton(
+                          label: copy.cmpOpenAction,
+                          icon: Icons.campaign_outlined,
+                          onPressed: () => openCampaigns(context),
+                        ),
+                      ],
                       if (studio.supports(StudioCapability.mediaImport)) ...[
                         const SizedBox(height: LumoraSpacing.sm),
                         LumoraButton(

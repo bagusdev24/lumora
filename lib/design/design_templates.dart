@@ -24,7 +24,7 @@ class DesignTemplate {
   final TemplateCategory category;
   final DesignFormat format;
   final String en, idName;
-  final void Function(_Page) _build;
+  final void Function(TemplatePage) _build;
 
   String name(String language) => language == 'id' ? idName : en;
 
@@ -33,7 +33,7 @@ class DesignTemplate {
       build('en').layers.any((l) => l.kind == LayerKind.photo);
 
   DesignDocument build(String language) {
-    final page = _Page(format, language == 'id');
+    final page = TemplatePage(format, language == 'id');
     _build(page);
     return DesignDocument(
       format: format,
@@ -47,8 +47,9 @@ class DesignTemplate {
 }
 
 /// Positions are left, top, width and height as fractions of the page.
-class _Page {
-  _Page(this.format, this.indonesian);
+/// A layer name marks a slot that Campaign Studio fills with data.
+class TemplatePage {
+  TemplatePage(this.format, this.indonesian);
   final DesignFormat format;
   final bool indonesian;
   final layers = <DesignLayer>[];
@@ -69,9 +70,13 @@ class _Page {
     double h, {
     ShapeKind shape = ShapeKind.rectangle,
     double corner = 0,
+    String name = '',
+    LayerFit? fit,
   }) => layers.add(
     DesignLayer(
       kind: LayerKind.photo,
+      name: name,
+      fit: fit,
       x: l + w / 2,
       y: t + h / 2,
       width: w,
@@ -93,9 +98,11 @@ class _Page {
     double angle = 0,
     double corner = 0,
     double stroke = 0,
+    String name = '',
   }) => layers.add(
     DesignLayer(
       kind: LayerKind.shape,
+      name: name,
       x: l + w / 2,
       y: t + h / 2,
       width: w,
@@ -142,9 +149,12 @@ class _Page {
     double lineHeight = 1.15,
     bool italic = false,
     bool shadow = false,
+    String name = '',
+    TextAnchor anchor = TextAnchor.middle,
   }) => layers.add(
     DesignLayer(
       kind: LayerKind.text,
+      name: name,
       text: indonesian ? id : en,
       x: l + w / 2,
       y: t + h / 2,
@@ -160,6 +170,7 @@ class _Page {
         lineHeight: lineHeight,
         italic: italic,
         shadow: shadow,
+        anchor: anchor,
       ),
     ),
   );

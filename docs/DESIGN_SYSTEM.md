@@ -81,3 +81,5 @@ Use tested role pairs for normal text (4.5:1), focus, and meaningful graphics (3
 [Flutter accessibility testing](https://docs.flutter.dev/ui/accessibility/accessibility-testing), verified 2026-12-15.
 
 Social keeps media on the neutral editor surface. The selection outline and zoom are view-only. The two horizontal strips separate creation and page tools from selected-layer and viewport actions. Brand colors affect artwork only. On small screens scroll each row independently. Layer position, extent and angle can also be edited through sliders.
+
+Campaign Studio follows the same roles. The main action of a screen sits in a bottom bar (`actionBarPadding`): full width on phones, at most 640 dp and centred on wide screens. No floating action buttons. Setup is a numbered list of steps with a check when done. Pack tiles show a real render with a neutral photo area; their height grows with the text size. Prices never wrap across lines; in a narrow list at large text they scale down. Status words (Draft, Generated, Edited, Exported, Failed) are text, not color alone. Tabs scroll at large text sizes instead of truncating.

@@ -275,39 +275,22 @@ class DesignRenderer extends CustomPainter {
     }
   }
 
+  /// Height of [l]'s text laid out as it is painted at its box width on a
+  /// page of [page] pixels. Null for a layer without a text style.
+  static double? textHeight(DesignLayer l, Size page) {
+    final s = l.style;
+    if (l.kind != LayerKind.text || s == null) return null;
+    final painter = _styledPainter(l, s, page.width * l.width, null);
+    try {
+      return painter.height;
+    } finally {
+      painter.dispose();
+    }
+  }
+
   void _styledText(Canvas canvas, Rect box, DesignLayer l, TextSpec s) {
-    TextPainter layout(Paint? stroke) => TextPainter(
-      text: TextSpan(
-        text: l.text,
-        style: TextStyle(
-          fontFamily: _family,
-          fontWeight: l.bold ? FontWeight.w700 : FontWeight.w400,
-          fontStyle: s.italic ? FontStyle.italic : FontStyle.normal,
-          decoration: s.underline ? TextDecoration.underline : null,
-          decorationColor: Color(l.color),
-          fontSize: s.size,
-          letterSpacing: s.spacing,
-          height: s.lineHeight,
-          color: stroke == null ? Color(l.color) : null,
-          foreground: stroke,
-          shadows: s.shadow && stroke == null
-              ? [
-                  Shadow(
-                    color: const Color(0x99000000),
-                    offset: Offset(0, s.size * .06),
-                    blurRadius: s.size * .12,
-                  ),
-                ]
-              : null,
-        ),
-      ),
-      textAlign: switch (s.align) {
-        TextAlignment.left => TextAlign.left,
-        TextAlignment.center => TextAlign.center,
-        TextAlignment.right => TextAlign.right,
-      },
-      textDirection: TextDirection.ltr,
-    )..layout(minWidth: box.width, maxWidth: box.width);
+    TextPainter layout(Paint? stroke) =>
+        _styledPainter(l, s, box.width, stroke);
 
     void draw(TextPainter painter) {
       try {
@@ -335,6 +318,44 @@ class DesignRenderer extends CustomPainter {
     }
     draw(layout(null));
   }
+
+  static TextPainter _styledPainter(
+    DesignLayer l,
+    TextSpec s,
+    double width,
+    Paint? stroke,
+  ) => TextPainter(
+    text: TextSpan(
+      text: l.text,
+      style: TextStyle(
+        fontFamily: _family,
+        fontWeight: l.bold ? FontWeight.w700 : FontWeight.w400,
+        fontStyle: s.italic ? FontStyle.italic : FontStyle.normal,
+        decoration: s.underline ? TextDecoration.underline : null,
+        decorationColor: Color(l.color),
+        fontSize: s.size,
+        letterSpacing: s.spacing,
+        height: s.lineHeight,
+        color: stroke == null ? Color(l.color) : null,
+        foreground: stroke,
+        shadows: s.shadow && stroke == null
+            ? [
+                Shadow(
+                  color: const Color(0x99000000),
+                  offset: Offset(0, s.size * .06),
+                  blurRadius: s.size * .12,
+                ),
+              ]
+            : null,
+      ),
+    ),
+    textAlign: switch (s.align) {
+      TextAlignment.left => TextAlign.left,
+      TextAlignment.center => TextAlign.center,
+      TextAlignment.right => TextAlign.right,
+    },
+    textDirection: TextDirection.ltr,
+  )..layout(minWidth: width, maxWidth: width);
 
   /// Renders at [edge] on the long side, or at the page size.
   Future<ui.Image> render([int? edge]) async {

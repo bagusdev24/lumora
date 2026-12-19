@@ -17,10 +17,11 @@ void main() {
     await tester.tap(find.text('Explore studios'));
     await tester.pumpAndSettle();
     expect(find.text('Photo Studio'), findsOneWidget);
-    expect(find.text('In development'), findsWidgets);
+    expect(find.text('Early access'), findsWidgets);
     await tester.enterText(find.byType(TextField), 'automotive');
     await tester.pumpAndSettle();
     expect(find.text('Automotive Studio'), findsOneWidget);
+    expect(find.text('In development'), findsWidgets);
     expect(find.text('Photo Studio'), findsNothing);
     await tester.tap(find.text('Profile').first);
     await tester.pumpAndSettle();

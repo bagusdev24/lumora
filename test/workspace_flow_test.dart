@@ -171,7 +171,7 @@ void main() {
     await tester.tap(find.text('Studios'));
     await tester.pumpAndSettle();
     expect(find.text('Early access: import and preview'), findsOneWidget);
-    expect(find.text('In development'), findsWidgets);
+    expect(find.text('Early access'), findsWidgets);
     await tester.tap(find.text('Photo Studio'));
     await tester.pumpAndSettle();
     expect(find.text('Early access: import and preview'), findsOneWidget);

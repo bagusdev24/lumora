@@ -111,3 +111,28 @@ Pakai APK 08C (`build/manual-08c/Lumora-08c-arm64.apk`). Untuk 08c.1, pasang 08C
 | 08c.9 | Buat 30+ desain berfoto, tutup paksa, buka aplikasi | Daftar proyek cepat terbuka; catat waktu, panas, dan crash |
 | 08c.10 | Desain dengan 12 foto besar: geser, ekspor 2048 px lima kali | Catat tersendat, panas, crash, atau pesan memori |
 | 08c.11 | Tutup paksa tepat setelah menambah foto, buka lagi | Proyek bisa dipulihkan atau foto tidak ada; tidak ada kotak abu-abu tanpa penjelasan |
+
+### Phase 09 · Studio Kampanye
+
+Pakai APK 09 (`build/manual-09/Lumora-09-arm64.apk`, SHA-256 `8f79d31117a948c5f88c6503a000b5b1a266bfa1d90303c424ad6740da3d8fd3`, ditandatangani debug, hanya untuk uji). Pasang di atas APK 08C tanpa uninstall agar proyek lama ikut. Kasus 05–08C di atas tetap berlaku. Semua kasus PENDING_MANUAL_QA. Simpan ke galeri dan lembar berbagi diuji manual oleh pemilik, bukan otomatis.
+
+| ID | Langkah | Hasil yang diharapkan |
+| --- | --- | --- |
+| 09.1 | Studio → Studio Kampanye → Buka kampanye → Kampanye baru | Kampanye terbuka di tab Pengaturan; tombol Tinjau desain nonaktif dengan penjelasan |
+| 09.2 | Isi brief (nama usaha, ajakan bertindak, tanggal), simpan, keluar dan masuk lagi | Isian tetap tersimpan |
+| 09.3 | Tambah 3 produk dengan foto kamera resolusi penuh, harga dan harga promo | Daftar produk menampilkan foto dan harga utuh |
+| 09.4 | Impor CSV: salin contoh, tempel, lalu tambahkan baris dengan `=1+1` dan harga salah | Baris bermasalah tampil dengan alasan; `=1+1` tersimpan sebagai teks |
+| 09.5 | Pilih paket Peluncuran produk dan Flash sale, ukuran Post, Story, Banner | Pratinjau paket memakai produk pertama |
+| 09.6 | Tinjau desain → Buat | Hitungan naik satu per satu; selesai dengan 18 desain; catat waktu total dan panas |
+| 09.7 | Saat membuat, tekan Jeda, lalu Lanjutkan | Berhenti setelah desain yang sedang dibuat; lanjut tanpa duplikat |
+| 09.8 | Saat membuat, tutup paksa aplikasi, buka lagi kampanye | Desain selesai tetap ada; muncul pemberitahuan terhenti; Lanjutkan menyelesaikan sisanya tanpa duplikat |
+| 09.9 | Buka satu hasil → Edit di Social Studio, ubah teks, kembali | Status menjadi Diedit; Buat ulang meminta konfirmasi |
+| 09.10 | Hapus kampanye, buka Proyek | Semua desain hasil kampanye tetap ada dan bisa dibuka |
+| 09.11 | Ekspor semua sebagai PNG dengan ZIP | Ringkasan menunjukkan jumlah dan ukuran nyata; ZIP siap |
+| 09.12 | Simpan ke galeri (manual) | Semua gambar ada di Pictures/Lumora dengan nama yang terbaca |
+| 09.13 | Bagikan ZIP (manual, ke penerima uji, bukan akun pribadi) | Lembar berbagi terbuka dengan satu berkas ZIP; tidak ada yang terkirim otomatis |
+| 09.14 | Ekspor JPEG dengan latar warna brand | Berkas JPEG dengan latar yang dipilih |
+| 09.15 | Kampanye 20 produk × 3 ukuran dengan PNG transparan besar | Catat waktu, panas, pesan memori, atau crash |
+| 09.16 | Penyimpanan hampir penuh, Tinjau desain | Rencana menyatakan ruang tidak cukup dan tombol Buat nonaktif |
+| 09.17 | TalkBack pada langkah Pengaturan, kartu hasil, dan progres | Semua kontrol bernama; progres dibacakan |
+| 09.18 | Teks 200% dan layar landscape | Tidak ada teks terpotong yang menyembunyikan arti; semua dapat digulir |

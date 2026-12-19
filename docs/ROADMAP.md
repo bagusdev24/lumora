@@ -38,6 +38,25 @@ Phase 07Q host stabilization is complete. Android remains PENDING_MANUAL_QA unde
 
 Deliver the Post and Story workflow through export before expanding formats. Keep the design engine independent of studio navigation.
 
+## Phase 09 · Campaign Studio
+
+| Step | Deliverable | Status |
+| --- | --- | --- |
+| 09A | Audit, research, campaign domain model | Host verified |
+| 09B | Brief and product catalog | Host verified |
+| 09C | CSV paste import with row preview | Host verified; file picker deferred |
+| 09D | Data binding and brand snapshot | Host verified |
+| 09E | 12 layout packs and multi-size generation | Host verified |
+| 09F | Review, preview and editing in Social Studio | Host verified |
+| 09G | Sequential queue, pause, cancel and recovery | Host verified |
+| 09H | File-backed campaign storage | Host verified |
+| 09I | Batch export, ZIP, gallery and share | Host verified; gallery and share on device pending |
+| 09J | Responsive bilingual UI and accessibility | Host verified; TalkBack pending |
+| 09K | Benchmarks, security self-review, visual QA | Host only |
+| 09L | Verification, docs and APK | Android PENDING_MANUAL_QA |
+
+Deferred: CSV and XLSX file picking, direct import from Photo or Product projects, multi-file share, background generation while the app is closed, and per-product copy variations. Phase 10 has not started.
+
 ## Phase 08C · Asset storage and memory (2026-12-19)
 
 A milestone after the Phase 08 quality gate, separate from step 08C above. Host-complete: file-backed Social images (schema 5), lazy upgrade of schema 3 and 4 designs, an outline-only project library, original-quality import with bounded previews, export decoding at drawn size, ownership and cleanup, and storage categories. Android checks 08c.1–08c.11 in the [manual checklist](MANUAL_ANDROID_QA.md) remain PENDING_MANUAL_QA. Phase 09 has not started.

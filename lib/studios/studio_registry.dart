@@ -43,6 +43,10 @@ enum StudioCapability {
   /// Never automatic segmentation.
   productComposition,
   layeredDesign,
+
+  /// Campaign Studio: many editable designs from a brief, a product
+  /// catalog, layout packs, and formats. Layout filling, not generative AI.
+  batchDesign,
 }
 
 class StudioDefinition {
@@ -116,6 +120,11 @@ const implementedCapabilities = <StudioId, Set<StudioCapability>>{
     StudioCapability.projectPersistence,
     StudioCapability.export,
     StudioCapability.socialSharing,
+  },
+  StudioId.campaign: {
+    StudioCapability.batchDesign,
+    StudioCapability.projectPersistence,
+    StudioCapability.export,
   },
 };
 
