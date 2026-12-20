@@ -20,7 +20,7 @@ Use the pinned SDK: `.fvm/flutter_sdk/bin/flutter` and `.fvm/flutter_sdk/bin/dar
 git diff --check
 ```
 
-On-device suite (follow [device QA](docs/DEVICE_QA.md) first): `.fvm/flutter_sdk/bin/flutter test integration_test/photo_studio_test.dart -d <serial>`. Build release artifacts without `--no-pub`, so the dev-only `integration_test` plugin is left out of the generated registrant.
+On-device suite (follow [device QA](docs/DEVICE_QA.md) first; **it can uninstall Lumora and erase all its projects on that device**): `.fvm/flutter_sdk/bin/flutter test integration_test/photo_studio_test.dart -d <serial>`. Build release artifacts without `--no-pub`, so the dev-only `integration_test` plugin is left out of the generated registrant.
 
 Regenerate localizations with `.fvm/flutter_sdk/bin/flutter gen-l10n` after editing `lib/l10n/*.arb`. Never hand-edit `lib/l10n/generated`.
 

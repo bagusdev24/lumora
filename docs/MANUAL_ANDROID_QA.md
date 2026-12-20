@@ -114,7 +114,7 @@ Pakai APK 08C (`build/manual-08c/Lumora-08c-arm64.apk`). Untuk 08c.1, pasang 08C
 
 ### Phase 09 · Studio Kampanye
 
-Pakai APK 09 (`build/manual-09/Lumora-09-arm64.apk`, SHA-256 `8f79d31117a948c5f88c6503a000b5b1a266bfa1d90303c424ad6740da3d8fd3`, ditandatangani debug, hanya untuk uji). Pasang di atas APK 08C tanpa uninstall agar proyek lama ikut. Kasus 05–08C di atas tetap berlaku. Semua kasus PENDING_MANUAL_QA. Simpan ke galeri dan lembar berbagi diuji manual oleh pemilik, bukan otomatis.
+Pakai APK 09 r2 (`build/manual-09/Lumora-09-arm64-r2.apk`, SHA-256 `0bc3a08d472a5a2ced1b2ef7e8aa5f7c8bd4cb35ec2afe122e89a3087b6ab8d9`, sudah berisi perbaikan pemulihan, ditandatangani debug, hanya untuk uji). Pasang di atas APK 08C tanpa uninstall agar proyek lama ikut. Kasus 05–08C di atas tetap berlaku. Semua kasus PENDING_MANUAL_QA. Simpan ke galeri dan lembar berbagi diuji manual oleh pemilik, bukan otomatis.
 
 | ID | Langkah | Hasil yang diharapkan |
 | --- | --- | --- |
@@ -136,3 +136,26 @@ Pakai APK 09 (`build/manual-09/Lumora-09-arm64.apk`, SHA-256 `8f79d31117a948c5f8
 | 09.16 | Penyimpanan hampir penuh, Tinjau desain | Rencana menyatakan ruang tidak cukup dan tombol Buat nonaktif |
 | 09.17 | TalkBack pada langkah Pengaturan, kartu hasil, dan progres | Semua kontrol bernama; progres dibacakan |
 | 09.18 | Teks 200% dan layar landscape | Tidak ada teks terpotong yang menyembunyikan arti; semua dapat digulir |
+
+### Phase 10 · Video dan Audio (rencana)
+
+Belum ada fitur video atau audio untuk diuji. Hanya 10.0 yang bisa dijalankan sekarang, oleh pemilik, setelah membaca [device QA](DEVICE_QA.md). Kasus lain berlaku saat fiturnya ada. Semua PENDING_MANUAL_QA. Pakai klip sintetis atau klip uji, bukan media pribadi.
+
+**Peringatan 10.0:** perintah ini dapat meng-uninstall Lumora dan menghapus semua proyek, kampanye, dan preset di HP itu, juga bila memakai `--no-uninstall`. Jalankan hanya di HP tanpa Lumora atau yang datanya boleh hilang, jangan di HP yang dipakai untuk uji 05–09.
+
+| ID | Langkah | Hasil yang diharapkan |
+| --- | --- | --- |
+| 10.0 | `.fvm/flutter_sdk/bin/flutter test --no-uninstall integration_test/multimedia_probe_test.dart -d <serial>` | Lulus; catat daftar codec dan ukuran H.264 yang didukung, beserta model HP dan versi Android |
+| 10.1 | Impor video MP4 potret dan lanskap | Arah, durasi dan ukuran benar; file asli di galeri tidak berubah |
+| 10.2 | Impor MP3, M4A dan WAV | Durasi dan jumlah kanal benar |
+| 10.3 | Impor file rusak, HEVC, dan HDR | Diterima, atau ditolak dengan alasan yang jelas; tidak crash |
+| 10.4 | Putar, jeda, geser posisi dengan cepat | Gambar dan suara mengikuti; tidak macet |
+| 10.5 | Pindah aplikasi saat memutar, lalu kembali | Berhenti, lalu tampil lagi di posisi yang sama; tidak layar hitam |
+| 10.6 | Potong lalu ekspor 720p dan 1080p | Awal dan akhir sesuai; ukuran dan fps sama dengan pilihan |
+| 10.7 | Ekspor klip dengan kilat dan bunyi | Suara dan gambar tetap sinkron sampai akhir |
+| 10.8 | Batalkan ekspor di tengah | Berhenti; tidak ada file sisa di Penyimpanan |
+| 10.9 | Tutup paksa saat ekspor, buka lagi | Proyek utuh; file sementara dibersihkan |
+| 10.10 | Video besar (lebih dari 1 GB) dan penyimpanan hampir penuh | Ditolak sebelum mulai bila ruang kurang |
+| 10.11 | Ekspor 10 menit 1080p di HP RAM kecil | Catat waktu, panas, sisa baterai, pesan memori, crash |
+| 10.12 | Semua langkah dalam mode pesawat | Berfungsi sama |
+| 10.13 | Periksa file hasil ekspor | Tidak ada lokasi atau data kamera dari video asli |

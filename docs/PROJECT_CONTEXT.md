@@ -86,3 +86,7 @@ flowchart LR
     Export --> Zip[Optional stored ZIP]
     Export --> Gallery[Gallery and share]
 ```
+
+## Phase 10A · Multimedia foundation
+
+`lib/multimedia` is a domain without screens: `timeline` (tracks, clips, gaps, time mapping), `media_codecs`, `video_export` (settings and checks), `media_job` (state of one native job) and `multimedia_platform` (the bridge to `MultimediaChannel.kt`). Nothing in the app uses it yet. See [research](MULTIMEDIA_ENGINE_RESEARCH.md).

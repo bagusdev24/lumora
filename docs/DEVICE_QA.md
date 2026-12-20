@@ -46,6 +46,15 @@ If safe automation cannot be guaranteed, run widget and integration tests only a
 
 Use project-owned fixtures from `test/fixtures` and `tool/generate_media_fixtures.py`. Record SHA-256 hashes before and after a session to confirm sources are unchanged.
 
+## Device suites delete Lumora's data
+
+**Never run `flutter test integration_test/...` on a phone whose Lumora projects matter.** Checked in the pinned Flutter 3.50.3 tool on 2026-12-20:
+
+- It uninstalls the app when the tests end, unless `--no-uninstall` is given.
+- If the test build cannot be installed over the existing app, it uninstalls that app first. `--no-uninstall` does not prevent this. The ARM64 release APKs have version code 2001 and the test build has 1, which Android normally refuses as a downgrade.
+
+Uninstalling removes all projects, campaigns, brands and presets, because they exist only in the app's private storage. Use a phone without Lumora, or one whose Lumora data can be lost. Save wanted exports to the gallery first.
+
 ## Phase 06 on-device suite
 
 `integration_test/photo_studio_test.dart` checks autosave, reopening after a fresh app instance, JPEG and PNG export through Android's encoder, EXIF orientation, a 12 MP export, and cancellation. It runs inside Lumora through Flutter's input pipeline, so it cannot reach other apps. It uses fixtures embedded from `test/fixtures/media`, writes to `qa_projects` and `exports/qa` in Lumora's private storage, and deletes them when it finishes.

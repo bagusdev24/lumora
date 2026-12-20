@@ -671,3 +671,14 @@ Found by reading the source: a design adopted after an interrupted run loses its
 - Verification (host): format and analyze clean, 578 tests passed (570 + 8). `project_autosave_test.dart` failed once when two test processes ran at the same time (fixed 120 ms wait); it passed 5 of 5 alone and in the full run.
 - APK: `build/manual-09/Lumora-09-arm64-r2.apk`, 22,516,377 bytes, SHA-256 `0bc3a08d472a5a2ced1b2ef7e8aa5f7c8bd4cb35ec2afe122e89a3087b6ab8d9`, debug-signed, for manual QA instead of the first copy. Android stays PENDING_MANUAL_QA.
 - Status: PHASE_09 = HOST_COMPLETE, PHASE_09_STABILIZATION = HOST_COMPLETE, ANDROID = PENDING_MANUAL_QA, DEPENDENCY_REPRODUCIBILITY = VERIFIED, PHASE_10 = NOT_STARTED.
+
+## Phase 10A · Multimedia research and foundation · 2026-12-20 (Claude Code)
+
+Started at bd8fb8e with a clean tree, 578 passing tests and the r2 APK checksum verified. Not committed.
+
+- Researched: engines, licenses, formats, storage, preview, export, security and interface direction in [multimedia engine research](MULTIMEDIA_ENGINE_RESEARCH.md). Proposed engine: Media3 1.11.1. The dependency is not added.
+- Implemented: `lib/multimedia` (timeline, codec report, export checks, job state, bridge) and `MultimediaChannel.kt`, a read-only codec query on platform APIs. No screen, studio capability, permission, dependency or project schema changed.
+- Verification (host): format and analyze clean; 32 new tests. The release ARM64 build succeeded, so the Kotlin code compiles: 22,516,377 bytes, unchanged. Three Dart fixes came after that build; the app does not use those files yet.
+- Review found and fixed: a late cancel threw, a failed codec query looked like an unsupported device, and large speed ratios could overflow. It also found that device test commands can uninstall Lumora and erase its projects; the warning is now in [device QA](DEVICE_QA.md).
+- Corrected the Phase 09 manual checklist, which still pointed at the APK before the recovery fix.
+- Status: PHASE_10A = HOST_COMPLETE, MEDIA3 = PENDING_OWNER_APPROVAL, ANDROID = PENDING_MANUAL_QA, PHASE_10B = NOT_STARTED.

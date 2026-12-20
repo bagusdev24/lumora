@@ -233,3 +233,13 @@ Packs are code (`TemplatePage` with named slots), never loaded from input. Text 
 CSV is pasted text with a preview, not a file: a document picker for CSV needs a native change that cannot be verified on a device in this phase. Cells are data only; nothing is evaluated or fetched. Export reuses `exportDesign` sequentially into a new folder per run, then renames each file to a safe unique name; existing files are never overwritten. The ZIP is stored rather than deflated (PNG and JPEG barely compress) and streamed with CRC-32, so memory stays at one file. ZIP sharing reuses the native share method with `application/zip`. Multi-file share was deferred.
 
 The plan's storage estimate is an upper bound: each design counts its image and preview files plus 640 KiB, the size of an incompressible 384 px RGBA thumbnail plus 64 KiB for manifest and placeholder source. The first estimate (160 KiB) was unverified; the host benchmark measured 52–62 KiB for photo designs and a test measured 181 KiB for random pixels.
+
+## Phase 10A · Multimedia engine and timeline
+
+Media3 1.11.1 is the proposed engine for playback, editing and export: Apache-2.0, no native binaries, and it fits minSdk 24 and compileSdk 36 as they are. The dependency is **not added** and waits for the owner. FFmpeg was rejected for its size and distribution duties, a hand-written MediaCodec pipeline for its maintenance cost, and Flutter player packages because they do not export. Details and sources: [research](MULTIMEDIA_ENGINE_RESEARCH.md).
+
+The timeline uses integer microseconds and exact speed ratios. Tracks are ordered lists of clips and gaps rather than clips with start times, so overlaps and contradictory positions cannot be stored, and the model maps directly to Media3 sequences.
+
+Export settings report problems and never change what the person chose. Edit-list trimming stays off because it leaves removed footage in the file.
+
+The codec bridge uses only platform APIs and reads nothing but the device's codec list. No studio capability was enabled.
