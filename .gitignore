@@ -52,6 +52,7 @@ DerivedData/
 
 # Generated files
 *.lock
+!/pubspec.lock
 *.log
 
 # FVM Version Cache
