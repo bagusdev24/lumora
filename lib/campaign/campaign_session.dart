@@ -28,6 +28,7 @@ class CampaignSession extends ChangeNotifier {
       campaign,
       save: store.save,
       worker: (c, item) => generator.call(c, item),
+      prepare: (c, item) => generator.prepare(c, item),
     )..addListener(notifyListeners);
   }
 

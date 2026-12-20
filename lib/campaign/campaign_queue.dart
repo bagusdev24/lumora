@@ -3,6 +3,8 @@
 /// Every transition is saved before the next step. An item's project id is
 /// reserved and saved before work starts, so a retry after any interruption
 /// finds work that was already published instead of making a second copy.
+/// What the design will be is saved with the reservation, so that retry also
+/// knows whether the published page was edited since.
 /// Nothing runs in the background: when the app stops, the job stops, and
 /// it is reported as interrupted the next time the campaign opens.
 library;
@@ -27,11 +29,19 @@ typedef CampaignWorker = Future<CampaignItem> Function(
 typedef CampaignSaver = Future<Campaign> Function(Campaign campaign);
 
 class CampaignRunner extends ChangeNotifier {
-  CampaignRunner(this._campaign, {required this.save, required this.worker});
+  CampaignRunner(
+    this._campaign, {
+    required this.save,
+    required this.worker,
+    this.prepare,
+  });
 
   Campaign _campaign;
   final CampaignSaver save;
   final CampaignWorker worker;
+
+  /// Completes a reserved item before it is saved and worked on.
+  final CampaignWorker? prepare;
 
   bool _running = false, _pause = false, _cancel = false;
 
@@ -98,11 +108,16 @@ class CampaignRunner extends ChangeNotifier {
           await _commit(_campaign.copyWith(job: JobState.completed));
           break;
         }
-        final claimed = next.copyWith(
+        var claimed = next.copyWith(
           state: ItemState.running,
           project: next.project ?? ProjectStore.newId(),
           error: null,
         );
+        try {
+          claimed = await prepare?.call(_campaign, claimed) ?? claimed;
+        } on Object {
+          // The worker meets the same problem and fails this item alone.
+        }
         await _commit(_with(next.id, claimed));
         current = next.id;
         notifyListeners();
@@ -123,9 +138,10 @@ class CampaignRunner extends ChangeNotifier {
       }
     } on Object catch (e) {
       // The disk still says running; reopening reports it as interrupted.
+      // Here the item goes back to the queue the same way, to be resumed.
       debugPrint('Lumora: campaign save failed: ${e.runtimeType}');
       storageFailed = true;
-      _campaign = _campaign.copyWith(job: JobState.interrupted);
+      _campaign = _campaign.copyWith(job: JobState.running).reconciled();
     } finally {
       _running = false;
       current = null;

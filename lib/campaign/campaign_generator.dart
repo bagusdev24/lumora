@@ -71,6 +71,19 @@ class CampaignGenerator {
     }
   }
 
+  /// [item] with the fingerprint and text-fitted mark of the design about to
+  /// be published, to be saved before publishing. Once the project exists the
+  /// values saved then are kept: campaign data may have changed since.
+  Future<CampaignItem> prepare(Campaign c, CampaignItem item) async {
+    final published = await library.store!.projectDir(item.project!).exists();
+    if (published && item.fingerprint != null) return item;
+    final rendered = render(c, item);
+    return item.copyWith(
+      fingerprint: rendered.fingerprint,
+      overflow: rendered.overflow,
+    );
+  }
+
   /// Publishes the project for [item] under its reserved id, or adopts the
   /// one an interrupted attempt already published.
   Future<CampaignItem> call(Campaign c, CampaignItem item) async {
@@ -81,9 +94,10 @@ class CampaignGenerator {
     final store = library.store!;
     if (await store.projectDir(id).exists()) {
       final page = await _page(id);
+      if (!await library.thumbnailFile(id).exists()) await _thumbnail(id, page);
       return item.copyWith(
         state: ItemState.done,
-        fingerprint: designFingerprint(page),
+        fingerprint: item.fingerprint ?? designFingerprint(page),
         error: null,
       );
     }
@@ -167,10 +181,12 @@ class CampaignGenerator {
     }
   }
 
-  /// True when the project no longer holds the page as generated.
+  /// True when the project no longer holds the page as generated. Also asked
+  /// of unfinished items: an interrupted run may have published the project,
+  /// and it can be edited before the campaign resumes.
   Future<bool> isEdited(CampaignItem item) async {
     final id = item.project;
-    if (id == null || item.state != ItemState.done) return false;
+    if (id == null) return false;
     try {
       return designFingerprint(await _page(id)) != item.fingerprint;
     } on CampaignWorkError {

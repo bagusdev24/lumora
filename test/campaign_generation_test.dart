@@ -158,6 +158,24 @@ void main() {
       expect(reserved.toSet(), hasLength(1));
     });
 
+    test('a design that cannot be prepared fails alone', () async {
+      final runner = CampaignRunner(
+        _campaign(3),
+        save: _Recorder().save,
+        prepare: (c, item) async => item.format.format == DesignFormat.portrait
+            ? throw const FormatException('layout')
+            : item,
+        worker: (c, item) async => item.format.format == DesignFormat.portrait
+            ? throw const FormatException('layout')
+            : _done(item),
+      );
+      await runner.start();
+      expect(runner.storageFailed, isFalse);
+      expect(runner.campaign.job, JobState.completed);
+      expect(runner.campaign.count(ItemState.done), 2);
+      expect(runner.campaign.count(ItemState.failed), 1);
+    });
+
     test('failed items can be skipped', () async {
       final runner = CampaignRunner(
         _campaign(2),

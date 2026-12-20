@@ -661,4 +661,13 @@ Scope: repository state, source against the 09A–09L criteria, documentation. N
 | Automatic background removal (Phase 07) | BLOCKED by the model license |
 | Store distribution | BLOCKED: no release signing |
 
-Found by reading the source, not fixed: a design adopted after an interrupted run loses its "text fitted" mark and may lack a thumbnail, and `pubspec.lock` is not in Git. See [known issues](KNOWN_ISSUES.md).
+Found by reading the source: a design adopted after an interrupted run loses its "text fitted" mark and may lack a thumbnail, and `pubspec.lock` is not in Git. Both are handled in the next entry.
+
+### 09 final stabilization · 2026-12-20 (Claude Code)
+
+- Lockfile: root `pubspec.lock` tracked (3c8651b), other `*.lock` files still ignored. All hosted packages come from pub.dev. `flutter pub get --enforce-lockfile` passed here and in a clean local clone, with the file unchanged.
+- Recovery, reproduced with real files and a fresh load (`test/campaign_recovery_test.dart`). Cause: what a design should look like was recorded only after it was published. Symptoms after a stop in between: the "text fitted" mark was lost; a missing thumbnail was not redrawn; an edit made before resuming was taken as the generated page, so removing the item deleted the person's work; and after a failed save the item stayed "running" in memory, so the run could not be resumed without reopening the campaign.
+- Fix: the queue saves the fingerprint and the mark with the project id reservation, before publishing (same fields, campaign schema 1 unchanged). Adoption keeps them and draws only a missing thumbnail. Edits are also detected on unfinished items. A failed save returns the item to the queue. A design that cannot be prepared fails alone.
+- Verification (host): format and analyze clean, 578 tests passed (570 + 8). `project_autosave_test.dart` failed once when two test processes ran at the same time (fixed 120 ms wait); it passed 5 of 5 alone and in the full run.
+- APK: `build/manual-09/Lumora-09-arm64-r2.apk`, 22,516,377 bytes, SHA-256 `0bc3a08d472a5a2ced1b2ef7e8aa5f7c8bd4cb35ec2afe122e89a3087b6ab8d9`, debug-signed, for manual QA instead of the first copy. Android stays PENDING_MANUAL_QA.
+- Status: PHASE_09 = HOST_COMPLETE, PHASE_09_STABILIZATION = HOST_COMPLETE, ANDROID = PENDING_MANUAL_QA, DEPENDENCY_REPRODUCIBILITY = VERIFIED, PHASE_10 = NOT_STARTED.
