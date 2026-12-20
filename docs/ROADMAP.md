@@ -55,11 +55,23 @@ Deliver the Post and Story workflow through export before expanding formats. Kee
 | 09K | Benchmarks, security self-review, visual QA | Host only |
 | 09L | Verification, docs and APK | Android PENDING_MANUAL_QA |
 
-Deferred: CSV and XLSX file picking, direct import from Photo or Product projects, multi-file share, background generation while the app is closed, and per-product copy variations. Phase 10 has not started.
+### Phase 09 backlog
+
+Deferred, not scheduled:
+
+| Item | Today | Needs |
+| --- | --- | --- |
+| CSV and XLSX file picker | CSV is pasted text | A native document picker and device checks; an XLSX parser |
+| Direct import from Photo or Product projects | Export to the gallery, then use the photo picker | A transfer that copies the image into the campaign |
+| Multi-file share | One file or one ZIP | A native multiple-file share and device checks |
+| Background generation | Runs only while the progress screen is open | A foreground service and device checks |
+| Per-product copy variations | One copy set per product | Design work |
+
+Phase 10 has not started.
 
 ## Phase 08C · Asset storage and memory (2026-12-19)
 
-A milestone after the Phase 08 quality gate, separate from step 08C above. Host-complete: file-backed Social images (schema 5), lazy upgrade of schema 3 and 4 designs, an outline-only project library, original-quality import with bounded previews, export decoding at drawn size, ownership and cleanup, and storage categories. Android checks 08c.1–08c.11 in the [manual checklist](MANUAL_ANDROID_QA.md) remain PENDING_MANUAL_QA. Phase 09 has not started.
+A milestone after the Phase 08 quality gate, separate from step 08C above. Host-complete: file-backed Social images (schema 5), lazy upgrade of schema 3 and 4 designs, an outline-only project library, original-quality import with bounded previews, export decoding at drawn size, ownership and cleanup, and storage categories. Android checks 08c.1–08c.11 in the [manual checklist](MANUAL_ANDROID_QA.md) remain PENDING_MANUAL_QA.
 
 Carried into Phase 09 as a specific concern: PNG decoder peak memory. A PNG (and possibly WebP) is decoded whole before it is scaled, so a large PNG costs its full pixel size at preview rebuild and export, even when drawn small (host: +223 MiB peak for 36 MP to 500 px; JPEG +41 MiB). Up to the 24 MP PNG limit this is about 92 MiB per image, held one at a time and counted by the export preflight. Measure on low-memory Android devices before raising any limit. The 12-image limit per design stays for now.
 

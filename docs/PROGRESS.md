@@ -524,7 +524,7 @@ RSS before and after includes collector noise, so read the trend, not single val
 
 ## Phase 08C · Asset storage and memory · 2026-12-19 (Claude Code)
 
-Started at f37281e with 456 passing tests. Not committed. Phase 09 not started.
+Started at f37281e with 456 passing tests. Committed as 29ded84.
 
 | Step | State |
 | --- | --- |
@@ -593,9 +593,9 @@ Milestones: 09A model, 09B brief and catalog, 09C CSV, 09D binding and brand, 09
 
 ### 09 checkpoint · Campaign Studio · 2026-12-19 (Claude Code)
 
-Status: HOST_COMPLETE, Android PENDING_MANUAL_QA. Not committed.
+Status: HOST_COMPLETE, Android PENDING_MANUAL_QA. Committed as 155a5c3.
 
-Implemented in `lib/campaign/` (17 files) with small, additive engine changes:
+Implemented in `lib/campaign/` (16 files) with small, additive engine changes:
 
 - Model and storage (09A, 09H): `campaign_model.dart` (campaign schema 1, limits: 200 products, 12 packs, 8 sizes, 240 designs, confirmation above 24), `campaign_store.dart` (staging then rename, atomic manifest writes, 4 MiB manifest cap, per-campaign serial saves, sweep of abandoned staging folders, damaged and newer-version reporting, duplicate, delete, unreferenced-asset cleanup). Photo schema 1, Product 2 and Social 3, 4 and 5 are unchanged.
 - Brief and catalog (09B): objective, business, call to action, contact, promotional text, description, terms, currency (IDR, USD, SGD, MYR, EUR) and dates. Products: name, SKU, category, description, price and promotional price in minor units, photo, availability, badge text and call to action. Search, category filter, sort, multi-select delete, duplicate. Currency is locked once products have prices.
@@ -638,3 +638,27 @@ Builds and APK: see the 09L entry below.
 - Signatures verify (APK Signature Scheme v2) with the Android Debug certificate: not for distribution. Release permissions: only the AndroidX `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; `INTERNET` appears only in the debug APK (Flutter tooling). Manifest, Kotlin, pubspec and lockfile unchanged.
 - Manual QA copy: `build/manual-09/Lumora-09-arm64.apk`, SHA-256 `8f79d31117a948c5f88c6503a000b5b1a266bfa1d90303c424ad6740da3d8fd3`.
 - `git diff --check` clean. Android runtime: PENDING_MANUAL_QA (no device or emulator used).
+
+### 09 handover audit · 2026-12-20 (Claude Code)
+
+Scope: repository state, source against the 09A–09L criteria, documentation. No feature code changed, no build, no benchmark, no device access.
+
+- Git: Phase 09 is one commit, 155a5c3 (55 files: 16 in `lib/campaign`, engine changes, localizations, 8 test files, benchmark, docs). `main`, `origin/main` and the remote branch were all at 155a5c3, with a clean tree before this audit.
+- Rerun at 155a5c3: format clean, `flutter analyze` no issues, `flutter test` 570 passed.
+- APK `build/manual-09/Lumora-09-arm64.apk`: 22,516,377 bytes, SHA-256 matches the 09L entry. No file in `lib`, `assets`, Android `main` or `pubspec.yaml` is newer than the APK. It is ignored by Git and debug-signed.
+
+| Capability | State |
+| --- | --- |
+| Campaign model, storage, brief, catalog, CSV paste | IMPLEMENTED, HOST_VERIFIED |
+| Binding, brand snapshot, 12 packs, 8 sizes per campaign | IMPLEMENTED, HOST_VERIFIED |
+| Sequential queue, pause, cancel, retry, interrupted-run recovery | IMPLEMENTED, HOST_VERIFIED; real process death PENDING_MANUAL_QA |
+| Image ownership (each design copies its images) | IMPLEMENTED, HOST_VERIFIED |
+| PNG batch export and ZIP | IMPLEMENTED, HOST_VERIFIED; Android encoder PENDING_MANUAL_QA |
+| JPEG batch export, gallery, ZIP share | IMPLEMENTED; output PENDING_MANUAL_QA (the host has no JPEG encoder or gallery) |
+| Bilingual responsive UI | IMPLEMENTED, HOST_VERIFIED; TalkBack PENDING_MANUAL_QA |
+| PNG decoder memory, speed and heat on a device | PENDING_MANUAL_QA (09.6, 09.15) |
+| CSV/XLSX file picker, cross-studio import, multi-file share, background generation | DEFERRED, see the [backlog](ROADMAP.md#phase-09-backlog) |
+| Automatic background removal (Phase 07) | BLOCKED by the model license |
+| Store distribution | BLOCKED: no release signing |
+
+Found by reading the source, not fixed: a design adopted after an interrupted run loses its "text fitted" mark and may lack a thumbnail, and `pubspec.lock` is not in Git. See [known issues](KNOWN_ISSUES.md).
