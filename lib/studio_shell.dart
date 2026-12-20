@@ -8,6 +8,7 @@ import 'discovery/home_dashboard.dart';
 import 'guest_profile.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'preferences.dart';
+import 'presets/preset_screens.dart';
 import 'projects/project_screens.dart';
 import 'projects/project_services.dart';
 import 'studios/studio_directory.dart';
@@ -110,7 +111,6 @@ class _StudioShellState extends State<StudioShell> {
         ];
         final useRail =
             constraints.maxWidth >= 600 && constraints.maxHeight >= 400;
-        void explore() => _select(_Destination.studios.index);
 
         final content = SafeArea(
           top: false,
@@ -121,7 +121,6 @@ class _StudioShellState extends State<StudioShell> {
             sizing: StackFit.expand,
             children: [
               HomeDashboard(
-                onExploreStudios: explore,
                 onOpenProjects: () => _select(_Destination.projects.index),
               ),
               if (_visited.contains(_Destination.studios))
@@ -161,11 +160,11 @@ class _StudioShellState extends State<StudioShell> {
                   (_) => const GlobalDiscoverySearch(),
                 ),
               ),
-              if (_destination != _Destination.profile)
+              if (_destination == _Destination.workspace)
                 LumoraIconButton(
-                  icon: Icons.person_outline,
-                  label: l10n.profileNav,
-                  onPressed: () => _select(_Destination.profile.index),
+                  icon: Icons.favorite_border,
+                  label: l10n.favorites,
+                  onPressed: () => openFavorites(context),
                 ),
             ],
           ),

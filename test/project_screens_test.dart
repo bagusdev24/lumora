@@ -277,7 +277,7 @@ void main() {
     await tester.ensureVisible(dismiss);
     await tester.pumpAndSettle();
     await tester.tap(dismiss);
-    await settleIO(tester, find.text('Find your next look.'));
+    await settleIO(tester, find.text('New video'));
     for (var i = 0; i < 10; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),

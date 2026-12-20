@@ -723,3 +723,15 @@ Focused audit of the code above, on the host only. Self-review, not an independe
 - APK r2: `build/manual-10b/Lumora-10b-arm64-r2.apk`, 23,728,118 bytes, SHA-256 `37971a6f1bdc77fc39ba0ac80671540c3b8093212cf5f3855e105d96bfa42d51`. Same debug key and permissions, no new dependency, `pubspec.lock` unchanged. The first APK is kept.
 - Findings 3, 6 and 12 are native: the code compiles, and no host test covers them. Nothing has run on Android.
 - Status: PHASE_10B = HOST_COMPLETE, ANDROID = PENDING_MANUAL_QA (10.1 to 10.28), PHASE_10C = NOT_STARTED. Not committed.
+
+## Phase 10B Home redesign · 2026-12-20 (Claude Code)
+
+The owner found Home odd and asked for the feel of a video editor. Home opened with a headline, a preset banner and studio cards, and put the person's projects last.
+
+- Home now starts with New video and Photo, then Product, Social, Campaign and Presets, recent projects as a grid, and collections last. Studios stay in their tab. The layout is Lumora's own; no other app's assets or branding are used.
+- Favorites replaced the app bar's profile icon, which duplicated the Profile tab. Project thumbnails fill their frame, here and in Projects.
+- Tests that used the old headline or links now use the new controls. One new test checks the order, the empty state and the create tiles.
+- Verification (host): format, analyze and `git diff --check` clean; 754 tests passed in one run (baseline 753). `flutter test tool/capture_home.dart` renders six variants to `build/home`; all were reviewed.
+- Run one `flutter test` at a time: parallel runs in this checkout race on `build/native_assets`.
+- APK r3: `build/manual-10b/Lumora-10b-arm64-r3.apk`, 23,728,118 bytes, SHA-256 `8a0d9cd4aaf89cd7db9e0d39b06fe502f63492936dfdbcfe130f3405add19d3f`. Same debug key and permissions, `pubspec.lock` unchanged. The earlier APKs are kept.
+- Status: ANDROID = PENDING_MANUAL_QA (10.1 to 10.29), PHASE_10C = NOT_STARTED. Not committed.

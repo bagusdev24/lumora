@@ -40,8 +40,8 @@ void main() {
       ),
     );
     await launch();
-    await settleIO(tester, find.text('Video'));
-    await app.tap(find.text('Video').first);
+    await settleIO(tester, find.text('New video'));
+    await app.tap(find.text('New video'));
     expect(find.text('Choose a video'), findsOneWidget);
     await app.tap(find.text('Video gallery'));
     await app.until(() => find.text('Check the video').evaluate().isNotEmpty);

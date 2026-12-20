@@ -218,6 +218,35 @@ class DiscoveryHeading extends StatelessWidget {
   );
 }
 
+/// A section title with its action beside it, or below when text is large.
+class HomeHeading extends StatelessWidget {
+  const HomeHeading(this.title, {super.key, this.action, this.onAction});
+  final String title;
+  final String? action;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: LumoraSpacing.xs),
+    child: Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        DiscoveryHeading(title),
+        if (action case final action?)
+          TextButton(
+            onPressed: onAction,
+            // The primary role is too faint for text on this background.
+            style: TextButton.styleFrom(
+              foregroundColor: LumoraThemeTokens.of(context).activeIcon,
+            ),
+            child: Text(action),
+          ),
+      ],
+    ),
+  );
+}
+
 class DiscoveryText extends StatelessWidget {
   const DiscoveryText(this.text, {super.key});
   final String text;

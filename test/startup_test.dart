@@ -44,7 +44,7 @@ void main() {
     expect(find.text('Opening your workspace…'), findsOneWidget);
     read.complete('{"version":1,"onboardingComplete":true}');
     await tester.pumpAndSettle();
-    expect(find.text('Find your next look.'), findsOneWidget);
+    expect(find.text('New video'), findsOneWidget);
     expect(find.text('Opening your workspace…'), findsNothing);
   });
 
@@ -58,10 +58,10 @@ void main() {
     expect(find.text('Your creativity. Your rules.'), findsOneWidget);
     await _tap(tester, 'Start creating');
     await _tap(tester, 'Skip');
-    expect(find.text('Find your next look.'), findsOneWidget);
+    expect(find.text('New video'), findsOneWidget);
 
     await _launch(tester, storage);
-    expect(find.text('Find your next look.'), findsOneWidget);
+    expect(find.text('New video'), findsOneWidget);
     expect(find.text('Choose your language'), findsNothing);
   });
 
@@ -87,7 +87,7 @@ void main() {
     await _tap(tester, 'Lanjut');
     expect(find.text('Akses media'), findsOneWidget);
     await _tap(tester, 'Mulai berkarya');
-    await _tap(tester, 'Jelajahi studio');
+    await _tap(tester, 'Studio');
     expect(find.text('Studio Foto'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'otomotif');
     await tester.pumpAndSettle();
@@ -115,7 +115,7 @@ void main() {
     expect(storage.writes, writesBeforeReplay);
 
     await _launch(tester, storage);
-    final workspace = find.text('Temukan gaya berikutnya.');
+    final workspace = find.text('Video baru');
     expect(workspace, findsOneWidget);
     expect(Theme.of(tester.element(workspace)).brightness, Brightness.dark);
     await _tap(tester, 'Profil');
@@ -132,7 +132,7 @@ void main() {
         '{"version":1,"language":"fr","theme":"violet","onboardingComplete":true}',
       );
       await _launch(tester, storage);
-      expect(find.text('Find your next look.'), findsOneWidget);
+      expect(find.text('New video'), findsOneWidget);
       await _tap(tester, 'Profile');
       expect(find.text('Match device'), findsOneWidget);
       expect(
@@ -153,7 +153,7 @@ void main() {
     await _tap(tester, 'Try again');
     expect(find.text('Your preferences couldn’t be loaded'), findsOneWidget);
     await _tap(tester, 'Continue for this session');
-    expect(find.text('Find your next look.'), findsOneWidget);
+    expect(find.text('New video'), findsOneWidget);
     await _tap(tester, 'Profile');
     await _tap(tester, 'Dark');
     expect(
@@ -169,7 +169,7 @@ void main() {
     await _launch(tester, storage);
     storage.data = '{"version":1,"onboardingComplete":true,"language":"id"}';
     await _tap(tester, 'Try again');
-    expect(find.text('Temukan gaya berikutnya.'), findsOneWidget);
+    expect(find.text('Video baru'), findsOneWidget);
   });
 
   testWidgets(
@@ -185,10 +185,10 @@ void main() {
         find.text('Couldn’t save your changes. Try the action again.'),
         findsOneWidget,
       );
-      expect(find.text('Find your next look.'), findsNothing);
+      expect(find.text('New video'), findsNothing);
       storage.canWrite = true;
       await _tap(tester, 'Skip');
-      expect(find.text('Find your next look.'), findsOneWidget);
+      expect(find.text('New video'), findsOneWidget);
     },
   );
 
@@ -203,7 +203,7 @@ void main() {
         findsOneWidget,
       );
       await _tap(tester, 'Continue for this session');
-      expect(find.text('Find your next look.'), findsOneWidget);
+      expect(find.text('New video'), findsOneWidget);
       expect(storage.data, isNull);
     },
   );
@@ -230,20 +230,8 @@ void main() {
     const Size(740, 360),
   ]) {
     for (final (code, next, start, step, workspace) in [
-      (
-        'en',
-        'Continue',
-        'Start creating',
-        'Step 2 of 3',
-        'Find your next look.',
-      ),
-      (
-        'id',
-        'Lanjut',
-        'Mulai berkarya',
-        'Langkah 2 dari 3',
-        'Temukan gaya berikutnya.',
-      ),
+      ('en', 'Continue', 'Start creating', 'Step 2 of 3', 'New video'),
+      ('id', 'Lanjut', 'Mulai berkarya', 'Langkah 2 dari 3', 'Video baru'),
     ]) {
       testWidgets(
         '${size.width} dp $code onboarding at 200% text and reduced motion',

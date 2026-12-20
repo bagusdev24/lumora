@@ -9,6 +9,7 @@
 - Video projects save by themselves and appear in Projects with a thumbnail and their length.
 - Export MP4 (H.264, AAC) in 720p or 1080p with real progress and cancel. Each file is checked before it can be saved or shared, so trimmed footage and the recording location stay out.
 - Duplicating a video project checks the free space, shows progress and can be cancelled. A project holds up to 50 files and 8 GB of video.
+- Home now starts with New video and Photo, then tools, your recent projects in a larger grid, and preset collections last. Favorites moved to the app bar.
 - Added Open source licenses to Profile.
 - Everything runs on the device. No permission was added. Android runtime checks are PENDING_MANUAL_QA.
 

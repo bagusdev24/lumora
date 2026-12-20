@@ -329,12 +329,6 @@ abstract class AppLocalizations {
   /// **'Discover specialized studios for photography, design, video, and sound.'**
   String get workspaceIntro;
 
-  /// No description provided for @exploreStudios.
-  ///
-  /// In en, this message translates to:
-  /// **'Explore studios'**
-  String get exploreStudios;
-
   /// No description provided for @guestWorkspace.
   ///
   /// In en, this message translates to:
@@ -701,29 +695,23 @@ abstract class AppLocalizations {
   /// **'Try a studio name, preset category, or collection title.'**
   String get noDiscoveryBody;
 
-  /// No description provided for @homeHeadline.
+  /// No description provided for @homeNewVideo.
   ///
   /// In en, this message translates to:
-  /// **'Find your next look.'**
-  String get homeHeadline;
+  /// **'New video'**
+  String get homeNewVideo;
 
-  /// No description provided for @homeIntro.
+  /// No description provided for @campaignShortcut.
   ///
   /// In en, this message translates to:
-  /// **'Explore creative studios and curated preset ideas.'**
-  String get homeIntro;
+  /// **'Campaign'**
+  String get campaignShortcut;
 
-  /// No description provided for @exploreCollection.
+  /// No description provided for @homeProjectsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Explore collection'**
-  String get exploreCollection;
-
-  /// No description provided for @quickCreate.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick Create'**
-  String get quickCreate;
+  /// **'Your projects appear here. Start with a video or a photo.'**
+  String get homeProjectsEmpty;
 
   /// No description provided for @photoShortcut.
   ///
@@ -748,12 +736,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Video'**
   String get videoShortcut;
-
-  /// No description provided for @discoverStudios.
-  ///
-  /// In en, this message translates to:
-  /// **'Discover Studios'**
-  String get discoverStudios;
 
   /// No description provided for @presetExplorer.
   ///

@@ -235,17 +235,14 @@ class ProjectThumbnail extends StatelessWidget {
           color: LumoraEditorColors.canvas(theme.brightness),
           child: missing
               ? placeholder
-              : Padding(
-                  padding: const EdgeInsets.all(LumoraSpacing.xxs),
-                  child: Image.file(
-                    library.thumbnailFile(project.id),
-                    key: ValueKey(library.thumbnailVersion(project.id)),
-                    fit: BoxFit.contain,
-                    gaplessPlayback: true,
-                    excludeFromSemantics: true,
-                    cacheWidth: 512,
-                    errorBuilder: (_, _, _) => placeholder,
-                  ),
+              : Image.file(
+                  library.thumbnailFile(project.id),
+                  key: ValueKey(library.thumbnailVersion(project.id)),
+                  fit: BoxFit.cover,
+                  gaplessPlayback: true,
+                  excludeFromSemantics: true,
+                  cacheWidth: 512,
+                  errorBuilder: (_, _, _) => placeholder,
                 ),
         ),
       ),
@@ -354,15 +351,24 @@ class _ProjectCard extends StatelessWidget {
       children: [
         open,
         PositionedDirectional(
-          top: LumoraSpacing.xxs,
-          end: LumoraSpacing.xxs,
-          child: Material(
-            color: LumoraEditorColors.cropScrim,
-            shape: const CircleBorder(),
-            child: IconTheme(
-              data: const IconThemeData(color: LumoraColors.frostWhite),
-              child: more,
-            ),
+          top: 0,
+          end: 0,
+          // The mark is small, the touch target stays full size.
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  color: LumoraEditorColors.cropScrim,
+                  shape: BoxShape.circle,
+                ),
+                child: SizedBox.square(dimension: LumoraSpacing.xl),
+              ),
+              IconTheme(
+                data: const IconThemeData(color: LumoraColors.frostWhite),
+                child: more,
+              ),
+            ],
           ),
         ),
       ],
@@ -1071,37 +1077,63 @@ class RecentProjectsSection extends StatelessWidget {
       );
     }
     final projects = library.projects;
-    if (projects.isEmpty) {
-      return ProjectsEmptyView(onNewProject: () => openMediaImport(context));
-    }
+    final theme = Theme.of(context);
+    final tokens = LumoraThemeTokens.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final project in projects.take(_limit))
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    end: LumoraSpacing.sm,
-                  ),
-                  child: SizedBox(
-                    width: 168,
-                    child: _ProjectCard(project: project, list: false),
-                  ),
-                ),
-            ],
-          ),
+        HomeHeading(
+          copy.recentProjects,
+          action: projects.isEmpty || onSeeAll == null
+              ? null
+              : copy.seeAllProjects(projects.length),
+          onAction: onSeeAll,
         ),
-        if (onSeeAll != null)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton(
-              onPressed: onSeeAll,
-              child: Text(copy.seeAllProjects(projects.length)),
+        if (projects.isEmpty)
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surface,
+              borderRadius: BorderRadius.circular(LumoraRadius.large),
             ),
+            child: Padding(
+              padding: const EdgeInsets.all(LumoraSpacing.xl),
+              child: Column(
+                children: [
+                  Icon(Icons.video_library_outlined, color: tokens.activeIcon),
+                  const SizedBox(height: LumoraSpacing.xs),
+                  Text(
+                    copy.homeProjectsEmpty,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: tokens.secondaryText,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else
+          LayoutBuilder(
+            builder: (context, box) {
+              const gap = LumoraSpacing.sm;
+              final large = MediaQuery.textScalerOf(context).scale(16) > 24;
+              final columns =
+                  ((box.maxWidth + gap) / ((large ? 240 : 140) + gap))
+                      .floor()
+                      .clamp(1, 4);
+              final width = (box.maxWidth - gap * (columns - 1)) / columns;
+              return Wrap(
+                spacing: gap,
+                runSpacing: LumoraSpacing.md,
+                children: [
+                  for (final project in projects.take(_limit))
+                    SizedBox(
+                      width: width.floorToDouble(),
+                      child: _ProjectCard(project: project, list: false),
+                    ),
+                ],
+              );
+            },
           ),
       ],
     );

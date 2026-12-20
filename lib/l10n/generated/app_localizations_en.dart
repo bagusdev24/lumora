@@ -137,9 +137,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Discover specialized studios for photography, design, video, and sound.';
 
   @override
-  String get exploreStudios => 'Explore studios';
-
-  @override
   String get guestWorkspace => 'Guest workspace';
 
   @override
@@ -340,16 +337,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Try a studio name, preset category, or collection title.';
 
   @override
-  String get homeHeadline => 'Find your next look.';
+  String get homeNewVideo => 'New video';
 
   @override
-  String get homeIntro => 'Explore creative studios and curated preset ideas.';
+  String get campaignShortcut => 'Campaign';
 
   @override
-  String get exploreCollection => 'Explore collection';
-
-  @override
-  String get quickCreate => 'Quick Create';
+  String get homeProjectsEmpty =>
+      'Your projects appear here. Start with a video or a photo.';
 
   @override
   String get photoShortcut => 'Photo';
@@ -362,9 +357,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get videoShortcut => 'Video';
-
-  @override
-  String get discoverStudios => 'Discover Studios';
 
   @override
   String get presetExplorer => 'Preset Explorer';

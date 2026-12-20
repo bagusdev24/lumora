@@ -11,10 +11,8 @@ void main() {
   ) async {
     await tester.pumpWidget(LumoraApp(store: returningGuestStore()));
     await tester.pumpAndSettle();
-    expect(find.text('Explore studios'), findsOneWidget);
-    await tester.ensureVisible(find.text('Explore studios'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Explore studios'));
+    expect(find.text('New video'), findsOneWidget);
+    await tester.tap(find.text('Studios'));
     await tester.pumpAndSettle();
     expect(find.text('Photo Studio'), findsOneWidget);
     expect(find.text('Early access'), findsWidgets);
@@ -34,7 +32,7 @@ void main() {
     );
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Explore studios'), findsOneWidget);
+    expect(find.text('New video'), findsOneWidget);
   });
 
   for (final viewport in [

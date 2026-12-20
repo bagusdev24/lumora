@@ -217,7 +217,7 @@ void main() {
     await tester.pumpAndSettle();
     await _flushIO(tester);
     expect(picker.privateFiles, isEmpty);
-    expect(find.text('Find your next look.'), findsOneWidget);
+    expect(find.text('New video'), findsOneWidget);
   });
 
   testWidgets('preview reports corrected camera orientation', (tester) async {

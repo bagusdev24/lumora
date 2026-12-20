@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lumora/media/import_screens.dart';
 import 'package:lumora/main.dart';
 import 'package:lumora/preferences.dart';
+import 'package:lumora/studios/studio_registry.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/discovery_viewport.dart';
@@ -48,11 +49,48 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Find your next look.'), findsOneWidget);
+    expect(find.text('New video'), findsOneWidget);
     await _tap(tester, 'Projects');
     await settleIO(tester, find.text('No projects yet'));
     expect(find.text('New project'), findsWidgets);
     expect(find.byType(Image), findsNothing);
+  });
+
+  testWidgets('Home starts work first and keeps presets last', (tester) async {
+    await tester.pumpWidget(
+      LumoraApp(
+        store: returningGuestStore(),
+        projectEnvironment: TempProjects().environment,
+      ),
+    );
+    await settleIO(tester, find.text('Recent Projects'));
+    final tops = [
+      for (final label in [
+        'New video',
+        'Product',
+        'Recent Projects',
+        'Curated Collections',
+      ])
+        tester.getTopLeft(find.text(label)).dy,
+    ];
+    expect(tops, [...tops]..sort());
+    expect(
+      find.text('Your projects appear here. Start with a video or a photo.'),
+      findsOneWidget,
+    );
+    expect(find.byTooltip('Profile'), findsNothing);
+
+    await _tap(tester, 'New video');
+    expect(find.text('Choose a video'), findsOneWidget);
+    await _back(tester);
+    await _tap(tester, 'Photo');
+    expect(
+      tester.widget<MediaImportScreen>(find.byType(MediaImportScreen)).studio,
+      StudioId.photo,
+    );
+    await _back(tester);
+    await _tap(tester, 'Presets');
+    expect(find.text('Glacial Light'), findsOneWidget);
   });
 
   testWidgets(
@@ -165,7 +203,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Temukan gaya berikutnya.'), findsOneWidget);
+      expect(find.text('Video baru'), findsOneWidget);
       await tester.tap(find.byTooltip('Pencarian global'));
       await tester.pumpAndSettle();
       await _search(tester, '  ESTETIKA    korea ');
@@ -190,7 +228,7 @@ void main() {
       final store = returningGuestStore();
       await tester.pumpWidget(LumoraApp(store: store));
       await tester.pumpAndSettle();
-      await _tap(tester, 'Explore collection');
+      await _tap(tester, 'Glacier Collection');
       await _tap(tester, 'Glacial Light');
       await tester.tap(find.byTooltip('Save to favorites').first);
       await tester.pumpAndSettle();
@@ -205,7 +243,8 @@ void main() {
         LumoraApp(key: const ValueKey('fresh-app'), store: store),
       );
       await tester.pumpAndSettle();
-      await _tap(tester, 'Favorites');
+      await tester.tap(find.byTooltip('Favorites'));
+      await tester.pumpAndSettle();
       expect(find.text('Glacial Light'), findsOneWidget);
       await tester.tap(find.byTooltip('Remove from favorites'));
       await tester.pumpAndSettle();
@@ -260,7 +299,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await _tap(tester, 'Jelajahi koleksi');
+      await _tap(tester, 'Glacier Collection');
       await _tap(tester, 'Glacial Light');
       expect(find.text('Pratinjau ilustratif'), findsOneWidget);
       await _back(tester);
@@ -285,7 +324,7 @@ void main() {
           await tester.pumpWidget(LumoraApp(store: returningGuestStore()));
           await tester.pumpAndSettle();
           await _checkAccessibility(tester);
-          await _tap(tester, 'Explore collection');
+          await _tap(tester, 'Glacier Collection');
           await _checkAccessibility(tester);
           await _tap(tester, 'Glacial Light');
           await _checkAccessibility(tester);

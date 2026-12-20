@@ -138,9 +138,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Jelajahi studio khusus untuk fotografi, desain, video, dan audio.';
 
   @override
-  String get exploreStudios => 'Jelajahi studio';
-
-  @override
   String get guestWorkspace => 'Ruang kerja tamu';
 
   @override
@@ -340,17 +337,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Coba nama studio, kategori preset, atau judul koleksi.';
 
   @override
-  String get homeHeadline => 'Temukan gaya berikutnya.';
+  String get homeNewVideo => 'Video baru';
 
   @override
-  String get homeIntro =>
-      'Jelajahi studio kreatif dan pilihan inspirasi preset.';
+  String get campaignShortcut => 'Kampanye';
 
   @override
-  String get exploreCollection => 'Jelajahi koleksi';
-
-  @override
-  String get quickCreate => 'Buat Cepat';
+  String get homeProjectsEmpty =>
+      'Proyek Anda akan muncul di sini. Mulai dari video atau foto.';
 
   @override
   String get photoShortcut => 'Foto';
@@ -363,9 +357,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get videoShortcut => 'Video';
-
-  @override
-  String get discoverStudios => 'Temukan Studio';
 
   @override
   String get presetExplorer => 'Jelajahi Preset';

@@ -139,7 +139,7 @@ Pakai APK 09 r2 (`build/manual-09/Lumora-09-arm64-r2.apk`, SHA-256 `0bc3a08d472a
 
 ### Phase 10B · Studio Video
 
-Pakai `build/manual-10b/Lumora-10b-arm64-r2.apk` (SHA-256 `37971a6f1bdc77fc39ba0ac80671540c3b8093212cf5f3855e105d96bfa42d51`, ditandatangani debug, hanya untuk uji). Jangan pakai `Lumora-10b-arm64.apk`: versi itu belum memuat perbaikan audit. Semua kasus PENDING_MANUAL_QA dan dijalankan pemilik secara manual.
+Pakai `build/manual-10b/Lumora-10b-arm64-r3.apk` (SHA-256 `8a0d9cd4aaf89cd7db9e0d39b06fe502f63492936dfdbcfe130f3405add19d3f`, ditandatangani debug, hanya untuk uji). Jangan pakai `Lumora-10b-arm64.apk` (belum memuat perbaikan audit) atau `-r2` (belum memuat Beranda baru). Semua kasus PENDING_MANUAL_QA dan dijalankan pemilik secara manual.
 
 **Pemasangan yang aman**
 
@@ -180,6 +180,7 @@ Urutan yang disarankan: 10.1 sampai 10.9 dulu. Jika 10.6 atau 10.7 gagal, hentik
 | 10.26 | Duplikat proyek dengan video besar; ulangi dan tekan Batal di tengah | Progres tampil; setelah Batal tidak ada proyek baru dan ruang kosong kembali seperti semula |
 | 10.27 | Ketuk Ekspor dua kali dengan cepat, lalu Kembali; sama untuk Tambah klip | Hanya satu layar terbuka; pratinjau tampil lagi |
 | 10.28 | Dengan proyek video terbuka, buka kamera dan rekam sebentar, lalu kembali ke Lumora | Kamera berfungsi; pratinjau kembali di posisi yang sama dan bisa diputar |
+| 10.29 | Buka Beranda: ketuk Video baru, Foto, Produk, Sosial, Kampanye, Preset dan ikon hati, kembali setiap kali; gulir proyek terbaru dan buka menu tiga titiknya | Setiap tombol membuka layar yang sesuai; proyek terbaru tampil di atas koleksi preset; gulir lancar |
 
 ### Phase 10 · Pemeriksaan codec (opsional)
 
