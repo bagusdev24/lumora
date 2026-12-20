@@ -176,6 +176,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get replayOnboarding => 'Replay onboarding';
 
   @override
+  String get openSourceLicenses => 'Open source licenses';
+
+  @override
   String get applicationInfo => 'About Lumora Studio';
 
   @override
@@ -255,7 +258,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get videoName => 'Video Studio';
 
   @override
-  String get videoDescription => 'Trim, grade, and assemble video clips.';
+  String get videoDescription => 'Trim, arrange, and export video clips.';
 
   @override
   String get audioName => 'Audio Studio';
@@ -847,7 +850,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get videoCapabilities =>
-      'Trim and arrange clips, tune color, and layer sound before export.';
+      'Trim, split and arrange clips, crop and turn them, set their volume, choose a format, and export an MP4.';
 
   @override
   String get audioCapabilities =>
@@ -1662,7 +1665,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteProjectBody =>
-      'This removes the project and its private copy from Lumora. Photos in your gallery and files you\'ve already exported or shared stay where they are.';
+      'This removes the project and its private copy from Lumora. Photos and videos in your gallery and files you\'ve already exported or shared stay where they are.';
 
   @override
   String get detailCreated => 'Created';
@@ -2869,18 +2872,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'This design opened as before. Lumora will try again to move its images into separate files next time. Check that the device has free storage.';
 
   @override
-  String get storageDesignImages => 'Design images';
+  String get storageDesignImages => 'Design images and videos';
 
   @override
   String get storageDesignImagesNote =>
-      'Original images in Social designs. Removed only with their project.';
+      'Original images in Social designs and videos in Video Studio. Removed only with their project.';
 
   @override
-  String get storageDesignPreviews => 'Design previews';
+  String get storageDesignPreviews => 'Design previews and video frames';
 
   @override
   String get storageDesignPreviewsNote =>
-      'Smaller copies for editing. Rebuilt when a design opens.';
+      'Smaller copies for editing. Rebuilt when a project opens.';
 
   @override
   String get clearPreviewsAction => 'Clear previews';
@@ -4024,4 +4027,567 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cmpShareNote =>
       'Lumora opens the share sheet; it doesn’t post anything for you.';
+
+  @override
+  String get vidStartAction => 'Edit a video';
+
+  @override
+  String get vidEarlyAccessBody =>
+      'Import a video from this device, trim and arrange clips, then export an MP4. Everything runs offline. Color, music, titles and speed aren’t included yet.';
+
+  @override
+  String get vidImportTitle => 'Choose a video';
+
+  @override
+  String vidImportIntro(String size, int minutes) {
+    return 'Up to $size and $minutes minutes. Lumora copies the video into its private storage, so the original is never changed.';
+  }
+
+  @override
+  String get vidImportGallery => 'Video gallery';
+
+  @override
+  String get vidImportGalleryBody =>
+      'Android’s picker shares only the video you choose.';
+
+  @override
+  String get vidImportPrivacyBody =>
+      'No storage permission is needed and nothing is uploaded. Deleting the project deletes the copy; your gallery stays as it is.';
+
+  @override
+  String get vidCopying => 'Copying video…';
+
+  @override
+  String vidCopyingOf(String copied, String total) {
+    return 'Copied $copied of $total';
+  }
+
+  @override
+  String vidCopied(String copied) {
+    return 'Copied $copied';
+  }
+
+  @override
+  String get vidInspecting => 'Reading the video…';
+
+  @override
+  String get vidChooseAnother => 'Choose another video';
+
+  @override
+  String get vidReviewTitle => 'Check the video';
+
+  @override
+  String get vidCreateProject => 'Start editing';
+
+  @override
+  String get vidAddThisClip => 'Add to timeline';
+
+  @override
+  String vidFrameLabel(String name) {
+    return 'Frame from $name';
+  }
+
+  @override
+  String get vidInfoDuration => 'Duration';
+
+  @override
+  String get vidInfoSize => 'Frame size';
+
+  @override
+  String get vidInfoFps => 'Frame rate';
+
+  @override
+  String vidInfoFpsValue(String fps) {
+    return '$fps fps';
+  }
+
+  @override
+  String get vidInfoVideo => 'Video format';
+
+  @override
+  String get vidInfoAudio => 'Sound';
+
+  @override
+  String vidInfoAudioValue(String codec, String channels, String rate) {
+    return '$codec, $channels ch, $rate kHz';
+  }
+
+  @override
+  String get vidInfoNoAudio => 'No sound';
+
+  @override
+  String vidInfoAudioUnsupported(String codec) {
+    return 'This device can’t decode the sound ($codec). The clip will be silent.';
+  }
+
+  @override
+  String get vidInfoColor => 'Color range';
+
+  @override
+  String get vidInfoHdr => 'HDR. Exports are converted to standard range.';
+
+  @override
+  String get vidInfoSdr => 'Standard';
+
+  @override
+  String get vidInfoFileSize => 'File size';
+
+  @override
+  String get vidUnknown => 'Unknown';
+
+  @override
+  String get vidErrorUnreadableTitle => 'This file can’t be read';
+
+  @override
+  String get vidErrorUnreadableBody =>
+      'It may be damaged or incomplete. Try playing it in your gallery first.';
+
+  @override
+  String get vidErrorNoVideoTitle => 'There’s no video in this file';
+
+  @override
+  String get vidErrorNoVideoBody => 'Choose a file with a picture track.';
+
+  @override
+  String get vidErrorProtectedTitle => 'This video is copy-protected';
+
+  @override
+  String get vidErrorProtectedBody => 'Protected videos can’t be edited.';
+
+  @override
+  String get vidErrorCodecTitle => 'This device can’t play this video';
+
+  @override
+  String get vidErrorCodecBody =>
+      'It has no decoder for this format or size. MP4 with H.264 works on most devices.';
+
+  @override
+  String get vidErrorHdrTitle => 'HDR needs Android 10';
+
+  @override
+  String get vidErrorHdrBody =>
+      'This Android version can’t convert HDR for export. Record or save the video in standard range.';
+
+  @override
+  String get vidErrorShortTitle => 'This video is too short';
+
+  @override
+  String get vidErrorShortBody => 'A clip needs at least 0.1 seconds.';
+
+  @override
+  String get vidErrorLongTitle => 'This video is too long';
+
+  @override
+  String vidErrorLongBody(int minutes) {
+    return 'The limit is $minutes minutes. Trim it in another app first.';
+  }
+
+  @override
+  String get vidErrorFrameTitle => 'This video’s frame is too large';
+
+  @override
+  String get vidErrorFrameBody => 'Videos up to 4K are supported.';
+
+  @override
+  String get vidErrorFileTitle => 'This file is too large';
+
+  @override
+  String vidErrorFileBody(String size) {
+    return 'The limit is $size.';
+  }
+
+  @override
+  String get vidErrorPermissionTitle => 'Android blocked access';
+
+  @override
+  String get vidErrorPermissionBody =>
+      'Choose the video again to give Lumora access.';
+
+  @override
+  String get vidErrorInaccessibleTitle => 'The video isn’t available';
+
+  @override
+  String get vidErrorInaccessibleBody =>
+      'It may have been moved, deleted, or stored only in the cloud.';
+
+  @override
+  String get vidErrorStorageTitle => 'Not enough free space';
+
+  @override
+  String get vidErrorStorageBody =>
+      'Lumora needs room for a copy and keeps 256 MB free. Free up space, then try again.';
+
+  @override
+  String get vidErrorInterruptedTitle => 'Copying was interrupted';
+
+  @override
+  String get vidErrorInterruptedBody => 'Nothing was saved. Try again.';
+
+  @override
+  String get vidErrorPickerTitle => 'The picker didn’t open';
+
+  @override
+  String get vidErrorPickerBody => 'Try the other source.';
+
+  @override
+  String get vidErrorFailedTitle => 'The video couldn’t be opened';
+
+  @override
+  String get vidErrorFailedBody => 'Your original is unchanged. Try again.';
+
+  @override
+  String get vidPlay => 'Play';
+
+  @override
+  String get vidPause => 'Pause';
+
+  @override
+  String vidTimeOf(String time, String total) {
+    return '$time of $total';
+  }
+
+  @override
+  String get vidPlayhead => 'Playhead';
+
+  @override
+  String get vidZoomIn => 'Zoom in timeline';
+
+  @override
+  String get vidZoomOut => 'Zoom out timeline';
+
+  @override
+  String vidClipLabel(int number, int count, String name, String length) {
+    return 'Clip $number of $count, $name, $length';
+  }
+
+  @override
+  String get vidMutedLabel => 'muted';
+
+  @override
+  String get vidStartHandle => 'Clip start';
+
+  @override
+  String get vidEndHandle => 'Clip end';
+
+  @override
+  String get vidToolAdd => 'Add clip';
+
+  @override
+  String get vidToolSplit => 'Split';
+
+  @override
+  String get vidToolTrim => 'Trim';
+
+  @override
+  String get vidToolFrame => 'Crop';
+
+  @override
+  String get vidToolVolume => 'Volume';
+
+  @override
+  String get vidToolCanvas => 'Format';
+
+  @override
+  String get vidToolDuplicate => 'Duplicate';
+
+  @override
+  String get vidToolEarlier => 'Earlier';
+
+  @override
+  String get vidToolLater => 'Later';
+
+  @override
+  String get vidToolDelete => 'Delete';
+
+  @override
+  String get vidSelectClip => 'Select a clip in the timeline to use this tool.';
+
+  @override
+  String get vidTrimStart => 'Start in the original';
+
+  @override
+  String get vidTrimEnd => 'End in the original';
+
+  @override
+  String vidTrimLength(String length) {
+    return 'Clip length $length';
+  }
+
+  @override
+  String get vidTrimNote =>
+      'Trimmed footage stays in the project so you can bring it back. It’s left out of exports.';
+
+  @override
+  String vidEarlierStep(String label) {
+    return '$label: 0.1 seconds earlier';
+  }
+
+  @override
+  String vidLaterStep(String label) {
+    return '$label: 0.1 seconds later';
+  }
+
+  @override
+  String get vidStartHere => 'Start at playhead';
+
+  @override
+  String get vidEndHere => 'End at playhead';
+
+  @override
+  String get vidCropShape => 'Crop shape';
+
+  @override
+  String get vidCropWhole => 'Whole frame';
+
+  @override
+  String get vidCropHint =>
+      'Drag the corners on the preview, or use the sliders.';
+
+  @override
+  String get vidCropLeft => 'Left edge';
+
+  @override
+  String get vidCropTop => 'Top edge';
+
+  @override
+  String get vidCropRight => 'Right edge';
+
+  @override
+  String get vidCropBottom => 'Bottom edge';
+
+  @override
+  String get vidRotate => 'Rotate 90°';
+
+  @override
+  String get vidReset => 'Reset';
+
+  @override
+  String get vidVolumeLabel => 'Clip volume';
+
+  @override
+  String get vidMute => 'Mute clip';
+
+  @override
+  String get vidNoAudioNote => 'This clip has no sound.';
+
+  @override
+  String get vidVolumeNote =>
+      '100% is the recorded level. Lumora doesn’t boost above it.';
+
+  @override
+  String get vidAspect => 'Video shape';
+
+  @override
+  String get vidAspectOriginal => 'Original';
+
+  @override
+  String get vidFit => 'Fit';
+
+  @override
+  String get vidFill => 'Fill';
+
+  @override
+  String get vidFitNote => 'Fit shows the whole clip on a black background.';
+
+  @override
+  String get vidFillNote => 'Fill covers the frame and cuts off the edges.';
+
+  @override
+  String get vidPreviewNote =>
+      'The preview plays clips one after another, so a short pause can appear between them. The export joins them without it.';
+
+  @override
+  String get vidPlayerMissing => 'A video file is missing from this project.';
+
+  @override
+  String get vidPlayerDecode =>
+      'This device couldn’t play the clip. Close other video apps and try again.';
+
+  @override
+  String get vidPlayerFailed => 'The preview stopped. Your edits are safe.';
+
+  @override
+  String get vidPreviewLabel => 'Video preview';
+
+  @override
+  String vidLimitClips(int count, int minutes) {
+    return 'A timeline holds up to $count clips and $minutes minutes.';
+  }
+
+  @override
+  String vidLimitProject(int count, String size) {
+    return 'A project holds up to $count files and $size of video. Clips you deleted still count until you close the project.';
+  }
+
+  @override
+  String get vidDuplicating => 'Copying project…';
+
+  @override
+  String vidDuplicateNoSpace(String size) {
+    return 'A copy needs $size and 256 MB of free space besides. Free up space, then try again.';
+  }
+
+  @override
+  String get vidDuplicateCancelled =>
+      'Copying stopped. The original project is unchanged.';
+
+  @override
+  String get vidAddFailed =>
+      'The clip couldn’t be added. Your project is unchanged.';
+
+  @override
+  String get vidCreateFailed =>
+      'The project couldn’t be created. Check free space and try again.';
+
+  @override
+  String vidClipCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clips',
+      one: '1 clip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vidProjectNote =>
+      'Lumora keeps private copies of the videos inside the app. Your gallery is never changed.';
+
+  @override
+  String get vidExportTitle => 'Export video';
+
+  @override
+  String get vidExportName => 'File name';
+
+  @override
+  String get vidExportUntitled => 'Lumora video';
+
+  @override
+  String get vidExportSize => 'Resolution';
+
+  @override
+  String vidExportSizeValue(int edge, int width, int height) {
+    return '${edge}p · $width × $height';
+  }
+
+  @override
+  String get vidExportEnlarges =>
+      'At this size, some clips are shown larger than recorded and look softer.';
+
+  @override
+  String get vidExportFps => 'Frame rate';
+
+  @override
+  String get vidExportFpsNote =>
+      'Rates above the recording aren’t offered. A slower clip keeps its own rate.';
+
+  @override
+  String get vidExportQuality => 'Quality';
+
+  @override
+  String get vidQualitySmall => 'Smaller file';
+
+  @override
+  String get vidQualityStandard => 'Standard';
+
+  @override
+  String get vidQualityHigh => 'High';
+
+  @override
+  String get vidExportAudio => 'Include sound';
+
+  @override
+  String get vidExportNoAudio => 'No clip has sound to export.';
+
+  @override
+  String vidExportEstimate(String size, String duration) {
+    return 'About $size · $duration · MP4 (H.264, AAC)';
+  }
+
+  @override
+  String vidExportEstimateSilent(String size, String duration) {
+    return 'About $size · $duration · MP4 (H.264, no sound)';
+  }
+
+  @override
+  String get vidExportUnsupported =>
+      'This device can’t encode these settings. Choose a smaller resolution or a lower frame rate.';
+
+  @override
+  String get vidExportStart => 'Export video';
+
+  @override
+  String get vidExporting => 'Exporting…';
+
+  @override
+  String get vidExportStarting => 'Preparing…';
+
+  @override
+  String get vidExportChecking => 'Checking the finished file…';
+
+  @override
+  String get vidExportCancelling => 'Stopping…';
+
+  @override
+  String get vidExportKeepOpen =>
+      'Keep Lumora open. If Android closes the app, the export stops and has to be started again.';
+
+  @override
+  String get vidExportCancelled => 'Export cancelled. Nothing was saved.';
+
+  @override
+  String get vidExportFailedTitle => 'The export didn’t finish';
+
+  @override
+  String get vidExportFailMissing =>
+      'A video file is missing from this project.';
+
+  @override
+  String get vidExportFailStorage =>
+      'There isn’t enough free space. Free some up or choose a smaller size.';
+
+  @override
+  String get vidExportFailDecode =>
+      'This device couldn’t read one of the clips. Close other video apps and try again.';
+
+  @override
+  String get vidExportFailEncode =>
+      'The device’s video encoder stopped. Try 720p or a lower frame rate.';
+
+  @override
+  String get vidExportFailAudio =>
+      'The sound couldn’t be processed. Try exporting without sound.';
+
+  @override
+  String get vidExportFailOutput =>
+      'The finished file didn’t match your settings, so Lumora deleted it. Try another resolution.';
+
+  @override
+  String get vidExportFailHidden =>
+      'The finished file still contained trimmed footage, so Lumora deleted it. Please report this.';
+
+  @override
+  String get vidExportFailOther => 'Your project is unchanged. Try again.';
+
+  @override
+  String get vidExportDoneTitle => 'Your video is ready';
+
+  @override
+  String vidExportDoneBody(String seconds) {
+    return 'Exported in $seconds s. Trimmed footage and location are not in this file.';
+  }
+
+  @override
+  String get vidGallerySaved => 'Saved to Movies/Lumora in your gallery';
+
+  @override
+  String get vidShareNote =>
+      'Lumora opens the share sheet; it doesn’t post anything for you.';
+
+  @override
+  String get vidShareFailed => 'The share sheet didn’t open. Try again.';
+
+  @override
+  String get vidShareUnavailable => 'Sharing isn’t available on this device.';
 }

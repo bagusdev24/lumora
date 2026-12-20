@@ -7,6 +7,7 @@ Start with [project context](docs/PROJECT_CONTEXT.md), [progress](docs/PROGRESS.
 - Keep processing local, non-destructive, and independent from widgets. Keep guest access free of account, backend, and network requirements.
 - Store Social layer images as project-owned files referenced by validated names, never as bytes in project manifests or preferences. Brand Kit logos remain small embedded snapshots.
 - Campaign Studio generates ordinary Social projects that own copies of their images. Never make a project depend on a campaign, never describe layout filling as AI, and treat CSV cells as text.
+- Video Studio never copies compressed samples on export and refuses a file that hides footage. Keep both protections, keep codec fallbacks off, and never call a fake-platform test proof that a codec works.
 - Enable studios when their real workflows can be reached and verified. Protect source media and report actual native outcomes.
 - Use English for code and technical docs and Indonesian for developer-facing communication by default.
 - Run formatting, analysis, and relevant tests. Record actual build and rendered-screen verification in progress.

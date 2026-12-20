@@ -67,7 +67,7 @@ Deferred, not scheduled:
 | Background generation | Runs only while the progress screen is open | A foreground service and device checks |
 | Per-product copy variations | One copy set per product | Design work |
 
-Phase 10A (research) is done; no Phase 10 feature exists yet.
+Phase 10A (research) and 10B (Video Studio core) are done on the host.
 
 ## Phase 10 · Video Studio and Audio Studio
 
@@ -76,13 +76,13 @@ Engine, evidence and limits: [multimedia engine research](MULTIMEDIA_ENGINE_RESE
 | Step | Deliverable | Done when | Needs |
 | --- | --- | --- | --- |
 | 10A | Research, timeline domain, codec probe | Document reviewed; host tests pass | Done on the host |
-| 10B | Video core, one vertical slice first: import one video, play, trim, export MP4, save, reopen | The slice works on a real phone; limits and cancel tested; APK increase measured. Then several clips, split, reorder | Media3 approval; decision on schema 6; owner device tests |
+| 10B | Video core, one vertical slice first: import one video, play, trim, export MP4, save, reopen | The slice works on a real phone; limits and cancel tested; APK increase measured. Then several clips, split, reorder | Built, with several clips, split, reorder, crop, turn, canvas and volume. Owner device tests are open |
 | 10C | Audio core: import, waveform, trim, gain, fades, two-track mix, peak normalization, M4A and WAV | Export matches preview; no full PCM in memory | 10B bridge and storage |
-| 10D | Crop, rotate, speed, color, text and image overlays, transitions | Preview and export within the documented tolerances | Device evidence for `CompositionPlayer` |
+| 10D | Speed, color, text and image overlays, transitions | Preview and export within the documented tolerances | Device evidence for `CompositionPlayer` |
 | 10E | Video and audio presets, Brand Kit overlays, transfer from other studios | Presets are data; missing capabilities are disabled | 10C, 10D |
 | 10F | Performance, security, accessibility, visual QA, APK | Manual checklist passed on at least one low-end and one mid-range phone | All of the above |
 
-10B has not started.
+10B is host-complete and waits for the manual checks 10.1 to 10.28. 10C has not started.
 
 ## Phase 08C · Asset storage and memory (2026-12-19)
 

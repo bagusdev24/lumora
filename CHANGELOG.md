@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Phase 10B · Video Studio (early access)
+
+- Added Video Studio: import a video from the gallery or files, check its details, trim, split, reorder, duplicate and delete clips, and add more videos.
+- Crop, turn, set the volume or mute each clip, and choose a format (original, 16:9, 9:16, 1:1, 4:5) with fit or fill. Undo and redo cover every edit.
+- Video projects save by themselves and appear in Projects with a thumbnail and their length.
+- Export MP4 (H.264, AAC) in 720p or 1080p with real progress and cancel. Each file is checked before it can be saved or shared, so trimmed footage and the recording location stay out.
+- Duplicating a video project checks the free space, shows progress and can be cancelled. A project holds up to 50 files and 8 GB of video.
+- Added Open source licenses to Profile.
+- Everything runs on the device. No permission was added. Android runtime checks are PENDING_MANUAL_QA.
+
 ### Phase 09 · Campaign Studio (early access)
 
 - Added Campaign Studio: a campaign brief, a product catalog, a brand snapshot, 12 layout packs and sizes produce many editable Social designs in one run. Layouts are filled from your data on the device; this is not generative AI.

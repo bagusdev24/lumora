@@ -33,6 +33,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/fonts/OFL.txt
+    - assets/licenses/
     - assets/images/glacier.webp
     - assets/images/studio_table.webp
     - assets/images/catalog/

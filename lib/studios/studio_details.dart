@@ -63,6 +63,7 @@ class StudioDetails extends StatelessWidget {
                                 StudioId.photo => copy.photoEarlyAccessBody,
                                 StudioId.product => copy.productEarlyAccessBody,
                                 StudioId.social => copy.designIntro,
+                                StudioId.video => copy.vidEarlyAccessBody,
                                 _ => copy.studioDisabled,
                               },
                       ),
@@ -77,8 +78,12 @@ class StudioDetails extends StatelessWidget {
                       if (studio.supports(StudioCapability.mediaImport)) ...[
                         const SizedBox(height: LumoraSpacing.sm),
                         LumoraButton(
-                          label: copy.importPhotoAction,
-                          icon: Icons.add_photo_alternate_outlined,
+                          label: studio.id == StudioId.video
+                              ? copy.vidStartAction
+                              : copy.importPhotoAction,
+                          icon: studio.id == StudioId.video
+                              ? Icons.video_library_outlined
+                              : Icons.add_photo_alternate_outlined,
                           onPressed: () =>
                               openMediaImport(context, studio: studio.id),
                         ),

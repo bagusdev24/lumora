@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'android_licenses.dart';
 import 'design_system/lumora_theme.dart';
 import 'export/export_job.dart';
 import 'export/export_platform.dart';
@@ -18,8 +19,12 @@ import 'processing/preset_definitions.dart';
 import 'projects/project_library.dart';
 import 'projects/project_services.dart';
 import 'studio_shell.dart';
+import 'video/video_platform.dart';
 
-void main() => runApp(const LumoraApp());
+void main() {
+  registerAndroidLicenses();
+  runApp(const LumoraApp());
+}
 
 enum _Entry { initializing, recovery, language, welcome, onboarding, workspace }
 
@@ -31,6 +36,7 @@ class LumoraApp extends StatefulWidget {
     this.presetStore,
     this.projectEnvironment,
     this.exportPlatform,
+    this.videoPlatform = const AndroidVideoPlatform(),
   });
 
   final PreferenceStore? store;
@@ -46,6 +52,9 @@ class LumoraApp extends StatefulWidget {
 
   /// Encoder, gallery, and share bridge. Defaults to the Android channel.
   final ExportPlatform? exportPlatform;
+
+  /// Video import, playback and export bridge.
+  final VideoPlatform videoPlatform;
 
   @override
   State<LumoraApp> createState() => _LumoraAppState();
@@ -216,6 +225,7 @@ class _LumoraAppState extends State<LumoraApp> {
               child: ProjectServices(
                 library: _projects,
                 platform: _exportPlatform,
+                video: widget.videoPlatform,
                 projectsRequests: _projectsRequests,
                 child: child!,
               ),

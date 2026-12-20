@@ -35,3 +35,7 @@ Regenerate localizations with `.fvm/flutter_sdk/bin/flutter gen-l10n` after edit
 Social engine timings: `.fvm/flutter_sdk/bin/flutter test tool/benchmark_design.dart` (host only). Campaign Studio generation, export, ZIP and memory: `.fvm/flutter_sdk/bin/flutter test tool/profile_campaign.dart` (host only; JPEG inputs need macOS `sips`). Library and editor memory (host only): `tool/profile_design_library.dart` with `--dart-define=SCENARIO=embedded|files --dart-define=COUNT=50`, one scenario per run, and `tool/profile_design_memory.dart`.
 
 Phase 07Q handover: run the AOT product benchmark with `--cache` for worker timings. Recheck the [open device gate](docs/DEVICE_QA.md) before any runtime work.
+
+**Device policy (permanent):** the owner does all Android QA by hand. Never connect to, install on, clear, or run `integration_test` against a personal phone, and never download emulators. `--no-uninstall` does not make project data safe.
+
+Video Studio (Phase 10B): screenshots for visual QA with `flutter test tool/capture_video_screens.dart` (output in `build/manual-10b/visual`); check an exported MP4 with `dart run tool/check_video_export.dart <file>`. Fast Kotlin check: `./gradlew :app:compileDebugKotlin` in `android/`.

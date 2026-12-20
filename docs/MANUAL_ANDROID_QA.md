@@ -1,4 +1,4 @@
-# Lumora Studio · Panduan uji manual Android Phase 05–07
+# Lumora Studio · Panduan uji manual Android Phase 05–10B
 
 **PENDING_MANUAL_QA** · Penguji mengoperasikan HP sendiri. Semua kotak awalnya belum diuji. Centang hanya jika hasil sesuai. Catat GAGAL, TERBLOKIR atau BELUM DIUJI beserta nomor kasus lain yang terdampak.
 
@@ -137,25 +137,56 @@ Pakai APK 09 r2 (`build/manual-09/Lumora-09-arm64-r2.apk`, SHA-256 `0bc3a08d472a
 | 09.17 | TalkBack pada langkah Pengaturan, kartu hasil, dan progres | Semua kontrol bernama; progres dibacakan |
 | 09.18 | Teks 200% dan layar landscape | Tidak ada teks terpotong yang menyembunyikan arti; semua dapat digulir |
 
-### Phase 10 · Video dan Audio (rencana)
+### Phase 10B · Studio Video
 
-Belum ada fitur video atau audio untuk diuji. Hanya 10.0 yang bisa dijalankan sekarang, oleh pemilik, setelah membaca [device QA](DEVICE_QA.md). Kasus lain berlaku saat fiturnya ada. Semua PENDING_MANUAL_QA. Pakai klip sintetis atau klip uji, bukan media pribadi.
+Pakai `build/manual-10b/Lumora-10b-arm64-r2.apk` (SHA-256 `37971a6f1bdc77fc39ba0ac80671540c3b8093212cf5f3855e105d96bfa42d51`, ditandatangani debug, hanya untuk uji). Jangan pakai `Lumora-10b-arm64.apk`: versi itu belum memuat perbaikan audit. Semua kasus PENDING_MANUAL_QA dan dijalankan pemilik secara manual.
 
-**Peringatan 10.0:** perintah ini dapat meng-uninstall Lumora dan menghapus semua proyek, kampanye, dan preset di HP itu, juga bila memakai `--no-uninstall`. Jalankan hanya di HP tanpa Lumora atau yang datanya boleh hilang, jangan di HP yang dipakai untuk uji 05–09.
+**Pemasangan yang aman**
+
+1. Pasang **di atas** Lumora yang ada, lewat pengelola file di HP. Jangan uninstall dan jangan hapus data: proyek, kampanye, brand dan preset hanya tersimpan di dalam aplikasi dan ikut hilang.
+2. Jika Android menolak pemasangan atau meminta menghapus versi lama, **berhenti** dan laporkan pesannya.
+3. Setelah terpasang, buka dulu satu proyek Foto, Produk dan Social lama untuk memastikan semuanya masih ada.
+4. Salin video uji dari `build/manual-10b/fixtures` ke HP: `trim_colors.mp4` (merah, hijau, biru, masing-masing 2 detik dengan nada berbeda) dan `portrait_silent.mp4` (potret tanpa suara). Pakai video uji, bukan video pribadi.
+
+Urutan yang disarankan: 10.1 sampai 10.9 dulu. Jika 10.6 atau 10.7 gagal, hentikan dan laporkan.
 
 | ID | Langkah | Hasil yang diharapkan |
 | --- | --- | --- |
-| 10.0 | `.fvm/flutter_sdk/bin/flutter test --no-uninstall integration_test/multimedia_probe_test.dart -d <serial>` | Lulus; catat daftar codec dan ukuran H.264 yang didukung, beserta model HP dan versi Android |
-| 10.1 | Impor video MP4 potret dan lanskap | Arah, durasi dan ukuran benar; file asli di galeri tidak berubah |
-| 10.2 | Impor MP3, M4A dan WAV | Durasi dan jumlah kanal benar |
-| 10.3 | Impor file rusak, HEVC, dan HDR | Diterima, atau ditolak dengan alasan yang jelas; tidak crash |
-| 10.4 | Putar, jeda, geser posisi dengan cepat | Gambar dan suara mengikuti; tidak macet |
-| 10.5 | Pindah aplikasi saat memutar, lalu kembali | Berhenti, lalu tampil lagi di posisi yang sama; tidak layar hitam |
-| 10.6 | Potong lalu ekspor 720p dan 1080p | Awal dan akhir sesuai; ukuran dan fps sama dengan pilihan |
-| 10.7 | Ekspor klip dengan kilat dan bunyi | Suara dan gambar tetap sinkron sampai akhir |
-| 10.8 | Batalkan ekspor di tengah | Berhenti; tidak ada file sisa di Penyimpanan |
-| 10.9 | Tutup paksa saat ekspor, buka lagi | Proyek utuh; file sementara dibersihkan |
-| 10.10 | Video besar (lebih dari 1 GB) dan penyimpanan hampir penuh | Ditolak sebelum mulai bila ruang kurang |
-| 10.11 | Ekspor 10 menit 1080p di HP RAM kecil | Catat waktu, panas, sisa baterai, pesan memori, crash |
-| 10.12 | Semua langkah dalam mode pesawat | Berfungsi sama |
-| 10.13 | Periksa file hasil ekspor | Tidak ada lokasi atau data kamera dari video asli |
+| 10.1 | Studio → Video → Edit video → Galeri video, pilih `trim_colors.mp4` | Pemilih hanya menampilkan video; tampil durasi 0:06, 640 × 360, 30 fps, H.264, AAC; file asli tidak berubah |
+| 10.2 | Impor `portrait_silent.mp4` lewat File | Ukuran 360 × 640, gambar tegak (sudut hitam di kanan atas), tanpa suara |
+| 10.3 | Putar, jeda, geser linimasa pelan lalu cepat | Gambar dan suara mengikuti; garis putih bergerak; tidak macet |
+| 10.4 | Pindah aplikasi saat memutar, lalu kembali; ulangi dengan mengunci layar | Berhenti, lalu tampil lagi di posisi yang sama; tidak layar hitam |
+| 10.5 | Pilih klip, seret kedua pegangan, lalu pakai tombol 0,1 detik | Batas berubah sesuai; satu seretan = satu Urungkan |
+| 10.6 | Potong `trim_colors` menjadi 2,0–4,0 detik (hijau), ekspor | Hasil 2 detik, hanya hijau dan nada tengah; tidak ada merah atau biru, juga di bingkai pertama dan terakhir |
+| 10.7 | Salin hasil 10.6 ke komputer, jalankan `dart run tool/check_video_export.dart <file>` | "hidden footage", "location" dan "other data" semuanya no |
+| 10.8 | Keluar, tutup paksa, buka lagi dari Proyek | Proyek ada dengan gambar kecil dan durasi; potongan tetap sama |
+| 10.9 | Simpan ke galeri, lalu Bagikan (ke penerima uji) | Ada di Movies/Lumora dan bisa diputar; lembar berbagi terbuka; tidak ada yang terkirim sendiri |
+| 10.10 | Belah di tengah, pindahkan urutan (tombol dan tekan-tahan), duplikat, hapus | Urutan benar di pratinjau dan hasil ekspor |
+| 10.11 | Tambah klip potret ke proyek lanskap, ekspor | Kedua klip tampil; bidang kosong hitam; suara klip pertama tetap sinkron |
+| 10.12 | Krop dengan sudut dan penggeser, putar 90°, coba 9:16 Pas dan Penuh, ekspor | Hasil ekspor sama dengan pratinjau, arah putar sama |
+| 10.13 | Volume 50% di satu klip, bisukan klip lain, ekspor | Keras dan senyap sesuai di pratinjau dan hasil |
+| 10.14 | Ekspor 720p dan 1080p, 24 dan 30 fps, tiap kualitas | Ukuran dan fps sesuai pilihan; perkiraan ukuran masuk akal; catat waktu dan model HP |
+| 10.15 | Batalkan ekspor di tengah | Berhenti; tidak ada file tersisa; editor normal kembali |
+| 10.16 | Tutup paksa saat ekspor, buka lagi | Proyek utuh; tidak ada hasil setengah jadi |
+| 10.17 | Pindah aplikasi dan terima telepon saat ekspor | Catat: selesai, atau gagal dengan pesan jelas |
+| 10.18 | Impor file rusak, HEVC, 4K 60 fps, HDR, dan suara 5.1 bila ada | Diterima atau ditolak dengan alasan jelas; tidak crash |
+| 10.19 | Batalkan salinan video besar; impor saat ruang hampir penuh | Berhenti; salinan dihapus; pesan ruang kurang |
+| 10.20 | Ekspor 10 menit 1080p di HP RAM kecil | Catat waktu, panas, baterai, pesan memori, crash |
+| 10.21 | Hapus proyek video | Video asli di galeri dan hasil ekspor tetap ada |
+| 10.22 | Semua langkah utama dalam mode pesawat | Berfungsi sama |
+| 10.23 | TalkBack: posisi putar, klip, pegangan, alat, progres | Semua bernama dan bisa diatur tanpa menyeret |
+| 10.24 | Teks 200%, landscape, mode gelap, bahasa Indonesia dan Inggris | Pratinjau selalu terlihat; semua kontrol terjangkau |
+| 10.25 | Putar sampai habis, lalu geser linimasa ke belakang; ulangi dengan memotong klip | Tetap jeda sampai Putar ditekan |
+| 10.26 | Duplikat proyek dengan video besar; ulangi dan tekan Batal di tengah | Progres tampil; setelah Batal tidak ada proyek baru dan ruang kosong kembali seperti semula |
+| 10.27 | Ketuk Ekspor dua kali dengan cepat, lalu Kembali; sama untuk Tambah klip | Hanya satu layar terbuka; pratinjau tampil lagi |
+| 10.28 | Dengan proyek video terbuka, buka kamera dan rekam sebentar, lalu kembali ke Lumora | Kamera berfungsi; pratinjau kembali di posisi yang sama dan bisa diputar |
+
+### Phase 10 · Pemeriksaan codec (opsional)
+
+**Peringatan:** perintah ini dapat meng-uninstall Lumora dan menghapus semua proyek, kampanye, dan preset di HP itu, juga bila memakai `--no-uninstall`. Jalankan hanya di HP tanpa Lumora, jangan di HP yang dipakai untuk uji di atas. Baca [device QA](DEVICE_QA.md) dulu.
+
+| ID | Langkah | Hasil yang diharapkan |
+| --- | --- | --- |
+| 10.0 | `.fvm/flutter_sdk/bin/flutter test --no-uninstall integration_test/multimedia_probe_test.dart -d <serial>` | Lulus; catat codec dan ukuran H.264 yang didukung, model HP dan versi Android |
+
+Fitur audio belum ada. Kasus impor MP3, M4A dan WAV ditambahkan bersama Phase 10C.

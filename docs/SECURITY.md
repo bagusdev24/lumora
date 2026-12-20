@@ -68,3 +68,18 @@ Campaign manifests are data: ids, asset names, pack ids, sizes, fingerprints and
 ## Phase 10A · Multimedia · 2026-12-20 (self-review)
 
 The new `lumora/multimedia` channel lists the device's codecs and asks whether an encoder accepts a size, frame rate and bitrate. It opens no file, media or codec and needs no permission; Dart drops malformed entries of the reply. Threats and planned protections for video and audio are in the [research document](MULTIMEDIA_ENGINE_RESEARCH.md#security). If Media3 is added, remove its `ACCESS_NETWORK_STATE` and `WAKE_LOCK` permissions from the merged manifest unless a device test shows they are needed. Not an independent audit.
+
+## Phase 10B · Video Studio · 2026-12-20 (self-review)
+
+- **Paths**: `VideoChannel` canonicalizes every path and accepts only `projects`, `session_imports` and `cache/exports`. Exports go only to `exports`, frames only to a project's `previews` or beside a file in review. Dart builds paths from validated 32-digit ids.
+- **Import**: read-only content URI, no persisted grant, bounded streaming copy, free space checked before and every 16 MiB, atomic publish. A rejected or abandoned copy is deleted. Originals are never written or deleted.
+- **Untrusted values**: metadata, player and export events, and manifests are type- and range-checked in Dart. Inspection gives up after 25 seconds and frames after 10; a stuck parser thread is replaced, at most three times. Decoding happens in Android's media services.
+- **MP4 check**: reads only the index, at most 16 MiB and 1,024 boxes; overflow, truncation, fragments, second indexes and unusual edits are refused. It reads Lumora's own output and is not a general validator.
+- **Space**: checked before import, duplicate and export, with 256 MiB kept free; one project holds at most 50 files and 8 GiB. Partial copies are deleted, and after a crash at the next start.
+- **Exports**: re-encoded, source metadata is cleared before writing, and the file is checked for hidden footage, extra tracks or data, location and the requested size before it can be saved or shared. Never overwrites. See [trim privacy](DECISIONS.md#phase-10b--trim-privacy).
+- **Permissions**: the merged release manifest has no `INTERNET`, storage, network state, wake lock or service permission. Nothing is uploaded.
+- **Logs** hold error codes and exception class names, not paths or file names.
+
+Quality gate on 2026-12-20: the findings and fixes are in [progress](PROGRESS.md#phase-10b-quality-gate--2026-12-20-claude-code). No critical finding is open.
+
+Open: hostile media files were not fuzzed, and platform codecs are only as safe as the phone's Android version. Not an independent audit; device behavior is PENDING_MANUAL_QA.

@@ -152,25 +152,34 @@ class ExportChannel(private val context: Context) : MethodChannel.MethodCallHand
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) throw ExportFailure("unsupported")
         val file = owned(call.argument<String>("path"))
         val mimeType = call.argument<String>("mimeType") ?: throw ExportFailure("failed")
-        if (mimeType != "image/jpeg" && mimeType != "image/png") throw ExportFailure("unsupported")
+        val video = mimeType == "video/mp4"
+        if (!video && mimeType != "image/jpeg" && mimeType != "image/png") {
+            throw ExportFailure("unsupported")
+        }
         val displayName = call.argument<String>("displayName") ?: file.name
         val resolver = context.contentResolver
         val values = ContentValues().apply {
-            put(MediaStore.Images.Media.DISPLAY_NAME, displayName)
-            put(MediaStore.Images.Media.MIME_TYPE, mimeType)
+            put(MediaStore.MediaColumns.DISPLAY_NAME, displayName)
+            put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
             put(
-                MediaStore.Images.Media.RELATIVE_PATH,
-                Environment.DIRECTORY_PICTURES + File.separator + "Lumora",
+                MediaStore.MediaColumns.RELATIVE_PATH,
+                (if (video) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES) +
+                    File.separator + "Lumora",
             )
-            put(MediaStore.Images.Media.IS_PENDING, 1)
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
-        val collection = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+        val volume = MediaStore.VOLUME_EXTERNAL_PRIMARY
+        val collection = if (video) {
+            MediaStore.Video.Media.getContentUri(volume)
+        } else {
+            MediaStore.Images.Media.getContentUri(volume)
+        }
         val uri = resolver.insert(collection, values) ?: throw ExportFailure("galleryFailed")
         try {
             resolver.openOutputStream(uri, "w")?.use { out ->
                 file.inputStream().use { it.copyTo(out) }
             } ?: throw ExportFailure("galleryFailed")
-            val publish = ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }
+            val publish = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
             if (resolver.update(uri, publish, null, null) != 1) throw ExportFailure("galleryFailed")
         } catch (error: Throwable) {
             // Never leave a pending, partial item behind.

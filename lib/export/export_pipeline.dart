@@ -493,7 +493,7 @@ void _flatten(Uint8List pixels, int level) {
 }
 
 final _unsafeName = RegExp(r'[^\p{L}\p{N} _\-()]', unicode: true);
-final _extension = RegExp(r'\.(jpe?g|png|webp)$', caseSensitive: false);
+final _extension = RegExp(r'\.(jpe?g|png|webp|mp4)$', caseSensitive: false);
 
 /// A safe output name with [format]'s extension, or empty when nothing usable
 /// remains. Path separators, dots, and control characters are removed.

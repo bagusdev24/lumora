@@ -682,3 +682,44 @@ Started at bd8fb8e with a clean tree, 578 passing tests and the r2 APK checksum 
 - Review found and fixed: a late cancel threw, a failed codec query looked like an unsupported device, and large speed ratios could overflow. It also found that device test commands can uninstall Lumora and erase its projects; the warning is now in [device QA](DEVICE_QA.md).
 - Corrected the Phase 09 manual checklist, which still pointed at the APK before the recovery fix.
 - Status: PHASE_10A = HOST_COMPLETE, MEDIA3 = PENDING_OWNER_APPROVAL, ANDROID = PENDING_MANUAL_QA, PHASE_10B = NOT_STARTED.
+
+## Phase 10B · Video Studio core · 2026-12-20 (Claude Code)
+
+Started from f6a62ea (the local 10A commit). Not committed: the owner reviews it first.
+
+- Implemented: import, metadata review, playback, trim, split, reorder, duplicate, delete, several clips, crop, quarter turns, canvas, volume, undo and redo, autosave, library integration, MP4 export with verification, gallery saving and sharing. Structure: [project context](PROJECT_CONTEXT.md#phase-10b--video-studio). Choices: [decisions](DECISIONS.md#phase-10b--video-engine). Gaps: [known issues](KNOWN_ISSUES.md).
+- Verification (host): format and analyze clean, 725 tests passed in one run (baseline 610). The release build compiles the Kotlin code. **Nothing has run on Android.** The video engine in the tests is a stand-in.
+- Trim privacy: the file check refuses a real MP4 whose trim is only an edit list (2.07 s hidden) and accepts the two ordinary fixtures. Lumora's own export has not been checked this way yet (10.6, 10.7).
+- Visual QA: 73 Flutter renders (phone, 320 dp, landscape, both tablet orientations, 200% text, light, dark, en, id) reviewed on contact sheets. Fixed: two crop shapes shown as selected, landscape tool panels below the fold, selected chips invisible on the dark panel, empty space around the review picture, weak retry outline. Widget tests also found that the review opened scrolled down and that a file that never finished reading trapped the person; inspection now stops after 30 s.
+- APK: `build/manual-10b/Lumora-10b-arm64.apk`, 23,662,582 bytes, **+1,146,205** over Phase 09 r2 (budget +3 MB), SHA-256 `4df41deec367f16def275987e99dd1fcbda57446f83bbc77d1fa80e7772867f5`. Debug-signed with the same key and version code. No new native library. The only permission is AndroidX's own `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. `pubspec.lock` unchanged.
+- Not measured: playback smoothness, export speed, memory, heat and battery. They need a phone.
+- Status: PHASE_10A = COMMITTED, PHASE_10B = HOST_COMPLETE, ANDROID = PENDING_MANUAL_QA (10.1 to 10.24), PHASE_10C = NOT_STARTED.
+
+## Phase 10B quality gate · 2026-12-20 (Claude Code)
+
+Focused audit of the code above, on the host only. Self-review, not an independent audit. Severity: **high** = lost work, footage that could leak or a feature that stays broken; **medium** = wrong result or wasted resources; **low** = cosmetic or unlikely.
+
+| # | Severity | Finding | Evidence | Fix |
+| --- | --- | --- | --- | --- |
+| 1 | High | An export record or a rename made from an older copy of the project could overwrite a newer saved edit. Closing then deleted files that edit needed | Failing test | `ProjectStore.update` changes the manifest as it is on disk, in the project's write queue |
+| 2 | High | The MP4 check accepted an edit list that claims to run past the end, repeated or still edits, fragments, a second index, media bytes no sample uses, and numbers that overflow | Failing tests with synthetic files | Stricter check; see [decisions](DECISIONS.md#phase-10b--trim-privacy) |
+| 3 | High | A file that blocks Android's parser blocked every later import or export until restart | Read in code | `MediaWorker`: timeout, fresh thread, at most three stuck; Dart time limits on frames too |
+| 4 | Medium | A second tap on Export or Add clip, while the decoder closes, opened two screens | Failing test | One visit at a time |
+| 5 | Medium | Closing the player while it was opening could release the next one | Failing test | Opening waits for the close |
+| 6 | Medium | After playback ended, scrubbing back would start playing | Read in code | The player pauses at the end and on every load |
+| 7 | Medium | The editor kept decoders while hidden, and the filmstrip kept one during an export | Failing tests | Released when hidden or on another screen, opened again on return |
+| 8 | Medium | Duplicating a video project checked no space, showed no progress and could not be stopped | Failing tests | Space check, progress, Cancel, cleanup |
+| 9 | Medium | No limit for one project as a whole | Failing tests | 50 files and 8 GiB, checked before copying |
+| 10 | Medium | Extra tracks or unknown data in a finished file were accepted | Failing test | Exactly one picture track, one sound track if asked for, nothing else |
+| 11 | Low | Dragging a crop edge to its limit could throw, by rounding | Failing test | Tolerance |
+| 12 | Low | An import went on copying after the activity was gone; a frame written late could recreate a deleted project's folder | Read in code | Both stop and clean up |
+| 13 | Low | Random sample numbers spelling `loci` would reject a good export | Failing test | Location is searched only where metadata can be |
+| 14 | Low | "Couldn't save" was cut off on small screens | Render | Two lines for failures |
+
+- Checked without a defect: trims are always re-encoded (no transmux, edit-list or fallback path), split and duplicated clips share one file, schema 1 to 6 reading, newer manifests left alone, interrupted creation, missing files, canonical path checks, size, rate and bitrate asked of the encoder for the exact combination and again before the export, and no source location in the output.
+- The Media3 1.11.1 muxer was read in bytecode so the stricter check does not refuse what it writes: `ftyp`, `free`, `moov` and `mdat` only, one normal edit, file cut to size. A real export still has to confirm it (10.6, 10.7).
+- Verification (host): format, analyze and `git diff --check` clean; 753 tests passed in one run (baseline 725).
+- Visual QA: reviewed the small-screen and landscape renders again and added 18 of error, space, save and copy states.
+- APK r2: `build/manual-10b/Lumora-10b-arm64-r2.apk`, 23,728,118 bytes, SHA-256 `37971a6f1bdc77fc39ba0ac80671540c3b8093212cf5f3855e105d96bfa42d51`. Same debug key and permissions, no new dependency, `pubspec.lock` unchanged. The first APK is kept.
+- Findings 3, 6 and 12 are native: the code compiles, and no host test covers them. Nothing has run on Android.
+- Status: PHASE_10B = HOST_COMPLETE, ANDROID = PENDING_MANUAL_QA (10.1 to 10.28), PHASE_10C = NOT_STARTED. Not committed.

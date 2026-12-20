@@ -12,6 +12,7 @@ import '../product/product_edit.dart';
 import '../product/product_mask.dart';
 import '../product/product_segmentation.dart';
 import '../text_cleaning.dart';
+import '../video/video_project.dart';
 import '../workspace/edit_state.dart';
 import 'project_model.dart';
 import 'project_store.dart';
@@ -194,6 +195,23 @@ class ProjectLibrary extends ChangeNotifier {
     return project;
   }
 
+  Future<Project> createVideo({
+    required Map<String, File> files,
+    required VideoProjectData video,
+    required String title,
+  }) async {
+    final project = await _required.createVideo(
+      files: files,
+      video: video,
+      title: cleanProjectTitle(title),
+    );
+    _put(project);
+    return project;
+  }
+
+  Future<void> adoptVideo(String id, String assetId, File workingCopy) =>
+      _required.adoptVideo(id, assetId, workingCopy);
+
   Future<String> adoptBackground(String id, File workingCopy) =>
       _required.adoptBackground(id, workingCopy);
 
@@ -207,6 +225,21 @@ class ProjectLibrary extends ChangeNotifier {
     _put(project);
     return project;
   }
+
+  /// Changes what is on disk at that moment, so a change made from an older
+  /// copy never undoes a newer one. Reads the whole manifest.
+  Future<Project> update(
+    String id,
+    Project Function(Project current) change, {
+    Project? fallback,
+  }) async {
+    final project = await _required.update(id, change, fallback: fallback);
+    _put(project);
+    return project;
+  }
+
+  /// Size of the project's images or videos, which a copy needs again.
+  Future<int> assetBytes(String id) => _required.assetBytes(id);
 
   /// The whole project, page included. Throws [FormatException] when the
   /// manifest is damaged or newer.
@@ -224,10 +257,24 @@ class ProjectLibrary extends ChangeNotifier {
   Future<void> clearPreviews() async => _store?.clearPreviews();
 
   Future<Project> rename(Project project, String title) =>
-      save(project.copyWith(title: cleanProjectTitle(title)));
+      project.studio == ProjectStudio.video
+      ? update(project.id, (p) => p.copyWith(title: cleanProjectTitle(title)))
+      : save(project.copyWith(title: cleanProjectTitle(title)));
 
-  Future<Project> duplicate(Project project, String title) async {
-    final copy = await _required.duplicate(project, cleanProjectTitle(title));
+  /// [onCopied] and [cancelled] apply to video projects, whose files can take
+  /// a while. Throws [CopyCancelled].
+  Future<Project> duplicate(
+    Project project,
+    String title, {
+    void Function(int copied)? onCopied,
+    bool Function()? cancelled,
+  }) async {
+    final copy = await _required.duplicate(
+      project,
+      cleanProjectTitle(title),
+      onCopied: onCopied,
+      cancelled: cancelled,
+    );
     _put(copy);
     return copy;
   }

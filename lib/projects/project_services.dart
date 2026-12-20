@@ -4,6 +4,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 
 import '../export/export_platform.dart';
+import '../video/video_platform.dart';
 import 'project_library.dart';
 
 class ProjectServices extends InheritedNotifier<ProjectLibrary> {
@@ -12,10 +13,12 @@ class ProjectServices extends InheritedNotifier<ProjectLibrary> {
     required ProjectLibrary library,
     required this.platform,
     required this.projectsRequests,
+    this.video = const AndroidVideoPlatform(),
     required super.child,
   }) : super(notifier: library);
 
   final ExportPlatform platform;
+  final VideoPlatform video;
 
   /// Incremented when a screen asks the shell to show the Projects tab.
   final ValueNotifier<int> projectsRequests;

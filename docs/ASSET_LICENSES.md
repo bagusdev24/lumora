@@ -33,3 +33,19 @@ The 26 Social templates, shapes and the photo placeholder are original procedura
 ## Phase 09 campaign packs
 
 The 12 Campaign Studio layout packs are original procedural layouts written in Lumora's code on the existing `TemplatePage` builder. Sample copy and prices in previews are placeholders. No template, image, font or icon was copied or added. The benchmark and visual QA images are drawn in code at run time and are not stored in the repository.
+
+## Phase 10B · Android libraries and video fixtures
+
+Video Studio adds AndroidX Media3 1.11.1 from Google's Maven repository (exoplayer, transformer, effect, and their parts common, container, database, datasource, decoder, extractor, muxer). It contains no native code. License names below come from the published POM files.
+
+| Library that came with it | License |
+| --- | --- |
+| AndroidX Media3 1.11.1 | Apache-2.0 |
+| Guava 33.3.1-android, failureaccess 1.0.2 | Apache-2.0 |
+| kotlinx-coroutines-core and -guava 1.9.0 | Apache-2.0 |
+| AndroidX Annotation 1.9.1, JSpecify 1.0.0, Error Prone annotations 2.28.0, J2ObjC annotations 3.0.0, JSR 305 3.0.2 | Apache-2.0 |
+| Checker Framework qualifiers 3.43.0 | MIT |
+
+The texts ship in `assets/licenses/` and are shown under Profile, Open source licenses (`lib/android_licenses.dart`). A library license is not a patent license: the H.264 and AAC question stays open in [known issues](KNOWN_ISSUES.md).
+
+The test videos from `tool/generate_video_fixtures.swift` are drawn and synthesized in code and stay in the Git-ignored `build/` folder.

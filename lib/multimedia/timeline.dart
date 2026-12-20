@@ -9,6 +9,8 @@
 /// the start of the project. Ranges include their start and exclude their end.
 library;
 
+import 'dart:ui' show Rect;
+
 import 'package:flutter/foundation.dart';
 
 import '../projects/project_model.dart' show isProjectId;
@@ -84,6 +86,79 @@ class TimelineGap extends TimelineItem {
   TimelineGap withId(String id) => TimelineGap(id: id, durationUs: durationUs);
 }
 
+/// How a clip is framed and heard. The source picture is cropped first, then
+/// turned.
+@immutable
+class ClipLook {
+  factory ClipLook({
+    Rect crop = whole,
+    int quarterTurns = 0,
+    int volume = 100,
+    bool muted = false,
+  }) {
+    if (!crop.isFinite ||
+        crop.left < 0 ||
+        crop.top < 0 ||
+        crop.right > 1 ||
+        crop.bottom > 1 ||
+        // 1 - 0.9 is slightly less than 0.1 in binary.
+        crop.width < minCrop - 1e-9 ||
+        crop.height < minCrop - 1e-9) {
+      throw const FormatException('Invalid crop');
+    }
+    if (quarterTurns < 0 || quarterTurns > 3) {
+      throw const FormatException('Invalid rotation');
+    }
+    if (volume < 0 || volume > 100) {
+      throw const FormatException('Invalid volume');
+    }
+    return ClipLook._(crop, quarterTurns, volume, muted);
+  }
+
+  const ClipLook._(this.crop, this.quarterTurns, this.volume, this.muted);
+
+  static const none = ClipLook._(whole, 0, 100, false);
+  static const whole = Rect.fromLTRB(0, 0, 1, 1);
+
+  /// Smallest visible part per side.
+  static const minCrop = .1;
+
+  /// Visible part of the upright source, 0 to 1.
+  final Rect crop;
+
+  /// Clockwise.
+  final int quarterTurns;
+
+  /// Percent of the recorded level. Kept while [muted].
+  final int volume;
+  final bool muted;
+
+  double get gain => muted ? 0 : volume / 100;
+
+  ClipLook copyWith({
+    Rect? crop,
+    int? quarterTurns,
+    int? volume,
+    bool? muted,
+  }) => ClipLook(
+    crop: crop ?? this.crop,
+    quarterTurns: quarterTurns ?? this.quarterTurns,
+    volume: volume ?? this.volume,
+    muted: muted ?? this.muted,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is ClipLook &&
+      other.crop == crop &&
+      other.quarterTurns == quarterTurns &&
+      other.volume == volume &&
+      other.muted == muted;
+
+  @override
+  int get hashCode => Object.hash(crop, quarterTurns, volume, muted);
+}
+
 /// The part of an asset from [startUs] to [endUs], played at [speed].
 class TimelineClip extends TimelineItem {
   TimelineClip({
@@ -93,6 +168,7 @@ class TimelineClip extends TimelineItem {
     required this.startUs,
     required this.endUs,
     this.speed = PlaybackSpeed.normal,
+    this.look = ClipLook.none,
   }) : super(id) {
     if (!isProjectId(assetId)) throw const FormatException('Invalid asset ID');
     if (startUs < 0 || endUs > assetDurationUs) {
@@ -106,6 +182,7 @@ class TimelineClip extends TimelineItem {
   final String assetId;
   final int assetDurationUs, startUs, endUs;
   final PlaybackSpeed speed;
+  final ClipLook look;
 
   @override
   late final int durationUs = speed.toTimeline(endUs - startUs);
@@ -121,6 +198,7 @@ class TimelineClip extends TimelineItem {
     int? startUs,
     int? endUs,
     PlaybackSpeed? speed,
+    ClipLook? look,
   }) => TimelineClip(
     id: id ?? this.id,
     assetId: assetId,
@@ -128,6 +206,7 @@ class TimelineClip extends TimelineItem {
     startUs: startUs ?? this.startUs,
     endUs: endUs ?? this.endUs,
     speed: speed ?? this.speed,
+    look: look ?? this.look,
   );
 
   @override

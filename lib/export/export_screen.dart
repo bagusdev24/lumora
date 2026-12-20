@@ -448,7 +448,7 @@ class _SettingsForm extends StatelessWidget {
         SegmentedButton<ExportFormat>(
           showSelectedIcon: false,
           segments: [
-            for (final f in ExportFormat.values)
+            for (final f in ExportFormat.images)
               ButtonSegment(value: f, label: Text(f.label)),
           ],
           selected: {format},

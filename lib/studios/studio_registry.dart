@@ -47,6 +47,9 @@ enum StudioCapability {
   /// Campaign Studio: many editable designs from a brief, a product
   /// catalog, layout packs, and formats. Layout filling, not generative AI.
   batchDesign,
+
+  /// Trim, split and arrange clips on a timeline, with crop, turns and volume.
+  timelineEditing,
 }
 
 class StudioDefinition {
@@ -121,6 +124,14 @@ const implementedCapabilities = <StudioId, Set<StudioCapability>>{
     StudioCapability.export,
     StudioCapability.socialSharing,
   },
+  StudioId.video: {
+    StudioCapability.mediaImport,
+    StudioCapability.mediaPreview,
+    StudioCapability.timelineEditing,
+    StudioCapability.projectPersistence,
+    StudioCapability.export,
+    StudioCapability.socialSharing,
+  },
   StudioId.campaign: {
     StudioCapability.batchDesign,
     StudioCapability.projectPersistence,
@@ -182,7 +193,7 @@ const studioRegistry = [
     id: StudioId.video,
     category: StudioCategory.media,
     artwork: DiscoveryArtwork.night,
-    plannedInputs: [StudioMedia.video, StudioMedia.audio, StudioMedia.image],
+    plannedInputs: [StudioMedia.video],
     plannedOutputs: [StudioFormat.mp4],
     requiredEngines: [
       StudioEngine.presets,

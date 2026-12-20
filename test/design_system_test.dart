@@ -120,6 +120,17 @@ void main() {
           StudioCapability.export,
           StudioCapability.socialSharing,
         });
+      } else if (studio.id == StudioId.video) {
+        // Phase 10B: local clips only. No codec has run on a device yet.
+        expect(studio.availability, StudioAvailability.earlyAccess);
+        expect(studio.capabilities, {
+          StudioCapability.mediaImport,
+          StudioCapability.mediaPreview,
+          StudioCapability.timelineEditing,
+          StudioCapability.projectPersistence,
+          StudioCapability.export,
+          StudioCapability.socialSharing,
+        });
       } else if (studio.id == StudioId.campaign) {
         // Phase 09: batch generation from layouts, never generative AI.
         // Android runtime checks are still pending.

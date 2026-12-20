@@ -177,6 +177,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get replayOnboarding => 'Ulangi panduan awal';
 
   @override
+  String get openSourceLicenses => 'Lisensi sumber terbuka';
+
+  @override
   String get applicationInfo => 'Tentang Lumora Studio';
 
   @override
@@ -257,8 +260,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get videoName => 'Studio Video';
 
   @override
-  String get videoDescription =>
-      'Potong, sesuaikan warna, dan susun klip video.';
+  String get videoDescription => 'Potong, susun, dan ekspor klip video.';
 
   @override
   String get audioName => 'Studio Audio';
@@ -850,7 +852,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get videoCapabilities =>
-      'Potong dan susun klip, sesuaikan warna, lalu tambahkan audio sebelum ekspor.';
+      'Potong, belah, dan susun klip, krop dan putar gambar, atur volume, pilih format, lalu ekspor MP4.';
 
   @override
   String get audioCapabilities =>
@@ -1665,7 +1667,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deleteProjectBody =>
-      'Proyek dan salinan pribadinya akan dihapus dari Lumora. Foto di galeri serta file yang sudah diekspor atau dibagikan tetap ada.';
+      'Proyek dan salinan pribadinya akan dihapus dari Lumora. Foto dan video di galeri serta file yang sudah diekspor atau dibagikan tetap ada.';
 
   @override
   String get detailCreated => 'Dibuat';
@@ -2872,18 +2874,18 @@ class AppLocalizationsId extends AppLocalizations {
       'Desain dibuka seperti sebelumnya. Lumora akan mencoba lagi memindahkan gambarnya ke file terpisah lain kali. Pastikan penyimpanan perangkat masih cukup.';
 
   @override
-  String get storageDesignImages => 'Gambar desain';
+  String get storageDesignImages => 'Gambar desain dan video';
 
   @override
   String get storageDesignImagesNote =>
-      'Gambar asli dalam desain Social. Hanya terhapus bersama proyeknya.';
+      'Gambar asli di desain Sosial dan video di Video Studio. Hanya dihapus bersama proyeknya.';
 
   @override
-  String get storageDesignPreviews => 'Pratinjau desain';
+  String get storageDesignPreviews => 'Pratinjau desain dan cuplikan video';
 
   @override
   String get storageDesignPreviewsNote =>
-      'Salinan kecil untuk mengedit. Dibuat ulang saat desain dibuka.';
+      'Salinan kecil untuk mengedit. Dibuat ulang saat proyek dibuka.';
 
   @override
   String get clearPreviewsAction => 'Hapus pratinjau';
@@ -3834,4 +3836,569 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get cmpShareNote =>
       'Lumora membuka lembar berbagi; Lumora tidak memposting apa pun untuk Anda.';
+
+  @override
+  String get vidStartAction => 'Edit video';
+
+  @override
+  String get vidEarlyAccessBody =>
+      'Impor video dari perangkat ini, potong dan susun klip, lalu ekspor MP4. Semuanya berjalan offline. Warna, musik, judul, dan kecepatan belum tersedia.';
+
+  @override
+  String get vidImportTitle => 'Pilih video';
+
+  @override
+  String vidImportIntro(String size, int minutes) {
+    return 'Maksimal $size dan $minutes menit. Lumora menyalin video ke penyimpanan privatnya, jadi berkas asli tidak pernah diubah.';
+  }
+
+  @override
+  String get vidImportGallery => 'Galeri video';
+
+  @override
+  String get vidImportGalleryBody =>
+      'Pemilih Android hanya membagikan video yang Anda pilih.';
+
+  @override
+  String get vidImportPrivacyBody =>
+      'Tidak perlu izin penyimpanan dan tidak ada yang diunggah. Menghapus proyek ikut menghapus salinannya; galeri Anda tetap utuh.';
+
+  @override
+  String get vidCopying => 'Menyalin video…';
+
+  @override
+  String vidCopyingOf(String copied, String total) {
+    return '$copied dari $total tersalin';
+  }
+
+  @override
+  String vidCopied(String copied) {
+    return '$copied tersalin';
+  }
+
+  @override
+  String get vidInspecting => 'Membaca video…';
+
+  @override
+  String get vidChooseAnother => 'Pilih video lain';
+
+  @override
+  String get vidReviewTitle => 'Periksa video';
+
+  @override
+  String get vidCreateProject => 'Mulai mengedit';
+
+  @override
+  String get vidAddThisClip => 'Tambahkan ke timeline';
+
+  @override
+  String vidFrameLabel(String name) {
+    return 'Cuplikan dari $name';
+  }
+
+  @override
+  String get vidInfoDuration => 'Durasi';
+
+  @override
+  String get vidInfoSize => 'Ukuran gambar';
+
+  @override
+  String get vidInfoFps => 'Frame rate';
+
+  @override
+  String vidInfoFpsValue(String fps) {
+    return '$fps fps';
+  }
+
+  @override
+  String get vidInfoVideo => 'Format video';
+
+  @override
+  String get vidInfoAudio => 'Suara';
+
+  @override
+  String vidInfoAudioValue(String codec, String channels, String rate) {
+    return '$codec, $channels kanal, $rate kHz';
+  }
+
+  @override
+  String get vidInfoNoAudio => 'Tanpa suara';
+
+  @override
+  String vidInfoAudioUnsupported(String codec) {
+    return 'Perangkat ini tidak bisa membaca suaranya ($codec). Klip akan tanpa suara.';
+  }
+
+  @override
+  String get vidInfoColor => 'Rentang warna';
+
+  @override
+  String get vidInfoHdr => 'HDR. Hasil ekspor diubah ke rentang standar.';
+
+  @override
+  String get vidInfoSdr => 'Standar';
+
+  @override
+  String get vidInfoFileSize => 'Ukuran berkas';
+
+  @override
+  String get vidUnknown => 'Tidak diketahui';
+
+  @override
+  String get vidErrorUnreadableTitle => 'Berkas ini tidak bisa dibaca';
+
+  @override
+  String get vidErrorUnreadableBody =>
+      'Berkas mungkin rusak atau tidak lengkap. Coba putar dulu di galeri Anda.';
+
+  @override
+  String get vidErrorNoVideoTitle => 'Tidak ada video di berkas ini';
+
+  @override
+  String get vidErrorNoVideoBody =>
+      'Pilih berkas yang memiliki gambar bergerak.';
+
+  @override
+  String get vidErrorProtectedTitle => 'Video ini dilindungi hak salin';
+
+  @override
+  String get vidErrorProtectedBody =>
+      'Video yang dilindungi tidak bisa diedit.';
+
+  @override
+  String get vidErrorCodecTitle => 'Perangkat ini tidak bisa memutar video ini';
+
+  @override
+  String get vidErrorCodecBody =>
+      'Tidak ada dekoder untuk format atau ukuran ini. MP4 dengan H.264 berjalan di sebagian besar perangkat.';
+
+  @override
+  String get vidErrorHdrTitle => 'HDR memerlukan Android 10';
+
+  @override
+  String get vidErrorHdrBody =>
+      'Versi Android ini tidak bisa mengubah HDR untuk ekspor. Rekam atau simpan video dalam rentang standar.';
+
+  @override
+  String get vidErrorShortTitle => 'Video ini terlalu pendek';
+
+  @override
+  String get vidErrorShortBody => 'Klip minimal 0,1 detik.';
+
+  @override
+  String get vidErrorLongTitle => 'Video ini terlalu panjang';
+
+  @override
+  String vidErrorLongBody(int minutes) {
+    return 'Batasnya $minutes menit. Potong dulu di aplikasi lain.';
+  }
+
+  @override
+  String get vidErrorFrameTitle => 'Ukuran gambar video terlalu besar';
+
+  @override
+  String get vidErrorFrameBody => 'Video hingga 4K didukung.';
+
+  @override
+  String get vidErrorFileTitle => 'Berkas ini terlalu besar';
+
+  @override
+  String vidErrorFileBody(String size) {
+    return 'Batasnya $size.';
+  }
+
+  @override
+  String get vidErrorPermissionTitle => 'Android memblokir akses';
+
+  @override
+  String get vidErrorPermissionBody =>
+      'Pilih lagi videonya agar Lumora mendapat akses.';
+
+  @override
+  String get vidErrorInaccessibleTitle => 'Video tidak tersedia';
+
+  @override
+  String get vidErrorInaccessibleBody =>
+      'Video mungkin dipindahkan, dihapus, atau hanya ada di cloud.';
+
+  @override
+  String get vidErrorStorageTitle => 'Ruang kosong tidak cukup';
+
+  @override
+  String get vidErrorStorageBody =>
+      'Lumora perlu ruang untuk salinan dan menyisakan 256 MB. Kosongkan ruang, lalu coba lagi.';
+
+  @override
+  String get vidErrorInterruptedTitle => 'Penyalinan terputus';
+
+  @override
+  String get vidErrorInterruptedBody => 'Tidak ada yang tersimpan. Coba lagi.';
+
+  @override
+  String get vidErrorPickerTitle => 'Pemilih tidak terbuka';
+
+  @override
+  String get vidErrorPickerBody => 'Coba sumber lainnya.';
+
+  @override
+  String get vidErrorFailedTitle => 'Video tidak bisa dibuka';
+
+  @override
+  String get vidErrorFailedBody => 'Berkas asli tidak berubah. Coba lagi.';
+
+  @override
+  String get vidPlay => 'Putar';
+
+  @override
+  String get vidPause => 'Jeda';
+
+  @override
+  String vidTimeOf(String time, String total) {
+    return '$time dari $total';
+  }
+
+  @override
+  String get vidPlayhead => 'Posisi putar';
+
+  @override
+  String get vidZoomIn => 'Perbesar timeline';
+
+  @override
+  String get vidZoomOut => 'Perkecil timeline';
+
+  @override
+  String vidClipLabel(int number, int count, String name, String length) {
+    return 'Klip $number dari $count, $name, $length';
+  }
+
+  @override
+  String get vidMutedLabel => 'dibisukan';
+
+  @override
+  String get vidStartHandle => 'Awal klip';
+
+  @override
+  String get vidEndHandle => 'Akhir klip';
+
+  @override
+  String get vidToolAdd => 'Tambah klip';
+
+  @override
+  String get vidToolSplit => 'Belah';
+
+  @override
+  String get vidToolTrim => 'Potong';
+
+  @override
+  String get vidToolFrame => 'Krop';
+
+  @override
+  String get vidToolVolume => 'Volume';
+
+  @override
+  String get vidToolCanvas => 'Format';
+
+  @override
+  String get vidToolDuplicate => 'Duplikat';
+
+  @override
+  String get vidToolEarlier => 'Majukan';
+
+  @override
+  String get vidToolLater => 'Mundurkan';
+
+  @override
+  String get vidToolDelete => 'Hapus';
+
+  @override
+  String get vidSelectClip => 'Pilih klip di timeline untuk memakai alat ini.';
+
+  @override
+  String get vidTrimStart => 'Awal di video asli';
+
+  @override
+  String get vidTrimEnd => 'Akhir di video asli';
+
+  @override
+  String vidTrimLength(String length) {
+    return 'Panjang klip $length';
+  }
+
+  @override
+  String get vidTrimNote =>
+      'Bagian yang dipotong tetap ada di proyek agar bisa dikembalikan. Bagian itu tidak ikut diekspor.';
+
+  @override
+  String vidEarlierStep(String label) {
+    return '$label: mundur 0,1 detik';
+  }
+
+  @override
+  String vidLaterStep(String label) {
+    return '$label: maju 0,1 detik';
+  }
+
+  @override
+  String get vidStartHere => 'Mulai di posisi putar';
+
+  @override
+  String get vidEndHere => 'Akhiri di posisi putar';
+
+  @override
+  String get vidCropShape => 'Bentuk krop';
+
+  @override
+  String get vidCropWhole => 'Seluruh gambar';
+
+  @override
+  String get vidCropHint => 'Geser sudut pada pratinjau, atau pakai penggeser.';
+
+  @override
+  String get vidCropLeft => 'Tepi kiri';
+
+  @override
+  String get vidCropTop => 'Tepi atas';
+
+  @override
+  String get vidCropRight => 'Tepi kanan';
+
+  @override
+  String get vidCropBottom => 'Tepi bawah';
+
+  @override
+  String get vidRotate => 'Putar 90°';
+
+  @override
+  String get vidReset => 'Atur ulang';
+
+  @override
+  String get vidVolumeLabel => 'Volume klip';
+
+  @override
+  String get vidMute => 'Bisukan klip';
+
+  @override
+  String get vidNoAudioNote => 'Klip ini tidak memiliki suara.';
+
+  @override
+  String get vidVolumeNote =>
+      '100% adalah level rekaman. Lumora tidak menaikkannya lebih tinggi.';
+
+  @override
+  String get vidAspect => 'Bentuk video';
+
+  @override
+  String get vidAspectOriginal => 'Asli';
+
+  @override
+  String get vidFit => 'Pas';
+
+  @override
+  String get vidFill => 'Penuh';
+
+  @override
+  String get vidFitNote => 'Pas menampilkan seluruh klip di atas latar hitam.';
+
+  @override
+  String get vidFillNote => 'Penuh menutupi bingkai dan memotong bagian tepi.';
+
+  @override
+  String get vidPreviewNote =>
+      'Pratinjau memutar klip satu per satu, jadi bisa ada jeda singkat di antaranya. Hasil ekspor menyambungnya tanpa jeda.';
+
+  @override
+  String get vidPlayerMissing =>
+      'Ada berkas video yang hilang dari proyek ini.';
+
+  @override
+  String get vidPlayerDecode =>
+      'Perangkat ini gagal memutar klip. Tutup aplikasi video lain lalu coba lagi.';
+
+  @override
+  String get vidPlayerFailed => 'Pratinjau berhenti. Hasil edit Anda aman.';
+
+  @override
+  String get vidPreviewLabel => 'Pratinjau video';
+
+  @override
+  String vidLimitClips(int count, int minutes) {
+    return 'Timeline memuat maksimal $count klip dan $minutes menit.';
+  }
+
+  @override
+  String vidLimitProject(int count, String size) {
+    return 'Satu proyek menampung maksimal $count berkas dan $size video. Klip yang dihapus tetap dihitung sampai proyek ditutup.';
+  }
+
+  @override
+  String get vidDuplicating => 'Menyalin proyek…';
+
+  @override
+  String vidDuplicateNoSpace(String size) {
+    return 'Salinan butuh $size, ditambah 256 MB ruang kosong. Kosongkan ruang, lalu coba lagi.';
+  }
+
+  @override
+  String get vidDuplicateCancelled =>
+      'Penyalinan dihentikan. Proyek asli tidak berubah.';
+
+  @override
+  String get vidAddFailed =>
+      'Klip gagal ditambahkan. Proyek Anda tidak berubah.';
+
+  @override
+  String get vidCreateFailed =>
+      'Proyek gagal dibuat. Periksa ruang kosong lalu coba lagi.';
+
+  @override
+  String vidClipCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count klip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get vidProjectNote =>
+      'Lumora menyimpan salinan privat video di dalam aplikasi. Galeri Anda tidak pernah diubah.';
+
+  @override
+  String get vidExportTitle => 'Ekspor video';
+
+  @override
+  String get vidExportName => 'Nama berkas';
+
+  @override
+  String get vidExportUntitled => 'Video Lumora';
+
+  @override
+  String get vidExportSize => 'Resolusi';
+
+  @override
+  String vidExportSizeValue(int edge, int width, int height) {
+    return '${edge}p · $width × $height';
+  }
+
+  @override
+  String get vidExportEnlarges =>
+      'Pada ukuran ini, sebagian klip ditampilkan lebih besar dari rekamannya dan terlihat lebih lembut.';
+
+  @override
+  String get vidExportFps => 'Frame rate';
+
+  @override
+  String get vidExportFpsNote =>
+      'Frame rate di atas rekaman tidak ditawarkan. Klip yang lebih lambat tetap memakai frame rate-nya.';
+
+  @override
+  String get vidExportQuality => 'Kualitas';
+
+  @override
+  String get vidQualitySmall => 'Berkas kecil';
+
+  @override
+  String get vidQualityStandard => 'Standar';
+
+  @override
+  String get vidQualityHigh => 'Tinggi';
+
+  @override
+  String get vidExportAudio => 'Sertakan suara';
+
+  @override
+  String get vidExportNoAudio => 'Tidak ada klip dengan suara untuk diekspor.';
+
+  @override
+  String vidExportEstimate(String size, String duration) {
+    return 'Sekitar $size · $duration · MP4 (H.264, AAC)';
+  }
+
+  @override
+  String vidExportEstimateSilent(String size, String duration) {
+    return 'Sekitar $size · $duration · MP4 (H.264, tanpa suara)';
+  }
+
+  @override
+  String get vidExportUnsupported =>
+      'Perangkat ini tidak bisa mengodekan pengaturan ini. Pilih resolusi lebih kecil atau frame rate lebih rendah.';
+
+  @override
+  String get vidExportStart => 'Ekspor video';
+
+  @override
+  String get vidExporting => 'Mengekspor…';
+
+  @override
+  String get vidExportStarting => 'Menyiapkan…';
+
+  @override
+  String get vidExportChecking => 'Memeriksa berkas jadi…';
+
+  @override
+  String get vidExportCancelling => 'Menghentikan…';
+
+  @override
+  String get vidExportKeepOpen =>
+      'Biarkan Lumora tetap terbuka. Jika Android menutup aplikasi, ekspor berhenti dan harus diulang.';
+
+  @override
+  String get vidExportCancelled =>
+      'Ekspor dibatalkan. Tidak ada yang disimpan.';
+
+  @override
+  String get vidExportFailedTitle => 'Ekspor tidak selesai';
+
+  @override
+  String get vidExportFailMissing =>
+      'Ada berkas video yang hilang dari proyek ini.';
+
+  @override
+  String get vidExportFailStorage =>
+      'Ruang kosong tidak cukup. Kosongkan ruang atau pilih ukuran lebih kecil.';
+
+  @override
+  String get vidExportFailDecode =>
+      'Perangkat ini gagal membaca salah satu klip. Tutup aplikasi video lain lalu coba lagi.';
+
+  @override
+  String get vidExportFailEncode =>
+      'Pengode video perangkat berhenti. Coba 720p atau frame rate lebih rendah.';
+
+  @override
+  String get vidExportFailAudio =>
+      'Suara gagal diproses. Coba ekspor tanpa suara.';
+
+  @override
+  String get vidExportFailOutput =>
+      'Berkas jadi tidak sesuai pengaturan Anda, jadi Lumora menghapusnya. Coba resolusi lain.';
+
+  @override
+  String get vidExportFailHidden =>
+      'Berkas jadi masih memuat bagian yang sudah dipotong, jadi Lumora menghapusnya. Mohon laporkan hal ini.';
+
+  @override
+  String get vidExportFailOther => 'Proyek Anda tidak berubah. Coba lagi.';
+
+  @override
+  String get vidExportDoneTitle => 'Video Anda siap';
+
+  @override
+  String vidExportDoneBody(String seconds) {
+    return 'Diekspor dalam $seconds dtk. Bagian yang dipotong dan lokasi tidak ada di berkas ini.';
+  }
+
+  @override
+  String get vidGallerySaved => 'Tersimpan di Movies/Lumora di galeri Anda';
+
+  @override
+  String get vidShareNote =>
+      'Lumora membuka lembar bagikan; tidak ada yang diposting otomatis.';
+
+  @override
+  String get vidShareFailed => 'Lembar bagikan tidak terbuka. Coba lagi.';
+
+  @override
+  String get vidShareUnavailable => 'Berbagi tidak tersedia di perangkat ini.';
 }

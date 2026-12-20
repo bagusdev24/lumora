@@ -401,6 +401,12 @@ abstract class AppLocalizations {
   /// **'Replay onboarding'**
   String get replayOnboarding;
 
+  /// No description provided for @openSourceLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source licenses'**
+  String get openSourceLicenses;
+
   /// No description provided for @applicationInfo.
   ///
   /// In en, this message translates to:
@@ -548,7 +554,7 @@ abstract class AppLocalizations {
   /// No description provided for @videoDescription.
   ///
   /// In en, this message translates to:
-  /// **'Trim, grade, and assemble video clips.'**
+  /// **'Trim, arrange, and export video clips.'**
   String get videoDescription;
 
   /// No description provided for @audioName.
@@ -1628,7 +1634,7 @@ abstract class AppLocalizations {
   /// No description provided for @videoCapabilities.
   ///
   /// In en, this message translates to:
-  /// **'Trim and arrange clips, tune color, and layer sound before export.'**
+  /// **'Trim, split and arrange clips, crop and turn them, set their volume, choose a format, and export an MP4.'**
   String get videoCapabilities;
 
   /// No description provided for @audioCapabilities.
@@ -3080,7 +3086,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteProjectBody.
   ///
   /// In en, this message translates to:
-  /// **'This removes the project and its private copy from Lumora. Photos in your gallery and files you\'ve already exported or shared stay where they are.'**
+  /// **'This removes the project and its private copy from Lumora. Photos and videos in your gallery and files you\'ve already exported or shared stay where they are.'**
   String get deleteProjectBody;
 
   /// No description provided for @detailCreated.
@@ -5222,25 +5228,25 @@ abstract class AppLocalizations {
   /// No description provided for @storageDesignImages.
   ///
   /// In en, this message translates to:
-  /// **'Design images'**
+  /// **'Design images and videos'**
   String get storageDesignImages;
 
   /// No description provided for @storageDesignImagesNote.
   ///
   /// In en, this message translates to:
-  /// **'Original images in Social designs. Removed only with their project.'**
+  /// **'Original images in Social designs and videos in Video Studio. Removed only with their project.'**
   String get storageDesignImagesNote;
 
   /// No description provided for @storageDesignPreviews.
   ///
   /// In en, this message translates to:
-  /// **'Design previews'**
+  /// **'Design previews and video frames'**
   String get storageDesignPreviews;
 
   /// No description provided for @storageDesignPreviewsNote.
   ///
   /// In en, this message translates to:
-  /// **'Smaller copies for editing. Rebuilt when a design opens.'**
+  /// **'Smaller copies for editing. Rebuilt when a project opens.'**
   String get storageDesignPreviewsNote;
 
   /// No description provided for @clearPreviewsAction.
@@ -6784,6 +6790,972 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lumora opens the share sheet; it doesn’t post anything for you.'**
   String get cmpShareNote;
+
+  /// No description provided for @vidStartAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit a video'**
+  String get vidStartAction;
+
+  /// No description provided for @vidEarlyAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a video from this device, trim and arrange clips, then export an MP4. Everything runs offline. Color, music, titles and speed aren’t included yet.'**
+  String get vidEarlyAccessBody;
+
+  /// No description provided for @vidImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a video'**
+  String get vidImportTitle;
+
+  /// No description provided for @vidImportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {size} and {minutes} minutes. Lumora copies the video into its private storage, so the original is never changed.'**
+  String vidImportIntro(String size, int minutes);
+
+  /// No description provided for @vidImportGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Video gallery'**
+  String get vidImportGallery;
+
+  /// No description provided for @vidImportGalleryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android’s picker shares only the video you choose.'**
+  String get vidImportGalleryBody;
+
+  /// No description provided for @vidImportPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No storage permission is needed and nothing is uploaded. Deleting the project deletes the copy; your gallery stays as it is.'**
+  String get vidImportPrivacyBody;
+
+  /// No description provided for @vidCopying.
+  ///
+  /// In en, this message translates to:
+  /// **'Copying video…'**
+  String get vidCopying;
+
+  /// No description provided for @vidCopyingOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied {copied} of {total}'**
+  String vidCopyingOf(String copied, String total);
+
+  /// No description provided for @vidCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied {copied}'**
+  String vidCopied(String copied);
+
+  /// No description provided for @vidInspecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the video…'**
+  String get vidInspecting;
+
+  /// No description provided for @vidChooseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another video'**
+  String get vidChooseAnother;
+
+  /// No description provided for @vidReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the video'**
+  String get vidReviewTitle;
+
+  /// No description provided for @vidCreateProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Start editing'**
+  String get vidCreateProject;
+
+  /// No description provided for @vidAddThisClip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to timeline'**
+  String get vidAddThisClip;
+
+  /// No description provided for @vidFrameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame from {name}'**
+  String vidFrameLabel(String name);
+
+  /// No description provided for @vidInfoDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get vidInfoDuration;
+
+  /// No description provided for @vidInfoSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame size'**
+  String get vidInfoSize;
+
+  /// No description provided for @vidInfoFps.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame rate'**
+  String get vidInfoFps;
+
+  /// No description provided for @vidInfoFpsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{fps} fps'**
+  String vidInfoFpsValue(String fps);
+
+  /// No description provided for @vidInfoVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video format'**
+  String get vidInfoVideo;
+
+  /// No description provided for @vidInfoAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get vidInfoAudio;
+
+  /// No description provided for @vidInfoAudioValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{codec}, {channels} ch, {rate} kHz'**
+  String vidInfoAudioValue(String codec, String channels, String rate);
+
+  /// No description provided for @vidInfoNoAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'No sound'**
+  String get vidInfoNoAudio;
+
+  /// No description provided for @vidInfoAudioUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This device can’t decode the sound ({codec}). The clip will be silent.'**
+  String vidInfoAudioUnsupported(String codec);
+
+  /// No description provided for @vidInfoColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color range'**
+  String get vidInfoColor;
+
+  /// No description provided for @vidInfoHdr.
+  ///
+  /// In en, this message translates to:
+  /// **'HDR. Exports are converted to standard range.'**
+  String get vidInfoHdr;
+
+  /// No description provided for @vidInfoSdr.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get vidInfoSdr;
+
+  /// No description provided for @vidInfoFileSize.
+  ///
+  /// In en, this message translates to:
+  /// **'File size'**
+  String get vidInfoFileSize;
+
+  /// No description provided for @vidUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get vidUnknown;
+
+  /// No description provided for @vidErrorUnreadableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This file can’t be read'**
+  String get vidErrorUnreadableTitle;
+
+  /// No description provided for @vidErrorUnreadableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may be damaged or incomplete. Try playing it in your gallery first.'**
+  String get vidErrorUnreadableBody;
+
+  /// No description provided for @vidErrorNoVideoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'There’s no video in this file'**
+  String get vidErrorNoVideoTitle;
+
+  /// No description provided for @vidErrorNoVideoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file with a picture track.'**
+  String get vidErrorNoVideoBody;
+
+  /// No description provided for @vidErrorProtectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This video is copy-protected'**
+  String get vidErrorProtectedTitle;
+
+  /// No description provided for @vidErrorProtectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected videos can’t be edited.'**
+  String get vidErrorProtectedBody;
+
+  /// No description provided for @vidErrorCodecTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This device can’t play this video'**
+  String get vidErrorCodecTitle;
+
+  /// No description provided for @vidErrorCodecBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It has no decoder for this format or size. MP4 with H.264 works on most devices.'**
+  String get vidErrorCodecBody;
+
+  /// No description provided for @vidErrorHdrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'HDR needs Android 10'**
+  String get vidErrorHdrTitle;
+
+  /// No description provided for @vidErrorHdrBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This Android version can’t convert HDR for export. Record or save the video in standard range.'**
+  String get vidErrorHdrBody;
+
+  /// No description provided for @vidErrorShortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This video is too short'**
+  String get vidErrorShortTitle;
+
+  /// No description provided for @vidErrorShortBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A clip needs at least 0.1 seconds.'**
+  String get vidErrorShortBody;
+
+  /// No description provided for @vidErrorLongTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This video is too long'**
+  String get vidErrorLongTitle;
+
+  /// No description provided for @vidErrorLongBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The limit is {minutes} minutes. Trim it in another app first.'**
+  String vidErrorLongBody(int minutes);
+
+  /// No description provided for @vidErrorFrameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This video’s frame is too large'**
+  String get vidErrorFrameTitle;
+
+  /// No description provided for @vidErrorFrameBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos up to 4K are supported.'**
+  String get vidErrorFrameBody;
+
+  /// No description provided for @vidErrorFileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large'**
+  String get vidErrorFileTitle;
+
+  /// No description provided for @vidErrorFileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The limit is {size}.'**
+  String vidErrorFileBody(String size);
+
+  /// No description provided for @vidErrorPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Android blocked access'**
+  String get vidErrorPermissionTitle;
+
+  /// No description provided for @vidErrorPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the video again to give Lumora access.'**
+  String get vidErrorPermissionBody;
+
+  /// No description provided for @vidErrorInaccessibleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The video isn’t available'**
+  String get vidErrorInaccessibleTitle;
+
+  /// No description provided for @vidErrorInaccessibleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been moved, deleted, or stored only in the cloud.'**
+  String get vidErrorInaccessibleBody;
+
+  /// No description provided for @vidErrorStorageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough free space'**
+  String get vidErrorStorageTitle;
+
+  /// No description provided for @vidErrorStorageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumora needs room for a copy and keeps 256 MB free. Free up space, then try again.'**
+  String get vidErrorStorageBody;
+
+  /// No description provided for @vidErrorInterruptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copying was interrupted'**
+  String get vidErrorInterruptedTitle;
+
+  /// No description provided for @vidErrorInterruptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved. Try again.'**
+  String get vidErrorInterruptedBody;
+
+  /// No description provided for @vidErrorPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The picker didn’t open'**
+  String get vidErrorPickerTitle;
+
+  /// No description provided for @vidErrorPickerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the other source.'**
+  String get vidErrorPickerBody;
+
+  /// No description provided for @vidErrorFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The video couldn’t be opened'**
+  String get vidErrorFailedTitle;
+
+  /// No description provided for @vidErrorFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your original is unchanged. Try again.'**
+  String get vidErrorFailedBody;
+
+  /// No description provided for @vidPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get vidPlay;
+
+  /// No description provided for @vidPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get vidPause;
+
+  /// No description provided for @vidTimeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} of {total}'**
+  String vidTimeOf(String time, String total);
+
+  /// No description provided for @vidPlayhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Playhead'**
+  String get vidPlayhead;
+
+  /// No description provided for @vidZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in timeline'**
+  String get vidZoomIn;
+
+  /// No description provided for @vidZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out timeline'**
+  String get vidZoomOut;
+
+  /// No description provided for @vidClipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Clip {number} of {count}, {name}, {length}'**
+  String vidClipLabel(int number, int count, String name, String length);
+
+  /// No description provided for @vidMutedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'muted'**
+  String get vidMutedLabel;
+
+  /// No description provided for @vidStartHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clip start'**
+  String get vidStartHandle;
+
+  /// No description provided for @vidEndHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clip end'**
+  String get vidEndHandle;
+
+  /// No description provided for @vidToolAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add clip'**
+  String get vidToolAdd;
+
+  /// No description provided for @vidToolSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get vidToolSplit;
+
+  /// No description provided for @vidToolTrim.
+  ///
+  /// In en, this message translates to:
+  /// **'Trim'**
+  String get vidToolTrim;
+
+  /// No description provided for @vidToolFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get vidToolFrame;
+
+  /// No description provided for @vidToolVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get vidToolVolume;
+
+  /// No description provided for @vidToolCanvas.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get vidToolCanvas;
+
+  /// No description provided for @vidToolDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get vidToolDuplicate;
+
+  /// No description provided for @vidToolEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get vidToolEarlier;
+
+  /// No description provided for @vidToolLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get vidToolLater;
+
+  /// No description provided for @vidToolDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get vidToolDelete;
+
+  /// No description provided for @vidSelectClip.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a clip in the timeline to use this tool.'**
+  String get vidSelectClip;
+
+  /// No description provided for @vidTrimStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start in the original'**
+  String get vidTrimStart;
+
+  /// No description provided for @vidTrimEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End in the original'**
+  String get vidTrimEnd;
+
+  /// No description provided for @vidTrimLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Clip length {length}'**
+  String vidTrimLength(String length);
+
+  /// No description provided for @vidTrimNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Trimmed footage stays in the project so you can bring it back. It’s left out of exports.'**
+  String get vidTrimNote;
+
+  /// No description provided for @vidEarlierStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: 0.1 seconds earlier'**
+  String vidEarlierStep(String label);
+
+  /// No description provided for @vidLaterStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: 0.1 seconds later'**
+  String vidLaterStep(String label);
+
+  /// No description provided for @vidStartHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at playhead'**
+  String get vidStartHere;
+
+  /// No description provided for @vidEndHere.
+  ///
+  /// In en, this message translates to:
+  /// **'End at playhead'**
+  String get vidEndHere;
+
+  /// No description provided for @vidCropShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop shape'**
+  String get vidCropShape;
+
+  /// No description provided for @vidCropWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole frame'**
+  String get vidCropWhole;
+
+  /// No description provided for @vidCropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the corners on the preview, or use the sliders.'**
+  String get vidCropHint;
+
+  /// No description provided for @vidCropLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left edge'**
+  String get vidCropLeft;
+
+  /// No description provided for @vidCropTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top edge'**
+  String get vidCropTop;
+
+  /// No description provided for @vidCropRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right edge'**
+  String get vidCropRight;
+
+  /// No description provided for @vidCropBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom edge'**
+  String get vidCropBottom;
+
+  /// No description provided for @vidRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate 90°'**
+  String get vidRotate;
+
+  /// No description provided for @vidReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get vidReset;
+
+  /// No description provided for @vidVolumeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Clip volume'**
+  String get vidVolumeLabel;
+
+  /// No description provided for @vidMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute clip'**
+  String get vidMute;
+
+  /// No description provided for @vidNoAudioNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This clip has no sound.'**
+  String get vidNoAudioNote;
+
+  /// No description provided for @vidVolumeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'100% is the recorded level. Lumora doesn’t boost above it.'**
+  String get vidVolumeNote;
+
+  /// No description provided for @vidAspect.
+  ///
+  /// In en, this message translates to:
+  /// **'Video shape'**
+  String get vidAspect;
+
+  /// No description provided for @vidAspectOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get vidAspectOriginal;
+
+  /// No description provided for @vidFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit'**
+  String get vidFit;
+
+  /// No description provided for @vidFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill'**
+  String get vidFill;
+
+  /// No description provided for @vidFitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit shows the whole clip on a black background.'**
+  String get vidFitNote;
+
+  /// No description provided for @vidFillNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill covers the frame and cuts off the edges.'**
+  String get vidFillNote;
+
+  /// No description provided for @vidPreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The preview plays clips one after another, so a short pause can appear between them. The export joins them without it.'**
+  String get vidPreviewNote;
+
+  /// No description provided for @vidPlayerMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'A video file is missing from this project.'**
+  String get vidPlayerMissing;
+
+  /// No description provided for @vidPlayerDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'This device couldn’t play the clip. Close other video apps and try again.'**
+  String get vidPlayerDecode;
+
+  /// No description provided for @vidPlayerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The preview stopped. Your edits are safe.'**
+  String get vidPlayerFailed;
+
+  /// No description provided for @vidPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Video preview'**
+  String get vidPreviewLabel;
+
+  /// No description provided for @vidLimitClips.
+  ///
+  /// In en, this message translates to:
+  /// **'A timeline holds up to {count} clips and {minutes} minutes.'**
+  String vidLimitClips(int count, int minutes);
+
+  /// No description provided for @vidLimitProject.
+  ///
+  /// In en, this message translates to:
+  /// **'A project holds up to {count} files and {size} of video. Clips you deleted still count until you close the project.'**
+  String vidLimitProject(int count, String size);
+
+  /// No description provided for @vidDuplicating.
+  ///
+  /// In en, this message translates to:
+  /// **'Copying project…'**
+  String get vidDuplicating;
+
+  /// No description provided for @vidDuplicateNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy needs {size} and 256 MB of free space besides. Free up space, then try again.'**
+  String vidDuplicateNoSpace(String size);
+
+  /// No description provided for @vidDuplicateCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Copying stopped. The original project is unchanged.'**
+  String get vidDuplicateCancelled;
+
+  /// No description provided for @vidAddFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The clip couldn’t be added. Your project is unchanged.'**
+  String get vidAddFailed;
+
+  /// No description provided for @vidCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The project couldn’t be created. Check free space and try again.'**
+  String get vidCreateFailed;
+
+  /// No description provided for @vidClipCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 clip} other{{count} clips}}'**
+  String vidClipCount(int count);
+
+  /// No description provided for @vidProjectNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumora keeps private copies of the videos inside the app. Your gallery is never changed.'**
+  String get vidProjectNote;
+
+  /// No description provided for @vidExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export video'**
+  String get vidExportTitle;
+
+  /// No description provided for @vidExportName.
+  ///
+  /// In en, this message translates to:
+  /// **'File name'**
+  String get vidExportName;
+
+  /// No description provided for @vidExportUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumora video'**
+  String get vidExportUntitled;
+
+  /// No description provided for @vidExportSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution'**
+  String get vidExportSize;
+
+  /// No description provided for @vidExportSizeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{edge}p · {width} × {height}'**
+  String vidExportSizeValue(int edge, int width, int height);
+
+  /// No description provided for @vidExportEnlarges.
+  ///
+  /// In en, this message translates to:
+  /// **'At this size, some clips are shown larger than recorded and look softer.'**
+  String get vidExportEnlarges;
+
+  /// No description provided for @vidExportFps.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame rate'**
+  String get vidExportFps;
+
+  /// No description provided for @vidExportFpsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates above the recording aren’t offered. A slower clip keeps its own rate.'**
+  String get vidExportFpsNote;
+
+  /// No description provided for @vidExportQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get vidExportQuality;
+
+  /// No description provided for @vidQualitySmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller file'**
+  String get vidQualitySmall;
+
+  /// No description provided for @vidQualityStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get vidQualityStandard;
+
+  /// No description provided for @vidQualityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get vidQualityHigh;
+
+  /// No description provided for @vidExportAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Include sound'**
+  String get vidExportAudio;
+
+  /// No description provided for @vidExportNoAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'No clip has sound to export.'**
+  String get vidExportNoAudio;
+
+  /// No description provided for @vidExportEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'About {size} · {duration} · MP4 (H.264, AAC)'**
+  String vidExportEstimate(String size, String duration);
+
+  /// No description provided for @vidExportEstimateSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'About {size} · {duration} · MP4 (H.264, no sound)'**
+  String vidExportEstimateSilent(String size, String duration);
+
+  /// No description provided for @vidExportUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This device can’t encode these settings. Choose a smaller resolution or a lower frame rate.'**
+  String get vidExportUnsupported;
+
+  /// No description provided for @vidExportStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Export video'**
+  String get vidExportStart;
+
+  /// No description provided for @vidExporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting…'**
+  String get vidExporting;
+
+  /// No description provided for @vidExportStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing…'**
+  String get vidExportStarting;
+
+  /// No description provided for @vidExportChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the finished file…'**
+  String get vidExportChecking;
+
+  /// No description provided for @vidExportCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping…'**
+  String get vidExportCancelling;
+
+  /// No description provided for @vidExportKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Lumora open. If Android closes the app, the export stops and has to be started again.'**
+  String get vidExportKeepOpen;
+
+  /// No description provided for @vidExportCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Export cancelled. Nothing was saved.'**
+  String get vidExportCancelled;
+
+  /// No description provided for @vidExportFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The export didn’t finish'**
+  String get vidExportFailedTitle;
+
+  /// No description provided for @vidExportFailMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'A video file is missing from this project.'**
+  String get vidExportFailMissing;
+
+  /// No description provided for @vidExportFailStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'There isn’t enough free space. Free some up or choose a smaller size.'**
+  String get vidExportFailStorage;
+
+  /// No description provided for @vidExportFailDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'This device couldn’t read one of the clips. Close other video apps and try again.'**
+  String get vidExportFailDecode;
+
+  /// No description provided for @vidExportFailEncode.
+  ///
+  /// In en, this message translates to:
+  /// **'The device’s video encoder stopped. Try 720p or a lower frame rate.'**
+  String get vidExportFailEncode;
+
+  /// No description provided for @vidExportFailAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'The sound couldn’t be processed. Try exporting without sound.'**
+  String get vidExportFailAudio;
+
+  /// No description provided for @vidExportFailOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'The finished file didn’t match your settings, so Lumora deleted it. Try another resolution.'**
+  String get vidExportFailOutput;
+
+  /// No description provided for @vidExportFailHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'The finished file still contained trimmed footage, so Lumora deleted it. Please report this.'**
+  String get vidExportFailHidden;
+
+  /// No description provided for @vidExportFailOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Your project is unchanged. Try again.'**
+  String get vidExportFailOther;
+
+  /// No description provided for @vidExportDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your video is ready'**
+  String get vidExportDoneTitle;
+
+  /// No description provided for @vidExportDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported in {seconds} s. Trimmed footage and location are not in this file.'**
+  String vidExportDoneBody(String seconds);
+
+  /// No description provided for @vidGallerySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to Movies/Lumora in your gallery'**
+  String get vidGallerySaved;
+
+  /// No description provided for @vidShareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Lumora opens the share sheet; it doesn’t post anything for you.'**
+  String get vidShareNote;
+
+  /// No description provided for @vidShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The share sheet didn’t open. Try again.'**
+  String get vidShareFailed;
+
+  /// No description provided for @vidShareUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing isn’t available on this device.'**
+  String get vidShareUnavailable;
 }
 
 class _AppLocalizationsDelegate

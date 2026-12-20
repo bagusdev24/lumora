@@ -47,4 +47,19 @@ Build reproducibility: the root `pubspec.lock` is tracked since 3c8651b. Use `fl
 
 Possible flaky test: `test/project_autosave_test.dart` ("the first edit creates a project that owns the source") waits a fixed 120 ms for a save. It failed once when two test processes ran at the same time, and passed 5 of 5 alone and in the full run. The likely cause is load; it has not been investigated. Run the suite as one process until it is.
 
-Multimedia (Phase 10A): there is no video or audio feature. Codec support is known only from documentation until the probe in `integration_test/multimedia_probe_test.dart` runs on a phone. Open before 10B: approval of Media3, its real APK increase, a project format without an image source, and gallery saving, which accepts only JPEG and PNG today. `CompositionPlayer` is an experimental API, and preview of several video tracks is unfinished upstream. The patent position of calling platform H.264 and AAC encoders in a commercial app is unresolved and needs legal advice.
+Video Studio (Phase 10B, early access, host verified only). No part of playback, decoding, encoding, gallery saving or sharing has run on a phone; everything below that needs a device is PENDING_MANUAL_QA.
+
+- Export runs while Lumora is open. If Android closes the app, the export is lost and the project stays. There is no foreground service.
+- The preview plays clips one after another and can pause briefly between them. Seeking is limited to what the device decoder manages.
+- Filmstrip frames are the nearest key frame, so a frame can differ from the exact time under it. The library thumbnail uses the same frames and can show a moment just before a trimmed start. Both stay inside the app.
+- The matte is black. Speed, color, text, music, transitions and volume above 100% are not available.
+- HDR is converted to standard range on Android 10 and later and refused before that. The look of the conversion is unverified.
+- Sound with more than two channels, or clips with different sample rates, may fail on some devices. The message suggests exporting without sound.
+- Gallery saving needs Android 10. Sharing uses the existing share sheet.
+- Files of 2 GiB are copied into the project. A copy needs the same space again, and so does duplicating the project.
+- A project holds up to 50 files and 8 GiB. Files of deleted clips count, and take space, until the project is closed, because undo can bring them back.
+- Cancelling an import takes effect at the next piece of data. A cloud provider that stops answering can delay it.
+- A file that blocks Android's parser leaves one thread behind. After three, video inspection or frames stop until Lumora restarts.
+- In dark mode, plain text buttons inside dialogs across the app have low contrast (blue on blue). Older than Phase 10B and not changed there.
+
+Open release blocker: the patent position of calling platform H.264 and AAC encoders in a commercial app is unresolved and needs legal advice.

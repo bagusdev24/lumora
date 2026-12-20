@@ -9,6 +9,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../product/product_workspace_screen.dart';
 import '../studios/studio_copy.dart';
 import '../studios/studio_registry.dart';
+import '../video/video_import_screen.dart';
 import '../workspace/workspace_screen.dart';
 import 'media_import.dart';
 import 'media_model.dart';
@@ -28,10 +29,14 @@ Route<void> _route(BuildContext context, WidgetBuilder builder) {
 /// Opens the import flow above the shell so the editor gets the full screen.
 void openMediaImport(BuildContext context, {StudioId studio = StudioId.photo}) {
   if (!studioById(studio).supports(StudioCapability.mediaImport)) return;
-  Navigator.of(
-    context,
-    rootNavigator: true,
-  ).push(_route(context, (_) => MediaImportScreen(studio: studio)));
+  Navigator.of(context, rootNavigator: true).push(
+    _route(
+      context,
+      (_) => studio == StudioId.video
+          ? const VideoImportScreen()
+          : MediaImportScreen(studio: studio),
+    ),
+  );
 }
 
 String _locale(BuildContext context) =>
@@ -234,14 +239,14 @@ class _MediaImportScreenState extends State<MediaImportScreen>
                     importBusy(context)
                   else ...[
                     const Divider(height: 1),
-                    _SourceRow(
+                    ImportSourceRow(
                       icon: Icons.photo_library_outlined,
                       title: copy.importGallery,
                       body: copy.importGalleryBody,
                       onTap: () => _import(MediaSource.photoPicker),
                     ),
                     const Divider(height: 1),
-                    _SourceRow(
+                    ImportSourceRow(
                       icon: Icons.folder_open_outlined,
                       title: copy.importFiles,
                       body: copy.importFilesBody,
@@ -249,14 +254,14 @@ class _MediaImportScreenState extends State<MediaImportScreen>
                     ),
                     const Divider(height: 1),
                     if (widget.studio == StudioId.social) ...[
-                      _SourceRow(
+                      ImportSourceRow(
                         icon: Icons.dashboard_customize_outlined,
                         title: copy.designFromTemplate,
                         body: copy.designFromTemplateBody,
                         onTap: () => startTemplateDesign(context),
                       ),
                       const Divider(height: 1),
-                      _SourceRow(
+                      ImportSourceRow(
                         icon: Icons.crop_square,
                         title: copy.designBlank,
                         body: copy.designBlankBody,
@@ -266,7 +271,7 @@ class _MediaImportScreenState extends State<MediaImportScreen>
                     ],
                   ],
                   const SizedBox(height: LumoraSpacing.xxl),
-                  _PrivacyNote(
+                  ImportPrivacyNote(
                     title: copy.importPrivacyTitle,
                     body: copy.importPrivacyBody,
                   ),
@@ -280,8 +285,9 @@ class _MediaImportScreenState extends State<MediaImportScreen>
   }
 }
 
-class _SourceRow extends StatelessWidget {
-  const _SourceRow({
+class ImportSourceRow extends StatelessWidget {
+  const ImportSourceRow({
+    super.key,
     required this.icon,
     required this.title,
     required this.body,
@@ -338,8 +344,8 @@ class _SourceRow extends StatelessWidget {
   }
 }
 
-class _PrivacyNote extends StatelessWidget {
-  const _PrivacyNote({required this.title, required this.body});
+class ImportPrivacyNote extends StatelessWidget {
+  const ImportPrivacyNote({super.key, required this.title, required this.body});
   final String title;
   final String body;
 
@@ -451,7 +457,7 @@ class _MediaPreviewScreenState extends State<MediaPreviewScreen>
         const SizedBox(height: LumoraSpacing.md),
         _MetadataList(source: source),
         const SizedBox(height: LumoraSpacing.lg),
-        _PrivacyNote(
+        ImportPrivacyNote(
           title: copy.importPrivacyTitle,
           body: copy.privateCopyNote,
         ),

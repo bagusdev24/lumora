@@ -7,8 +7,9 @@
 /// <32-hex id>/source.media   project-owned copy of the imported source
 /// <32-hex id>/thumbnail.png  processed thumbnail, optional
 /// <32-hex id>/editing        marker while a workspace has the project open
-/// <32-hex id>/assets/        Social layer images, original bytes (schema 5)
-/// <32-hex id>/previews/      1024 px copies of those images, regenerable
+/// <32-hex id>/assets/        Social layer images (schema 5) or imported
+///                            videos (schema 6), original bytes
+/// <32-hex id>/previews/      smaller copies or video frames, regenerable
 /// .staging-<id>/             a project being created; swept on load
 /// .pending-<id>/             images of a Social design not saved yet; swept
 /// ```
@@ -33,6 +34,7 @@ import '../product/product_edit.dart';
 import '../product/product_mask.dart';
 import '../product/product_mask_store.dart';
 import '../product/product_segmentation.dart';
+import '../video/video_project.dart';
 import '../workspace/edit_state.dart';
 import 'project_model.dart';
 
@@ -75,13 +77,18 @@ class ProjectStorageUsage {
   final int thumbnails;
   final int manifests;
 
-  /// Social layer images. Originals: never removed by cleanup.
+  /// Social layer images and videos. Originals: never removed by cleanup.
   final int assets;
 
-  /// Derived Social previews. Safe to clear; rebuilt when needed.
+  /// Derived previews and video frames. Safe to clear; rebuilt when needed.
   final int previews;
 
   int get total => sources + thumbnails + manifests + assets + previews;
+}
+
+/// Copying a project was stopped. Nothing of the copy is left.
+class CopyCancelled implements Exception {
+  const CopyCancelled();
 }
 
 class ProjectStore {
@@ -220,6 +227,68 @@ class ProjectStore {
     }
   }
 
+  /// Moves imported videos into a new project. [files] maps asset ids to
+  /// app-owned working copies; after a failure they are back where they were.
+  Future<Project> createVideo({
+    required Map<String, File> files,
+    required VideoProjectData video,
+    required String title,
+    DateTime? now,
+  }) async {
+    final time = (now ?? DateTime.now()).toUtc();
+    final project = Project.video(
+      id: newId(),
+      title: title,
+      createdAt: time,
+      updatedAt: time,
+      video: video,
+    );
+    final moved = <(String, File)>[];
+    await _publish(
+      project,
+      (staging) async {
+        await Directory('${staging.path}/$_assets').create();
+        for (final asset in video.assets) {
+          final file = files[asset.id];
+          if (file == null) throw const FileSystemException('Missing video');
+          final target = '${staging.path}/$_assets/${asset.fileName}';
+          await file.rename(target);
+          moved.add((target, file));
+        }
+      },
+      restore: (staging) async {
+        for (final (from, to) in moved) {
+          await File(from).rename(to.path);
+        }
+      },
+    );
+    return project;
+  }
+
+  /// Moves an imported video into an existing project.
+  Future<void> adoptVideo(String id, String assetId, File workingCopy) async {
+    if (!isProjectId(assetId)) throw ArgumentError.value(assetId, 'assetId');
+    final dir = Directory('${projectDir(id).path}/$_assets');
+    if (await FileSystemEntity.type(dir.path, followLinks: false) !=
+        FileSystemEntityType.directory) {
+      throw const FileSystemException('Project directory is missing');
+    }
+    await workingCopy.rename('${dir.path}/$assetId.media');
+  }
+
+  static Future<bool> _hasFiles(Directory dir, Iterable<String> names) async {
+    for (final name in names) {
+      if (await FileSystemEntity.type(
+            '${dir.path}/$_assets/$name',
+            followLinks: false,
+          ) !=
+          FileSystemEntityType.file) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   /// Creates a Product Studio project. The mask document is written inside
   /// the staging directory, so the published manifest never references a
   /// missing or partial mask.
@@ -293,11 +362,46 @@ class ProjectStore {
   /// Copies a project's source, manifest, and product files into a new
   /// project. Each copy owns separate files, so editing one never changes the
   /// other.
-  Future<Project> duplicate(Project original, String title) async {
+  Future<Project> duplicate(
+    Project original,
+    String title, {
+    void Function(int copied)? onCopied,
+    bool Function()? cancelled,
+  }) async {
     if (original.studio == ProjectStudio.social && original.design == null) {
       return duplicate(await read(original.id), title);
     }
     final time = DateTime.now().toUtc();
+    if (original.video case final video?) {
+      final copy = Project.video(
+        id: newId(),
+        title: title,
+        createdAt: time,
+        updatedAt: time,
+        video: video,
+      );
+      final from = projectDir(original.id);
+      await _publish(copy, (staging) async {
+        if (!await _hasFiles(from, video.files)) {
+          throw const FileSystemException('Missing video');
+        }
+        await Directory('${staging.path}/$_assets').create();
+        var copied = 0;
+        for (final name in video.files) {
+          await _copyLarge(
+            File('${from.path}/$_assets/$name'),
+            File('${staging.path}/$_assets/$name'),
+            (bytes) => onCopied?.call(copied += bytes),
+            cancelled ?? () => false,
+          );
+        }
+        final thumb = thumbnailFile(original.id);
+        if (await thumb.exists()) {
+          await thumb.copy('${staging.path}/$thumbnailName');
+        }
+      });
+      return copy;
+    }
     final project = Project(
       id: newId(),
       title: title,
@@ -338,6 +442,44 @@ class ProjectStore {
     return project.withoutDesign();
   }
 
+  /// Copies in small pieces, so it can report and stop at any point.
+  static Future<void> _copyLarge(
+    File from,
+    File to,
+    void Function(int bytes) onBytes,
+    bool Function() cancelled,
+  ) async {
+    final input = await from.open();
+    try {
+      final output = await to.open(mode: FileMode.writeOnly);
+      try {
+        final buffer = Uint8List(1024 * 1024);
+        while (true) {
+          if (cancelled()) throw const CopyCancelled();
+          final read = await input.readInto(buffer);
+          if (read == 0) break;
+          await output.writeFrom(buffer, 0, read);
+          onBytes(read);
+        }
+        await output.flush();
+      } finally {
+        await output.close();
+      }
+    } finally {
+      await input.close();
+    }
+  }
+
+  Future<int> assetBytes(String id) async {
+    final dir = Directory('${projectDir(id).path}/$_assets');
+    if (!await dir.exists()) return 0;
+    var bytes = 0;
+    await for (final file in dir.list(followLinks: false)) {
+      if (file is File) bytes += await file.length();
+    }
+    return bytes;
+  }
+
   Future<void> _publish(
     Project project,
     Future<void> Function(Directory staging) fill, {
@@ -374,7 +516,29 @@ class ProjectStore {
   /// Replaces the manifest atomically. For a Social project whose page is not
   /// loaded, only title, dates and export records change on disk; the stored
   /// page, images and schema stay exactly as they are.
-  Future<void> save(Project project) => _serial(project.id, () async {
+  Future<void> save(Project project) =>
+      _serial(project.id, () => _write(project));
+
+  /// Changes the manifest as it is on disk, after every write already on its
+  /// way. [fallback] stands in for one that cannot be read.
+  Future<Project> update(
+    String id,
+    Project Function(Project current) change, {
+    Project? fallback,
+  }) => _serial(id, () async {
+    Project current;
+    try {
+      current = await read(id);
+    } on Exception {
+      if (fallback == null) rethrow;
+      current = fallback;
+    }
+    final next = change(current);
+    await _write(next);
+    return next;
+  });
+
+  Future<void> _write(Project project) async {
     if (project.studio == ProjectStudio.social && project.design == null) {
       final file = manifestFile(project.id);
       final json = jsonDecode(await file.readAsString());
@@ -391,11 +555,15 @@ class ProjectStore {
     if (project.design case final page?) {
       await _requireAssets(projectDir(project.id), page);
     }
+    if (project.video case final video?
+        when !await _hasFiles(projectDir(project.id), video.files)) {
+      throw const FileSystemException('Missing video');
+    }
     await _writeAtomic(
       manifestFile(project.id),
       utf8.encode(jsonEncode(project.toJson())),
     );
-  });
+  }
 
   /// Reads one whole project, embedded images included. Throws
   /// [FormatException] for damaged or newer manifests.
@@ -410,6 +578,9 @@ class ProjectStore {
     if (project.id != id) throw const FormatException('ID mismatch');
     return project;
   }
+
+  /// `<image>.png` for Social, `<video>-<milliseconds>.jpg` for frames.
+  static final _preview = RegExp(r'^[0-9a-f]{32}(\.png|-\d+\.jpg)$');
 
   /// Removes asset and preview files of [id] that [keep] does not name.
   Future<void> removeUnreferencedAssets(
@@ -427,9 +598,7 @@ class ProjectStore {
         final name = entity.uri.pathSegments.last;
         final kept = folder == _assets
             ? keep.contains(name)
-            : name.length == 36 &&
-                  name.endsWith('.png') &&
-                  ids.contains(name.substring(0, 32));
+            : _preview.hasMatch(name) && ids.contains(name.substring(0, 32));
         if (!kept && entity is File) await entity.delete();
       }
     }
@@ -491,6 +660,7 @@ class ProjectStore {
       final leftover = File('${entity.path}/$manifestName.tmp');
       if (await leftover.exists()) await leftover.delete();
       final Object? data;
+      var video = const <String>{};
       try {
         data = jsonDecode(await manifestFile(name).readAsString());
       } on Object {
@@ -508,11 +678,15 @@ class ProjectStore {
         final project = Project.fromJson(data, outlineOnly: true);
         if (project.id != name) throw const FormatException('ID mismatch');
         projects.add(project);
+        video = project.video?.files ?? const {};
       } on FormatException {
         damaged.add(DamagedProject(name, ProjectDamage.invalid));
         continue;
       }
-      if (!await sourceFile(name).exists()) missing.add(name);
+      final present = video.isEmpty
+          ? await sourceFile(name).exists()
+          : await _hasFiles(entity, video);
+      if (!present) missing.add(name);
       if (await File('${entity.path}/$_editingName').exists()) {
         editing.add(name);
       }

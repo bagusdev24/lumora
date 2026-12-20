@@ -23,6 +23,10 @@ import '../product/product_segmentation.dart';
 import '../product/product_workspace_screen.dart';
 import '../design/design_project.dart' show upgradeDesign;
 import '../design/social_workspace.dart';
+import '../video/video_asset.dart' show VideoLimits;
+import '../video/video_copy.dart';
+import '../video/video_export_screen.dart';
+import '../video/video_workspace.dart';
 import '../workspace/workspace_screen.dart';
 import 'project_library.dart';
 import 'project_model.dart';
@@ -43,6 +47,24 @@ Future<bool> openProject(
   final importer = MediaServices.of(context);
   final navigator = Navigator.of(context, rootNavigator: true);
   final messenger = ScaffoldMessenger.of(context);
+  if (project.studio == ProjectStudio.video) {
+    try {
+      final opened = await library.openDesign(project.id);
+      library.dismissRecovery(project.id);
+      if (!navigator.mounted) return false;
+      navigator.push(
+        exportRoute<void>(
+          navigator.context,
+          (_) => VideoWorkspace(project: opened),
+        ),
+      );
+      return true;
+    } on Object catch (error) {
+      debugPrint('Lumora: video open failed: ${error.runtimeType}');
+      messenger.showSnackBar(SnackBar(content: Text(copy.projectOpenFailed)));
+      return false;
+    }
+  }
   try {
     final media = await importer.openOwned(
       library.sourceFile(project.id).path,
@@ -150,9 +172,11 @@ void openProjectExport(BuildContext context, Project project) {
   Navigator.of(context, rootNavigator: true).push(
     exportRoute<void>(
       context,
-      (_) => project.studio == ProjectStudio.product
-          ? ProductExportScreen(projectId: project.id)
-          : ExportScreen(projectId: project.id),
+      (_) => switch (project.studio) {
+        ProjectStudio.video => VideoExportScreen(projectId: project.id),
+        ProjectStudio.product => ProductExportScreen(projectId: project.id),
+        _ => ExportScreen(projectId: project.id),
+      },
     ),
   );
 }
@@ -193,7 +217,11 @@ class ProjectThumbnail extends StatelessWidget {
     final missing = library.hasMissingSource(project.id);
     final placeholder = Center(
       child: Icon(
-        missing ? Icons.broken_image_outlined : Icons.image_outlined,
+        missing
+            ? Icons.broken_image_outlined
+            : project.video != null
+            ? Icons.movie_outlined
+            : Icons.image_outlined,
         color: theme.brightness == Brightness.dark
             ? LumoraEditorColors.cropGuide
             : const Color(0x99000000),
@@ -243,7 +271,11 @@ class _ProjectCard extends StatelessWidget {
     final status = missing
         ? copy.projectSourceMissing
         : _editedLabel(project, context);
-    final subtitle = project.studio == ProjectStudio.social
+    final subtitle = project.video != null
+        ? '${copy.videoShortcut} · '
+              '${formatTimecode(project.video!.durationUs, tenths: false)} · '
+              '$status'
+        : project.studio == ProjectStudio.social
         ? '${copy.socialShortcut} · $status'
         : project.studio == ProjectStudio.product
         ? '${copy.studioProductBadge} · $status'
@@ -489,6 +521,20 @@ class _RenameDialogState extends State<_RenameDialog> {
 Future<void> _duplicate(BuildContext context, Project project) async {
   final copy = AppLocalizations.of(context)!;
   final library = ProjectServices.read(context)!.notifier!;
+  if (project.studio == ProjectStudio.video) {
+    final message = await showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      animationStyle: MediaQuery.disableAnimationsOf(context)
+          ? AnimationStyle.noAnimation
+          : null,
+      builder: (_) => _CopyDialog(project),
+    );
+    if (message != null && context.mounted) {
+      LumoraSnackbar.show(context, message: message);
+    }
+    return;
+  }
   try {
     await library.duplicate(project, copy.projectCopyTitle(project.title));
     if (context.mounted) {
@@ -498,6 +544,115 @@ Future<void> _duplicate(BuildContext context, Project project) async {
     if (context.mounted) {
       LumoraSnackbar.show(context, message: copy.projectActionFailed);
     }
+  }
+}
+
+/// Copies a video project: checks the space, shows progress and can be
+/// stopped. Closes with the message to show.
+class _CopyDialog extends StatefulWidget {
+  const _CopyDialog(this.project);
+  final Project project;
+
+  @override
+  State<_CopyDialog> createState() => _CopyDialogState();
+}
+
+class _CopyDialogState extends State<_CopyDialog> {
+  int _total = 0, _copied = 0;
+  bool _cancelled = false, _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    _run();
+  }
+
+  @override
+  void dispose() {
+    _cancelled = true;
+    super.dispose();
+  }
+
+  Future<void> _run() async {
+    final copy = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final services = ProjectServices.read(context)!;
+    final library = services.notifier!;
+    final navigator = Navigator.of(context);
+    String message;
+    try {
+      final total = await library.assetBytes(widget.project.id);
+      if (mounted) setState(() => _total = total);
+      final free = (await services.platform.resources()).freeStorage;
+      if (free != null && free < total + VideoLimits.storageReserve) {
+        message = copy.vidDuplicateNoSpace(formatBytes(total, locale));
+      } else {
+        await library.duplicate(
+          widget.project,
+          copy.projectCopyTitle(widget.project.title),
+          onCopied: (bytes) {
+            if (mounted) setState(() => _copied = bytes);
+          },
+          cancelled: () => _cancelled,
+        );
+        message = copy.projectDuplicated;
+      }
+    } on CopyCancelled {
+      message = copy.vidDuplicateCancelled;
+    } on Object catch (error) {
+      debugPrint('Lumora: project copy failed: ${error.runtimeType}');
+      message = copy.projectActionFailed;
+    }
+    if (mounted) navigator.pop(message);
+  }
+
+  void _cancel() => setState(() => _cancelled = true);
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_cancelled) _cancel();
+      },
+      child: AlertDialog(
+        scrollable: true,
+        // On the dark dialog surface the progress track would disappear.
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        title: Text(copy.vidDuplicating),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            LumoraProgressIndicator(
+              label: copy.vidDuplicating,
+              value: _copied == 0 || _total == 0
+                  ? null
+                  : (_copied / _total).clamp(0, 1).toDouble(),
+            ),
+            const SizedBox(height: LumoraSpacing.xs),
+            if (_total > 0)
+              Text(
+                copy.vidCopyingOf(
+                  formatBytes(_copied, locale),
+                  formatBytes(_total, locale),
+                ),
+              ),
+          ],
+        ),
+        actions: [
+          LumoraButton(
+            label: copy.cancelAction,
+            outlined: true,
+            onPressed: _cancelled ? null : _cancel,
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -540,15 +695,19 @@ Future<void> _showDetails(BuildContext context, Project project) {
   final copy = AppLocalizations.of(context)!;
   final locale = Localizations.localeOf(context).toLanguageTag();
   final date = DateFormat.yMMMd(locale).add_jm();
-  final source = project.source;
+  final video = project.video;
   final last = project.exports.isEmpty ? null : project.exports.first;
   final rows = <(String, String)>[
     (copy.detailCreated, date.format(project.createdAt.toLocal())),
     (copy.detailModified, date.format(project.updatedAt.toLocal())),
     (
       copy.detailOriginal,
-      '${copy.pixelSize(formatCount(source.width, locale), formatCount(source.height, locale))}, '
-          '${source.format.label}, ${formatBytes(source.byteSize, locale)}',
+      video != null
+          ? '${copy.vidClipCount(video.clips.length)}, '
+                '${formatTimecode(video.durationUs)}, '
+                '${formatBytes(video.assets.fold(0, (sum, a) => sum + a.info.byteSize), locale)}'
+          : '${copy.pixelSize(formatCount(project.source.width, locale), formatCount(project.source.height, locale))}, '
+                '${project.source.format.label}, ${formatBytes(project.source.byteSize, locale)}',
     ),
     (
       copy.detailLastExport,
@@ -588,7 +747,7 @@ Future<void> _showDetails(BuildContext context, Project project) {
               ),
             ),
           Text(
-            copy.projectPrivateNote,
+            video != null ? copy.vidProjectNote : copy.projectPrivateNote,
             style: theme.textTheme.bodySmall?.copyWith(
               color: tokens.secondaryText,
             ),

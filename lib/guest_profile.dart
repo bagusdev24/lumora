@@ -121,6 +121,13 @@ class GuestProfile extends StatelessWidget {
         ),
         const SizedBox(height: LumoraSpacing.xs),
         Text(l10n.applicationDescription, style: supportingStyle),
+        const SizedBox(height: LumoraSpacing.md),
+        LumoraButton(
+          label: l10n.openSourceLicenses,
+          outlined: true,
+          onPressed: () =>
+              showLicensePage(context: context, applicationName: l10n.appName),
+        ),
       ],
     );
 

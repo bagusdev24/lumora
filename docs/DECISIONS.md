@@ -243,3 +243,28 @@ The timeline uses integer microseconds and exact speed ratios. Tracks are ordere
 Export settings report problems and never change what the person chose. Edit-list trimming stays off because it leaves removed footage in the file.
 
 The codec bridge uses only platform APIs and reads nothing but the device's codec list. No studio capability was enabled.
+
+## Phase 10B · Video engine
+
+- **Media3 1.11.1**, approved by the owner, is the only new dependency: `media3-exoplayer`, `media3-transformer`, `media3-effect`. Their `ACCESS_NETWORK_STATE` and `WAKE_LOCK` permissions are removed in the manifest.
+- **Preview** is an ExoPlayer playlist of clipped files in a Flutter texture, not `CompositionPlayer`, which is still experimental. Flutter draws crop, turns and canvas over the texture with the same numbers the export uses. Cost: a short pause between clips can appear in the preview; the Format panel says so.
+- **Events** come back as method calls on `lumora/video` instead of an `EventChannel` (the research proposed one). Each carries a session and a seek number, so late events are dropped.
+- **No silent changes**: encoder and format fallbacks are off. An encoder that refuses the settings fails the export with advice.
+- Files shot in portrait may be stored as landscape plus a rotation flag, in the source and in the export. Lumora reads and compares upright sizes.
+
+## Phase 10B · Trim privacy
+
+A trimmed export must not contain the discarded footage.
+
+1. Encoder settings are always requested. In Media3 1.11.1 that makes `DefaultEncoderFactory` report that video and audio need encoding, read in the library's bytecode, so compressed samples are never copied. Edit-list trimming and trim optimization stay off.
+2. After each export Lumora reads the MP4 index (`mp4_check.dart`). The file is deleted and the export fails if a track stores over 0.25 s more than it shows, more than 64 KiB of media belongs to no sample, or the file has a location, an unexpected track or data Lumora does not write. Structures that could disguise hidden media (fragments, two indexes, repeated or still edits) are refused.
+
+The check was tested on the host against a real file trimmed by edit list, which it refuses. The exporter itself has not run on a phone (10.6, 10.7). The check cannot see footage that is shown on purpose or less than 0.25 s of hidden media. The project keeps the full private copy of each video so trims can be undone.
+
+## Phase 10B · Project format
+
+Video projects write manifest **schema 6**. Schemas 1 to 5 and campaign schema 1 are unchanged, and a newer schema is never overwritten. `Project.video` holds assets, one track and the canvas; there is no placeholder image. Files are `assets/<id>.media`, named by validated ids. Filmstrip frames in `previews/` can always be rebuilt. Each clip stores its crop in the upright, unturned picture, quarter turns, volume (0 to 100%, no boost) and mute.
+
+Limits are Lumora's own, not device promises: 2 GiB and 30 minutes per video and per timeline, 50 clips, 4096 × 2304, clips of at least 0.1 s, 256 MiB kept free. One project holds at most 50 files, as many as clips, and 8 GiB: enough for 30 minutes of 4K at about 38 Mbps, and a bound on what one undo history can keep. The limit applies when adding; larger projects still open.
+
+Changes made outside the editor (rename, export record) go through `ProjectLibrary.update`, which reads the manifest on disk first. `save` would write back an older edit.

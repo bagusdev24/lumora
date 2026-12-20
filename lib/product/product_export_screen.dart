@@ -459,7 +459,7 @@ class _ProductExportScreenState extends State<ProductExportScreen> {
         ),
         ExportSection(copy.exportFormat),
         ExportChipGroup<ExportFormat>(
-          values: ExportFormat.values,
+          values: ExportFormat.images,
           selected: _format,
           label: (f) => f.label,
           onSelected: (f) => setState(() => _format = f),

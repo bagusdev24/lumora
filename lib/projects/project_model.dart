@@ -19,6 +19,7 @@ import '../processing/preset_definitions.dart';
 import '../product/product_edit.dart';
 import '../product/product_mask_store.dart';
 import '../product/product_segmentation.dart';
+import '../video/video_project.dart';
 import '../workspace/edit_state.dart';
 import '../workspace/image_geometry.dart';
 
@@ -26,7 +27,9 @@ import '../workspace/image_geometry.dart';
 /// as schema 1, so earlier app versions keep opening them; schema 2 adds the
 /// product studio. Schema 3 stores layered social designs.
 /// Schema 5 keeps Social images as files next to the manifest.
-const projectSchemaVersion = designFileSchemaVersion;
+/// Schema 6 adds video projects, which have no source image.
+const projectSchemaVersion = videoSchemaVersion;
+const videoSchemaVersion = 6;
 const designFileSchemaVersion = 5;
 const designSchemaVersion = 3;
 
@@ -35,7 +38,7 @@ const designExtendedSchemaVersion = 4;
 const photoSchemaVersion = 1;
 const productSchemaVersion = 2;
 
-enum ProjectStudio { photo, product, social }
+enum ProjectStudio { photo, product, social, video }
 
 /// Fixed name of the project-owned source copy inside a project directory.
 const projectSourceFile = 'source.media';
@@ -250,15 +253,32 @@ class Project {
     required this.title,
     required this.createdAt,
     required this.updatedAt,
-    required this.source,
+    required ProjectSource source,
     required this.edit,
     this.exports = const [],
     this.product,
     this.design,
     DesignOutline? outline,
-    // Public name, private field: the outline is derived when a page is set.
+    // Public names, private fields: the outline is derived when a page is
+    // set, and a video project has no source image.
     // ignore: prefer_initializing_formals
-  }) : _outline = outline;
+  }) : _outline = outline,
+       // ignore: prefer_initializing_formals
+       _source = source,
+       video = null;
+
+  const Project.video({
+    required this.id,
+    required this.title,
+    required this.createdAt,
+    required this.updatedAt,
+    required VideoProjectData this.video,
+    this.exports = const [],
+  }) : _source = null,
+       _outline = null,
+       edit = const EditState(),
+       product = null,
+       design = null;
 
   static const maxTitleLength = 60;
   static const maxExportRecords = 20;
@@ -267,8 +287,15 @@ class Project {
   final String title;
   final DateTime createdAt;
   final DateTime updatedAt;
-  final ProjectSource source;
+  final ProjectSource? _source;
+
+  /// The imported image. Video projects have none: check [studio] first.
+  ProjectSource get source =>
+      _source ?? (throw StateError('A video project has no source image'));
   final EditState edit;
+
+  /// Present exactly for Video Studio projects.
+  final VideoProjectData? video;
 
   /// Present exactly for Product Studio projects.
   final ProductProjectData? product;
@@ -296,7 +323,9 @@ class Project {
           outline: outline,
         );
 
-  ProjectStudio get studio => outline != null
+  ProjectStudio get studio => video != null
+      ? ProjectStudio.video
+      : outline != null
       ? ProjectStudio.social
       : product == null
       ? ProjectStudio.photo
@@ -313,18 +342,29 @@ class Project {
     EditState? edit,
     List<ExportRecord>? exports,
     DesignDocument? design,
-  }) => Project(
-    id: id,
-    title: title ?? this.title,
-    createdAt: createdAt,
-    updatedAt: updatedAt ?? this.updatedAt,
-    source: source,
-    edit: edit ?? this.edit,
-    exports: exports ?? this.exports,
-    product: product,
-    design: design ?? this.design,
-    outline: design == null ? _outline : null,
-  );
+    VideoProjectData? video,
+  }) => switch (video ?? this.video) {
+    final video? => Project.video(
+      id: id,
+      title: title ?? this.title,
+      createdAt: createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      video: video,
+      exports: exports ?? this.exports,
+    ),
+    null => Project(
+      id: id,
+      title: title ?? this.title,
+      createdAt: createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      source: source,
+      edit: edit ?? this.edit,
+      exports: exports ?? this.exports,
+      product: product,
+      design: design ?? this.design,
+      outline: design == null ? _outline : null,
+    ),
+  };
 
   Project withProduct(ProductProjectData product) => Project(
     id: id,
@@ -353,7 +393,9 @@ class Project {
   Map<String, Object?> toJson() => {
     if (studio == ProjectStudio.social)
       'design': (design ?? (throw StateError('Design not loaded'))).toJson(),
-    'schemaVersion': design != null
+    'schemaVersion': video != null
+        ? videoSchemaVersion
+        : design != null
         ? (design!.usesFiles
               ? designFileSchemaVersion
               : design!.extended
@@ -367,9 +409,13 @@ class Project {
     'title': title,
     'createdAt': createdAt.toUtc().toIso8601String(),
     'updatedAt': updatedAt.toUtc().toIso8601String(),
-    'source': source.toJson(),
-    'recipeVersion': imageEngineVersion,
-    'edit': editStateToJson(edit),
+    if (video case final video?)
+      'video': video.toJson()
+    else ...{
+      'source': source.toJson(),
+      'recipeVersion': imageEngineVersion,
+      'edit': editStateToJson(edit),
+    },
     'exports': [for (final e in exports) e.toJson()],
     if (product case final product?) 'product': product.toJson(),
   };
@@ -384,10 +430,16 @@ class Project {
         schema != productSchemaVersion &&
         schema != designSchemaVersion &&
         schema != designExtendedSchemaVersion &&
-        schema != designFileSchemaVersion) {
+        schema != designFileSchemaVersion &&
+        schema != videoSchemaVersion) {
       throw const FormatException('Unsupported schema version');
     }
     final studio = _enum(ProjectStudio.values, map['studio']);
+    final isVideo = studio == ProjectStudio.video;
+    if (isVideo != (schema == videoSchemaVersion) ||
+        isVideo != map.containsKey('video')) {
+      throw const FormatException('Video schema mismatch');
+    }
     final designSchema =
         schema == designSchemaVersion ||
         schema == designExtendedSchemaVersion ||
@@ -402,7 +454,7 @@ class Project {
     if ((studio == ProjectStudio.product) != map.containsKey('product')) {
       throw const FormatException('Studio data mismatch');
     }
-    if (map['recipeVersion'] != imageEngineVersion) {
+    if (!isVideo && map['recipeVersion'] != imageEngineVersion) {
       throw const FormatException('Unsupported recipe version');
     }
     final id = map['id'];
@@ -418,6 +470,16 @@ class Project {
     final exports = map['exports'] ?? const [];
     if (exports is! List || exports.length > maxExportRecords) {
       throw const FormatException('Invalid exports');
+    }
+    if (isVideo) {
+      return Project.video(
+        id: id,
+        title: title,
+        createdAt: _date(map['createdAt']),
+        updatedAt: _date(map['updatedAt']),
+        video: VideoProjectData.fromJson(map['video']),
+        exports: List.unmodifiable(exports.map(ExportRecord.fromJson)),
+      );
     }
     DesignDocument? page;
     if (studio == ProjectStudio.social) {

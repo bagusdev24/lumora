@@ -935,7 +935,7 @@ class _ExportSettingsState extends State<_ExportSettings> {
           const SizedBox(height: LumoraSpacing.sm),
           SegmentedButton<ExportFormat>(
             segments: [
-              for (final f in ExportFormat.values)
+              for (final f in ExportFormat.images)
                 ButtonSegment(value: f, label: Text(f.label)),
             ],
             selected: {format},

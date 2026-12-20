@@ -1,5 +1,7 @@
 # Multimedia engine research · Phase 10A
 
+> **After Phase 10B (2026-12-20):** Media3 was approved and is in use. Two choices differ from this document: the preview uses an ExoPlayer playlist instead of `CompositionPlayer`, and events are method calls instead of an `EventChannel`. Stills and metadata use platform classes, so `media3-inspector` was not added. Measured APK increase: see [progress](PROGRESS.md). Decisions: [10B](DECISIONS.md#phase-10b--video-engine).
+
 Researched 2026-12-20. Nothing here is a user-facing feature: Video Studio and Audio Studio stay "in development". No dependency was added. This is engineering research, not legal advice.
 
 Labels: **SOURCE** (official page or published artifact), **MEASURED** (here, on the host), **ESTIMATE**, **NOT VERIFIED**. Everything that needs a device is PENDING_MANUAL_QA.

@@ -1,6 +1,6 @@
 # Device QA and automation safety
 
-**Current owner decision · PENDING_MANUAL_QA.** Follow the [manual checklist](MANUAL_ANDROID_QA.md). No personal device ADB access or emulator downloads. Automated device instructions are deferred. Phase 08 may proceed independently.
+**Current owner decision · PENDING_MANUAL_QA.** Follow the [manual checklist](MANUAL_ANDROID_QA.md). No personal device ADB access or emulator downloads. Automated device instructions are deferred. Host work may proceed independently. The owner alone connects, installs on and tests personal phones.
 
 These rules apply to every Android interaction: manual sessions, ADB commands, scripts, and agents. They exist because an automated text sequence in Phase 04 reached a messaging app instead of Lumora. That must never happen again.
 

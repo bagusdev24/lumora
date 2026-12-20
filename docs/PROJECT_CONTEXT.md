@@ -89,4 +89,19 @@ flowchart LR
 
 ## Phase 10A · Multimedia foundation
 
-`lib/multimedia` is a domain without screens: `timeline` (tracks, clips, gaps, time mapping), `media_codecs`, `video_export` (settings and checks), `media_job` (state of one native job) and `multimedia_platform` (the bridge to `MultimediaChannel.kt`). Nothing in the app uses it yet. See [research](MULTIMEDIA_ENGINE_RESEARCH.md).
+`lib/multimedia` is a domain without screens: `timeline` (tracks, clips, gaps, time mapping), `media_codecs`, `video_export` (settings and checks), `media_job` (state of one native job) and `multimedia_platform` (the bridge to `MultimediaChannel.kt`). See [research](MULTIMEDIA_ENGINE_RESEARCH.md).
+
+## Phase 10B · Video Studio
+
+`lib/video` builds on that domain. Data: `video_asset` (limits, metadata checks), `video_project` (schema 6 content), `video_editor` (selection, edits, undo). Files: `video_autosave`, `frame_cache`, `mp4_check`. Device: `video_platform` is the only bridge, `timeline_player` drives the preview, `video_export_job` runs and verifies one export. Screens: `video_import_screen`, `video_workspace` with `video_stage`, `video_timeline`, `video_tools`, and `video_export_screen`.
+
+Kotlin: `VideoChannel` (entry, path checks), `VideoInspector` (metadata, frames), `VideoPlayer` (ExoPlayer into a texture), `VideoExporter` (Transformer), `MediaWorker` (a background thread that survives a stuck parser). `MediaImportChannel` copies videos, `ExportChannel` saves them to Movies/Lumora.
+
+```mermaid
+flowchart LR
+    Pick[Picker] --> Copy[Private copy] --> Inspect --> Project[Schema 6 project]
+    Project --> Editor --> Preview[ExoPlayer texture]
+    Editor --> Job[Export job] --> Engine[Transformer] --> Check[File check] --> Save[Gallery or share]
+```
+
+Tests use `FakeVideoPlatform`: they prove Lumora's reactions, never that a codec works.

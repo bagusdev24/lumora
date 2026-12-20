@@ -30,7 +30,9 @@ class MediaServices extends InheritedWidget {
 String formatBytes(int bytes, String locale) {
   const kb = 1024;
   const mb = kb * 1024;
+  const gb = mb * 1024;
   final number = NumberFormat.decimalPattern(locale)..maximumFractionDigits = 1;
+  if (bytes >= gb) return '${number.format(bytes / gb)} GB';
   if (bytes >= mb) return '${number.format(bytes / mb)} MB';
   if (bytes >= kb) return '${number.format(bytes / kb)} KB';
   return '${NumberFormat.decimalPattern(locale).format(bytes)} B';
